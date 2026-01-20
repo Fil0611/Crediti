@@ -7,11 +7,14 @@ using System.Data;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using DevExpress.Mvvm.Xpf;
 
 namespace BackOffice.Forms.Crediti {
     public partial class MovimentiCliente : Form {
         public MovimentiCliente() {
             InitializeComponent();
+
+            sommarioMovimentiSelezionatiForm.FormClosing += SommarioMovimentiSelezionatiSelezionati_FormClosing;
         }
 
         [method: SetsRequiredMembers]
@@ -46,17 +49,20 @@ namespace BackOffice.Forms.Crediti {
             }
         }
 
-        private DataTable dtMovimenti = new DataTable();
-
-        private int? idMovimentoSelezionato;
+        private DataTable dtMovimenti = new();
 
         private int closedRows = 0;
         private int rowCount = 0;
 
         private JsonSettingsHandler settingsHandler = new();
 
+        private SommarioMovimentiSelezionati sommarioMovimentiSelezionatiForm = new();
+        private bool isSommarioShowing = false;
+
         // METODI
         private void LinkDB() {
+            dtMovimenti = new();
+
             dtMovimenti.Columns.Add("ID", typeof(int));
             dtMovimenti.Columns.Add("IDCliente", typeof(int));
             dtMovimenti.Columns.Add("Importo", typeof(float));
@@ -191,6 +197,23 @@ namespace BackOffice.Forms.Crediti {
             }
         }
 
+        private void OnIsChiusoChanged(int rowHandle, bool nuovoValore) {
+            DataRow row = gridMovimenti.GetDataRow(rowHandle);
+
+            if (row == null) return;
+
+            row["IsChiuso"] = nuovoValore;
+
+            if (nuovoValore) {
+                if (row["DataChiuso"] == DBNull.Value) row["DataChiuso"] = DateOnly.FromDateTime(DateTime.Now);
+                row["ImportoPagato"] = row["Importo"];
+            }
+            else {
+                row["DataChiuso"] = DBNull.Value;
+                row["ImportoPagato"] = DBNull.Value;
+            }
+        }
+
         private DataTable GetMovimentiByCliente(int idCliente) {
             var movimentiTable = new DataTable("Movimenti");
 
@@ -227,6 +250,24 @@ namespace BackOffice.Forms.Crediti {
             }
 
             return movimentiTable;
+        }
+
+        private List<Movimento> GetMovimentiFromHandles(int[] handles) {
+            List<Movimento> movimenti = [];
+
+            foreach (int handle in handles) {
+                DataRow row = gridMovimenti.GetDataRow(handle);
+                Movimento movimento = new Movimento(
+                    row.Field<float>("Importo"),
+                    row.Field<float?>("ImportoPagato"),
+                    row.Field<string>("RifDoc"),
+                    row.Field<DateOnly?>("DataCreato"),
+                    row.Field<DateOnly?>("DataChiuso")
+                );
+                movimento.ID = row.Field<int>("ID");
+                movimenti.Add(movimento);
+            }
+            return movimenti;
         }
 
         private void PresentReportCliente() {
@@ -295,7 +336,48 @@ namespace BackOffice.Forms.Crediti {
             statusBarTextNumMovimentiChiusi.Caption = $"{closedRows} Chius{(closedRows == 1 ? "o" : "i")}";
         }
 
+        private void PositionSommario() {
+            if (!isSommarioShowing) return;
+
+            var parent = this.Bounds;
+            int x = parent.Right - sommarioMovimentiSelezionatiForm.Width - 25;
+            int y = parent.Bottom - sommarioMovimentiSelezionatiForm.Height - 145;
+
+            sommarioMovimentiSelezionatiForm.Location = new Point(x, y);
+        }
+
         //EVENTI
+        private void SommarioMovimentiSelezionatiSelezionati_FormClosing(object? sender, FormClosingEventArgs e) {
+            List<DeltaMovimento> deltaMovimenti = sommarioMovimentiSelezionatiForm.deltaMovimenti;
+
+            foreach (DeltaMovimento delta in deltaMovimenti) {
+                Debug.WriteLine($"{delta.ID} - {delta.importoPagato} - {delta.isChiuso}");
+
+                int rowHandle = gridMovimenti.LocateByValue("ID", delta.ID);
+
+                if (delta.importoPagato != null && delta.importoPagato != 0) {
+                    if (delta.isChiuso) {
+                        // 44 - 12 - true
+                        OnIsChiusoChanged(rowHandle, delta.isChiuso);
+                        DataRow row = gridMovimenti.GetDataRow(rowHandle);
+                        row["ImportoPagato"] = delta.importoPagato;
+                    }
+                    else {
+                        // 44 - 12 - false
+                        DataRow row = gridMovimenti.GetDataRow(rowHandle);
+                        row["ImportoPagato"] = delta.importoPagato;
+                    }
+                }
+                else {
+                    // 44 -  - true oppure 44 - 0 - false
+                    OnIsChiusoChanged(rowHandle, delta.isChiuso);
+                }
+            }
+
+            // Pulisco la selezione
+            gridMovimenti.ClearSelection();
+        }
+
         private void MovimentiCliente_FormClosing(object sender, FormClosingEventArgs e) {
             SaveChanges();
             this.DialogResult = DialogResult.OK;
@@ -316,31 +398,41 @@ namespace BackOffice.Forms.Crediti {
 
             // Controllo se il valore cambiato è quello della colonna IsChiuso, nel caso imposto la data di chiusura (solo se la data di chiusura non è già presente)
             //var gridRow = gridMovimenti.GetRow(e.RowHandle);
-            DataRow row = gridMovimenti.GetDataRow(e.RowHandle);
 
             if (e.Column.Name == "colIsChiuso") {
-                if((bool)e.Value) {
-                    if (row["DataChiuso"] == DBNull.Value) row["DataChiuso"] = DateOnly.FromDateTime(DateTime.Now);
-                    row["ImportoPagato"] = row["Importo"];
-                } else {
-                    row["ImportoPagato"] = DBNull.Value;
-                }
-
-                row["IsChiuso"] = e.Value;
+                OnIsChiusoChanged(e.RowHandle, (bool)e.Value);
             }
 
             UpdateStatusBarTexts();
         }
 
         private void gridMovimenti_RowStyle(object sender, DevExpress.XtraGrid.Views.Grid.RowStyleEventArgs e) {
-            object rowCellValue = gridMovimenti.GetRowCellValue(e.RowHandle, "IsChiuso");
+            object rowIsChiuso = gridMovimenti.GetRowCellValue(e.RowHandle, "IsChiuso");
+            object rowOpenDate = gridMovimenti.GetRowCellValue(e.RowHandle, "DataCreato");
 
-            if (rowCellValue != DBNull.Value && Convert.ToBoolean(rowCellValue)) {
-                //Colore testo attenuato
+            // Testo in grigio e in corsivo se il movimento è stato chiuso
+            if (rowIsChiuso != DBNull.Value && Convert.ToBoolean(rowIsChiuso)) {
+                // Colore testo attenuato
                 e.Appearance.ForeColor = Color.Gray;
 
                 // Testo in corsivo
-                e.Appearance.Font = new Font(e.Appearance.Font, FontStyle.Italic);
+                e.Appearance.Font = new(e.Appearance.Font, FontStyle.Italic);
+
+                return;
+            }
+
+            // Testo in rosso e in grassetto se il movimento è aperto da più di 30 giorni
+            if (rowOpenDate != DBNull.Value && rowOpenDate != null) {
+                DateOnly date = (DateOnly)rowOpenDate;
+                var daysTillOpened = DateTime.Today - date.ToDateTime(new(0, 0));
+
+                if (daysTillOpened.Days >= 30) {
+                    // Colore testo in rosso
+                    e.Appearance.ForeColor = Color.Red;
+
+                    // Testo in corsivo
+                    e.Appearance.Font = new(e.Appearance.Font, FontStyle.Bold);
+                }
             }
         }
 
@@ -350,7 +442,8 @@ namespace BackOffice.Forms.Crediti {
             if (dtMovimenti.Rows.Count > 0) {
                 if (!String.IsNullOrWhiteSpace(settingsHandler.settings.DatiAzienda.AziendaNome)) PresentReportCliente();
                 else XtraMessageBox.Show("Non è possibile generare il report.\nNon sono stati specificati i dati aziendali.\nRecarsi nelle Impostazioni e poi riprovare.", $"Report {(_cliente.IsFornitore ? "Fornitore" : "Cliente")}", MessageBoxButtons.OK);
-            } else XtraMessageBox.Show($"Non è possibile generare il report.\nIl {(_cliente.IsFornitore ? "fornitore" : "cliente")} non possiede movimenti a suo nome.", $"Report {(_cliente.IsFornitore ? "Fornitore" : "Cliente")}", MessageBoxButtons.OK);
+            }
+            else XtraMessageBox.Show($"Non è possibile generare il report.\nIl {(_cliente.IsFornitore ? "fornitore" : "cliente")} non possiede movimenti a suo nome.", $"Report {(_cliente.IsFornitore ? "Fornitore" : "Cliente")}", MessageBoxButtons.OK);
         }
 
         private void gridMovimenti_RowCountChanged(object sender, EventArgs e) {
@@ -367,26 +460,85 @@ namespace BackOffice.Forms.Crediti {
         }
 
         private void gridMovimenti_RowClick(object sender, DevExpress.XtraGrid.Views.Grid.RowClickEventArgs e) {
-            int selectedIDMovimento = (int)gridMovimenti.GetRowCellValue(e.RowHandle, "ID");
-            if (e.Button == MouseButtons.Right) {
-                popupMenuRow.ShowPopup(Control.MousePosition);
-                idMovimentoSelezionato = selectedIDMovimento;
+            if (gridMovimenti.GroupCount == 0 && e.RowHandle >= 0) {
+                int selectedIDMovimento = (int)gridMovimenti.GetRowCellValue(e.RowHandle, "ID");
+                if (e.Button == MouseButtons.Right) {
+                    popupMenuRow.ShowPopup(Control.MousePosition);
+                }
             }
         }
 
+        // Provare a vedere se si riesce a riscrivere più efficientemente
         private void barButtonDeleteMovimento_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) {
             string confirmText = $"Sei sicuro di voler eliminare il movimento?\nQuesta azione è irreversibile.";
             if (XtraMessageBox.Show(confirmText, "Eliminare", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) == DialogResult.Yes) {
-                if (idMovimentoSelezionato != null) {
-                    new DBHandler().RemoveMovimento((int)idMovimentoSelezionato);
+                Debug.WriteLine(gridMovimenti.SelectedRowsCount);
 
-                    dtMovimenti = new DataTable();
+                if (gridMovimenti.SelectedRowsCount > 0) {
+                    DBHandler handler = new DBHandler();
+
+                    int[] ids = new int[gridMovimenti.SelectedRowsCount];
+                    int i = 0;
+                    foreach (int handle in gridMovimenti.GetSelectedRows()) {
+                        int id = (int)gridMovimenti.GetRowCellValue(handle, "ID");
+                        Debug.WriteLine($"{handle} - {id}");
+
+                        ids[i] = id;
+                        i++;
+                    }
+
+                    handler.RemoveMovimenti(ids);
+
+                    dtMovimenti = new();
                     LinkDB();
                 }
-                else {
-                    // Mostro un dialog box dicente che c'è stato un errore
+            }
+        }
+
+        private void gridMovimenti_SelectionChanged(object sender, DevExpress.Data.SelectionChangedEventArgs e) {
+            int numSel = gridMovimenti.SelectedRowsCount;
+            int[] selHandles = gridMovimenti.GetSelectedRows();
+
+            if (numSel >= 2) {
+                statusBarTextNumSelezionati.Caption = $"{numSel} Selezionati";
+                statusBarTextNumSelezionati.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
+
+                // Mostro il sommario dei movimenti selezionati
+                sommarioMovimentiSelezionatiForm.movimenti = GetMovimentiFromHandles(selHandles);
+                if (!isSommarioShowing) {
+                    sommarioMovimentiSelezionatiForm.Show(this);
+
+                    isSommarioShowing = true;
+                }
+
+                PositionSommario();
+            }
+            else {
+                statusBarTextNumSelezionati.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
+
+                // Nascondo il sommario dei movimenti selezionati
+                if (isSommarioShowing) {
+                    sommarioMovimentiSelezionatiForm.Dispose();
+                    sommarioMovimentiSelezionatiForm = new();
+                    sommarioMovimentiSelezionatiForm.FormClosing += SommarioMovimentiSelezionatiSelezionati_FormClosing;
+
+                    isSommarioShowing = false;
                 }
             }
+        }
+
+        private void MovimentiCliente_Move(object sender, EventArgs e) {
+            PositionSommario();
+        }
+
+        private void MovimentiCliente_Resize(object sender, EventArgs e) {
+            PositionSommario();
+        }
+
+        private void gridMovimenti_RowUpdated(object sender, DevExpress.XtraGrid.Views.Base.RowObjectEventArgs e) {
+            SaveChanges();
+            dtMovimenti = new();
+            LinkDB();
         }
     }
 }

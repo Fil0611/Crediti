@@ -25,7 +25,7 @@ namespace BackOffice.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("https://github.com/Fil0611/CreditiBO/releases/latest/download")]
+        [global::System.Configuration.DefaultSettingValueAttribute("https://github.com/Fil0611/CreditiBackOffice/releases/latest/download")]
         public string UpdatePath {
             get {
                 return ((string)(this["UpdatePath"]));

@@ -60,7 +60,8 @@ namespace BackOffice.Forms.Crediti {
                             gridClienti.SelectRow(handleNuovoCliente);
                             gridClienti.FocusedRowHandle = handleNuovoCliente;
                             gridClienti.MakeRowVisible(handleNuovoCliente);
-                        } else {
+                        }
+                        else {
                             tabPaneClientiFornitori.SelectedPageIndex = 1;
 
                             int handleNuovoFornitore = gridFornitori.LocateByValue("ID", (long)IDNuovoCliente);
@@ -110,7 +111,7 @@ namespace BackOffice.Forms.Crediti {
             GridView grid = new GridView();
             bool selectedIsFornitore = false;
 
-            switch(selectedTab) {
+            switch (selectedTab) {
                 case SelectedTab.Clienti:
                     grid = gridClienti;
                     break;
@@ -264,7 +265,8 @@ namespace BackOffice.Forms.Crediti {
 
                 barButtonNuovoCliente.Caption = "Nuovo Cliente";
                 barButtonCreditiCompleti.Caption = "Crediti Completi";
-            } else if (e.Page.Caption == "Fornitori") {
+            }
+            else if (e.Page.Caption == "Fornitori") {
                 this.selectedTab = SelectedTab.Fornitori;
 
                 statusBarTextNumFornitori.Visibility = BarItemVisibility.Always;
@@ -273,6 +275,16 @@ namespace BackOffice.Forms.Crediti {
                 barButtonNuovoCliente.Caption = "Nuovo Fornitore";
                 barButtonCreditiCompleti.Caption = "Debiti Completi";
             }
+        }
+
+        private void ListaClienti_FormClosing(object sender, FormClosingEventArgs e) {
+            if (XtraMessageBox.Show("Sei sicuro di voler uscire?", "Uscita", MessageBoxButtons.YesNo) == DialogResult.No) {
+                e.Cancel = true;
+            }
+        }
+
+        private void barMenuButtonAppGuide_ItemClick(object sender, ItemClickEventArgs e) {
+            using (var appGuideForm = new AppGuide()) appGuideForm.ShowDialog();
         }
     }
 }

@@ -33,7 +33,7 @@ $boRepoUrl = "https://github.com/Fil0611/CreditiBackOffice"
 # INSERIMENTO VERSIONE
 ##########################
 
-$json = Get-Content -Raw -Path ".\bin\Release\net8.0-windows\publish\win-x64\Releases\releases.win.json" | ConvertFrom-Json
+$json = Get-Content -Raw -Path "C:\Users\fil\Desktop\Progetti\Crediti\BackOffice\bin\Release\net8.0-windows\publish\win-x64\Releases\releases.win.json" | ConvertFrom-Json
 $latestVersion = $json.Assets[0].Version
 
 $version = Read-Host "Inserisci numero di versione (ultima ver. "$latestVersion")"
@@ -87,7 +87,7 @@ function Publish-App {
         --packTitle $packTitle `
         --mainExe $exeName `
         -i $iconPath `
-        --exclude '(^|/|\\)(Releases|cs|de|es|fr|ja|ko|pl|pt-BR|ru|tr|zh-Hans|zh-Hant)(/|\\).*' `
+        --exclude '(^|/|\\)(Releases|cs|de|es|fr|ja|ko|pl|pt-BR|ru|tr|zh-Hans|zh-Hant|Crediti.exe)(/|\\).*' `
         --noPortable
 
     Write-Host "`n=== VELOPACK UPLOAD -> $packTitle ==="

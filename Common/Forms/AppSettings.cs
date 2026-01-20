@@ -1,5 +1,6 @@
 ﻿using Common.Utility;
 using DevExpress.XtraEditors;
+using System.Drawing.Imaging;
 using System.IO;
 
 namespace Common.Forms {
@@ -22,13 +23,17 @@ namespace Common.Forms {
             textEMail.Text = settingsHandler.settings.DatiAzienda.AziendaEMail;
             textPec.Text = settingsHandler.settings.DatiAzienda.AziendaPec;
             textIban.Text = settingsHandler.settings.DatiAzienda.AziendaIban;
-            if (File.Exists(logoFilePath)) pictureLogo.Image = Image.FromFile(logoFilePath);
+            if (File.Exists(logoFilePath)) {
+                using (var fs = new FileStream(logoFilePath, FileMode.Open, FileAccess.Read)) {
+                    pictureLogo.Image = Image.FromStream(fs);
+                }
+            }
         }
 
         // ATTRIBUTI
         private JsonSettingsHandler settingsHandler = new();
 
-        public string updatePath;
+        public string updatePath = "";
 
         private string logoFilePath = Path.Combine(
             "C:",
@@ -60,7 +65,10 @@ namespace Common.Forms {
 
             // Salvo il logo
             if (pictureLogo.Image != null) {
-                pictureLogo.Image.Save(logoFilePath, System.Drawing.Imaging.ImageFormat.Png);
+                using (var bmp = new Bitmap(pictureLogo.Image)) {
+                    if (File.Exists(logoFilePath)) File.Delete(logoFilePath);
+                    bmp.Save(logoFilePath, ImageFormat.Png);
+                }
             }
         }
 

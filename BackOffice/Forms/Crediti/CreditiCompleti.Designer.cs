@@ -239,6 +239,7 @@
             gridViewCreditiCompleti.OptionsView.ShowFooter = true;
             gridViewCreditiCompleti.SortInfo.AddRange(new DevExpress.XtraGrid.Columns.GridColumnSortInfo[] { new DevExpress.XtraGrid.Columns.GridColumnSortInfo(colNome, DevExpress.Data.ColumnSortOrder.Ascending) });
             gridViewCreditiCompleti.RowClick += gridViewCreditiCompleti_RowClick;
+            gridViewCreditiCompleti.RowStyle += gridViewCreditiCompleti_RowStyle;
             // 
             // colID
             // 

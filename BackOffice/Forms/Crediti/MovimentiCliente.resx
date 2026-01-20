@@ -391,12 +391,12 @@
 </value>
   </data>
   <metadata name="sqlDataSourceMovimentiCliente.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>242, 26</value>
+    <value>236, 17</value>
   </metadata>
   <data name="sqlDataSourceMovimentiCliente.ResultSchemaSerializable" xml:space="preserve">
     <value>PERhdGFTZXQgTmFtZT0ic3FsRGF0YVNvdXJjZU1vdmltZW50aUNsaWVudGUiPjxWaWV3IE5hbWU9Ik1vdmltZW50aSI+PEZpZWxkIE5hbWU9IklEIiBUeXBlPSJJbnQ2NCIgLz48RmllbGQgTmFtZT0iSURDbGllbnRlIiBUeXBlPSJJbnQ2NCIgLz48RmllbGQgTmFtZT0iSW1wb3J0byIgVHlwZT0iRG91YmxlIiAvPjxGaWVsZCBOYW1lPSJJbXBvcnRvUGFnYXRvIiBUeXBlPSJEb3VibGUiIC8+PEZpZWxkIE5hbWU9IlJpZkRvYyIgVHlwZT0iU3RyaW5nIiAvPjxGaWVsZCBOYW1lPSJEYXRhQ3JlYXRvIiBUeXBlPSJEYXRlT25seSIgLz48RmllbGQgTmFtZT0iRGF0YUNoaXVzbyIgVHlwZT0iRGF0ZU9ubHkiIC8+PC9WaWV3PjwvRGF0YVNldD4=</value>
   </data>
   <metadata name="popupMenuRow.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>662, 26</value>
+    <value>656, 17</value>
   </metadata>
 </root>

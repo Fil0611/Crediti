@@ -50,6 +50,8 @@ namespace Common.Utility {
             this.DataChiuso = DataChiuso;
         }
 
+        public int ID { get; set; }
+
         public float Importo { get; set; }
         public float? ImportoPagato { get; set; }
         public string RifDoc { get; set; }
@@ -177,15 +179,15 @@ namespace Common.Utility {
         }
 
         // MOVIMENTI
-        public void RemoveMovimento(int idMovimento) {
-            string deleteMovimentoQuery = $"DELETE FROM Movimenti WHERE ID={idMovimento}";
-            Debug.WriteLine(deleteMovimentoQuery);
+        public void RemoveMovimenti(int[] idMovimenti) {
+            string deleteMovimentiQuery = $"DELETE FROM Movimenti WHERE ID IN ({string.Join(", ", idMovimenti)})";
+            Debug.WriteLine(deleteMovimentiQuery);
 
             using (var conn = new SqliteConnection(DBConfig.ConnectionString)) {
                 conn.Open();
 
                 using var cmd = conn.CreateCommand();
-                cmd.CommandText = deleteMovimentoQuery;
+                cmd.CommandText = deleteMovimentiQuery;
                 cmd.ExecuteNonQuery();
             }
         }

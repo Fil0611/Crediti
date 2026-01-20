@@ -1,6 +1,7 @@
 ﻿using BackOffice.Forms.Crediti;
 using BackOffice.Forms.Ordini;
 using Common.Utility;
+using Common.Forms;
 
 namespace BackOffice.Forms {
     public partial class StartingPage : Form {
@@ -13,15 +14,13 @@ namespace BackOffice.Forms {
 
         // EVENTI
         private void simpleButton1_Click(object sender, EventArgs e) {
-            using (var FormCrediti = new ListaClienti()) {
-                FormCrediti.ShowDialog();
-            }
+            var FormCrediti = new ListaClienti();
+            FormCrediti.Show(this);
         }
 
         private void simpleButton2_Click(object sender, EventArgs e) {
-            using (var FormOrdini = new ListaOrdini()) {
-                FormOrdini.ShowDialog();
-            }
+            var FormOrdini = new ListaOrdini();
+            FormOrdini.Show(this);
         }
 
         private async void StartingPage_Load(object sender, EventArgs e) {

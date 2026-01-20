@@ -1,4 +1,5 @@
 ﻿using DevExpress.XtraEditors;   // RELEASE
+using System.Diagnostics;
 using Velopack;                 // RELEASE
 
 namespace Common.Utility {
@@ -22,6 +23,8 @@ namespace Common.Utility {
                 // Installi l'aggiornamento
                 mgr.ApplyUpdatesAndRestart(nuovaVersione!);
             } else return;
+#else
+            Debug.WriteLine($"Controllo Aggiornamento al percorso {updatePath}.");
 #endif
         }
     }

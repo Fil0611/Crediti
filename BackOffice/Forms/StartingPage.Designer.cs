@@ -36,6 +36,7 @@
             simpleButton1.Appearance.Font = new Font("Tahoma", 7.875F, FontStyle.Bold);
             simpleButton1.Appearance.Options.UseBackColor = true;
             simpleButton1.Appearance.Options.UseFont = true;
+            simpleButton1.Cursor = Cursors.Hand;
             simpleButton1.Location = new Point(12, 182);
             simpleButton1.Name = "simpleButton1";
             simpleButton1.Size = new Size(275, 100);
@@ -49,6 +50,7 @@
             simpleButton2.Appearance.Font = new Font("Tahoma", 7.875F, FontStyle.Bold);
             simpleButton2.Appearance.Options.UseBackColor = true;
             simpleButton2.Appearance.Options.UseFont = true;
+            simpleButton2.Enabled = false;
             simpleButton2.Location = new Point(325, 182);
             simpleButton2.Name = "simpleButton2";
             simpleButton2.Size = new Size(275, 100);

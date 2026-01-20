@@ -121,6 +121,7 @@
             barMenuButtonCreateBackup = new DevExpress.XtraBars.BarButtonItem();
             barMenuButtonRestoreBackup = new DevExpress.XtraBars.BarButtonItem();
             barMenuButtonAppInfo = new DevExpress.XtraBars.BarButtonItem();
+            barMenuButtonAppGuide = new DevExpress.XtraBars.BarButtonItem();
             bar3 = new DevExpress.XtraBars.Bar();
             statusBarTextNumClienti = new DevExpress.XtraBars.BarStaticItem();
             statusBarTextNumFornitori = new DevExpress.XtraBars.BarStaticItem();
@@ -186,9 +187,9 @@
             barManager1.DockControls.Add(barDockControlLeft);
             barManager1.DockControls.Add(barDockControlRight);
             barManager1.Form = this;
-            barManager1.Items.AddRange(new DevExpress.XtraBars.BarItem[] { statusBarTextNumClienti, barButtonNuovoCliente, barButtonAggiorna, barButtonAddTest, barButtonElimina, barMenuBackup, barMenuButtonCreateBackup, barMenuButtonRestoreBackup, barButtonModificaCliente, barButtonCreditiCompleti, barMenuApp, barMenuButtonAppInfo, barMenuButtonAppSettings, statusBarTextNumFornitori });
+            barManager1.Items.AddRange(new DevExpress.XtraBars.BarItem[] { statusBarTextNumClienti, barButtonNuovoCliente, barButtonAggiorna, barButtonAddTest, barButtonElimina, barMenuBackup, barMenuButtonCreateBackup, barMenuButtonRestoreBackup, barButtonModificaCliente, barButtonCreditiCompleti, barMenuApp, barMenuButtonAppInfo, barMenuButtonAppSettings, statusBarTextNumFornitori, barMenuButtonAppGuide });
             barManager1.MainMenu = menuBar;
-            barManager1.MaxItemId = 25;
+            barManager1.MaxItemId = 26;
             barManager1.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] { repositoryItemSearchLookUpEdit1 });
             barManager1.StatusBar = bar3;
             // 
@@ -253,7 +254,7 @@
             // 
             barMenuApp.Caption = "?";
             barMenuApp.Id = 20;
-            barMenuApp.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] { new DevExpress.XtraBars.LinkPersistInfo(barMenuButtonAppSettings), new DevExpress.XtraBars.LinkPersistInfo(barMenuBackup), new DevExpress.XtraBars.LinkPersistInfo(barMenuButtonAppInfo) });
+            barMenuApp.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] { new DevExpress.XtraBars.LinkPersistInfo(barMenuButtonAppSettings), new DevExpress.XtraBars.LinkPersistInfo(barMenuBackup), new DevExpress.XtraBars.LinkPersistInfo(barMenuButtonAppInfo), new DevExpress.XtraBars.LinkPersistInfo(barMenuButtonAppGuide) });
             barMenuApp.Name = "barMenuApp";
             // 
             // barMenuButtonAppSettings
@@ -302,6 +303,15 @@
             barMenuButtonAppInfo.Name = "barMenuButtonAppInfo";
             barMenuButtonAppInfo.ItemClick += barMenuButtonAppInfo_ItemClick;
             // 
+            // barMenuButtonAppGuide
+            // 
+            barMenuButtonAppGuide.Caption = "Guida e Documentazione";
+            barMenuButtonAppGuide.Id = 25;
+            barMenuButtonAppGuide.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("barMenuButtonAppGuide.ImageOptions.SvgImage");
+            barMenuButtonAppGuide.ImageOptions.SvgImageSize = new Size(15, 15);
+            barMenuButtonAppGuide.Name = "barMenuButtonAppGuide";
+            barMenuButtonAppGuide.ItemClick += barMenuButtonAppGuide_ItemClick;
+            // 
             // bar3
             // 
             bar3.BarName = "Status bar";
@@ -341,31 +351,31 @@
             barDockControlTop.Dock = DockStyle.Top;
             barDockControlTop.Location = new Point(0, 0);
             barDockControlTop.Manager = barManager1;
-            barDockControlTop.Size = new Size(1770, 44);
+            barDockControlTop.Size = new Size(1770, 45);
             // 
             // barDockControlBottom
             // 
             barDockControlBottom.CausesValidation = false;
             barDockControlBottom.Dock = DockStyle.Bottom;
-            barDockControlBottom.Location = new Point(0, 781);
+            barDockControlBottom.Location = new Point(0, 780);
             barDockControlBottom.Manager = barManager1;
-            barDockControlBottom.Size = new Size(1770, 48);
+            barDockControlBottom.Size = new Size(1770, 49);
             // 
             // barDockControlLeft
             // 
             barDockControlLeft.CausesValidation = false;
             barDockControlLeft.Dock = DockStyle.Left;
-            barDockControlLeft.Location = new Point(0, 44);
+            barDockControlLeft.Location = new Point(0, 45);
             barDockControlLeft.Manager = barManager1;
-            barDockControlLeft.Size = new Size(0, 737);
+            barDockControlLeft.Size = new Size(0, 735);
             // 
             // barDockControlRight
             // 
             barDockControlRight.CausesValidation = false;
             barDockControlRight.Dock = DockStyle.Right;
-            barDockControlRight.Location = new Point(1770, 44);
+            barDockControlRight.Location = new Point(1770, 45);
             barDockControlRight.Manager = barManager1;
-            barDockControlRight.Size = new Size(0, 737);
+            barDockControlRight.Size = new Size(0, 735);
             // 
             // barButtonElimina
             // 
@@ -411,7 +421,7 @@
             gridControl1.MainView = gridClienti;
             gridControl1.MenuManager = barManager1;
             gridControl1.Name = "gridControl1";
-            gridControl1.Size = new Size(1770, 671);
+            gridControl1.Size = new Size(1770, 669);
             gridControl1.TabIndex = 4;
             gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridClienti });
             // 
@@ -659,13 +669,13 @@
             tabPaneClientiFornitori.Controls.Add(tabClienti);
             tabPaneClientiFornitori.Controls.Add(tabFornitori);
             tabPaneClientiFornitori.Dock = DockStyle.Fill;
-            tabPaneClientiFornitori.Location = new Point(0, 44);
+            tabPaneClientiFornitori.Location = new Point(0, 45);
             tabPaneClientiFornitori.Name = "tabPaneClientiFornitori";
             tabPaneClientiFornitori.PageProperties.ShowMode = DevExpress.XtraBars.Navigation.ItemShowMode.ImageAndText;
             tabPaneClientiFornitori.Pages.AddRange(new DevExpress.XtraBars.Navigation.NavigationPageBase[] { tabClienti, tabFornitori });
-            tabPaneClientiFornitori.RegularSize = new Size(1770, 737);
+            tabPaneClientiFornitori.RegularSize = new Size(1770, 735);
             tabPaneClientiFornitori.SelectedPage = tabClienti;
-            tabPaneClientiFornitori.Size = new Size(1770, 737);
+            tabPaneClientiFornitori.Size = new Size(1770, 735);
             tabPaneClientiFornitori.TabIndex = 9;
             tabPaneClientiFornitori.Text = "tabClientiFornitori";
             tabPaneClientiFornitori.SelectedPageChanged += tabPaneClientiFornitori_SelectedPageChanged;
@@ -677,7 +687,7 @@
             tabClienti.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("tabClienti.ImageOptions.SvgImage");
             tabClienti.ImageOptions.SvgImageSize = new Size(15, 15);
             tabClienti.Name = "tabClienti";
-            tabClienti.Size = new Size(1770, 671);
+            tabClienti.Size = new Size(1770, 669);
             // 
             // tabFornitori
             // 
@@ -947,6 +957,7 @@
             Name = "ListaClienti";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Crediti";
+            FormClosing += ListaClienti_FormClosing;
             ((System.ComponentModel.ISupportInitialize)barManager1).EndInit();
             ((System.ComponentModel.ISupportInitialize)repositoryItemSearchLookUpEdit1).EndInit();
             ((System.ComponentModel.ISupportInitialize)repositoryItemSearchLookUpEdit1View).EndInit();
@@ -1021,5 +1032,6 @@
         private DevExpress.XtraBars.BarStaticItem statusBarTextNumFornitori;
         private DevExpress.XtraGrid.Columns.GridColumn colIsFornitore;
         private DevExpress.XtraGrid.Columns.GridColumn colIsFornitore2;
+        private DevExpress.XtraBars.BarButtonItem barMenuButtonAppGuide;
     }
 }

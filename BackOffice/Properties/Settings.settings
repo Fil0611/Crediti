@@ -3,7 +3,7 @@
   <Profiles />
   <Settings>
     <Setting Name="UpdatePath" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">https://github.com/Fil0611/CreditiBO/releases/latest/download</Value>
+      <Value Profile="(Default)">https://github.com/Fil0611/CreditiBackOffice/releases/latest/download</Value>
     </Setting>
   </Settings>
 </SettingsFile>

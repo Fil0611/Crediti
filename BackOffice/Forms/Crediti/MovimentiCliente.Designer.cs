@@ -49,6 +49,7 @@
             bar3 = new DevExpress.XtraBars.Bar();
             statusBarTextNumMovimenti = new DevExpress.XtraBars.BarStaticItem();
             statusBarTextNumMovimentiChiusi = new DevExpress.XtraBars.BarStaticItem();
+            statusBarTextNumSelezionati = new DevExpress.XtraBars.BarStaticItem();
             barDockControlTop = new DevExpress.XtraBars.BarDockControl();
             barDockControlBottom = new DevExpress.XtraBars.BarDockControl();
             barDockControlLeft = new DevExpress.XtraBars.BarDockControl();
@@ -100,9 +101,9 @@
             barManager1.DockControls.Add(barDockControlLeft);
             barManager1.DockControls.Add(barDockControlRight);
             barManager1.Form = this;
-            barManager1.Items.AddRange(new DevExpress.XtraBars.BarItem[] { statusBarTextNumMovimenti, statusBarTextNumMovimentiChiusi, barButtonReportCliente, barButtonDeleteMovimento });
+            barManager1.Items.AddRange(new DevExpress.XtraBars.BarItem[] { statusBarTextNumMovimenti, statusBarTextNumMovimentiChiusi, barButtonReportCliente, barButtonDeleteMovimento, statusBarTextNumSelezionati });
             barManager1.MainMenu = bar2;
-            barManager1.MaxItemId = 5;
+            barManager1.MaxItemId = 6;
             barManager1.StatusBar = bar3;
             // 
             // bar2
@@ -135,7 +136,7 @@
             bar3.DockCol = 0;
             bar3.DockRow = 0;
             bar3.DockStyle = DevExpress.XtraBars.BarDockStyle.Bottom;
-            bar3.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] { new DevExpress.XtraBars.LinkPersistInfo(statusBarTextNumMovimenti), new DevExpress.XtraBars.LinkPersistInfo(statusBarTextNumMovimentiChiusi) });
+            bar3.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] { new DevExpress.XtraBars.LinkPersistInfo(statusBarTextNumMovimenti), new DevExpress.XtraBars.LinkPersistInfo(statusBarTextNumMovimentiChiusi), new DevExpress.XtraBars.LinkPersistInfo(statusBarTextNumSelezionati) });
             bar3.OptionsBar.AllowQuickCustomization = false;
             bar3.OptionsBar.DrawDragBorder = false;
             bar3.OptionsBar.UseWholeRow = true;
@@ -158,6 +159,15 @@
             statusBarTextNumMovimentiChiusi.ItemAppearance.Normal.Options.UseForeColor = true;
             statusBarTextNumMovimentiChiusi.Name = "statusBarTextNumMovimentiChiusi";
             statusBarTextNumMovimentiChiusi.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
+            // 
+            // statusBarTextNumSelezionati
+            // 
+            statusBarTextNumSelezionati.Caption = "0 Selezionati";
+            statusBarTextNumSelezionati.Id = 5;
+            statusBarTextNumSelezionati.ItemAppearance.Normal.ForeColor = Color.Gray;
+            statusBarTextNumSelezionati.ItemAppearance.Normal.Options.UseForeColor = true;
+            statusBarTextNumSelezionati.Name = "statusBarTextNumSelezionati";
+            statusBarTextNumSelezionati.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
             // 
             // barDockControlTop
             // 
@@ -269,13 +279,17 @@
             gridMovimenti.Name = "gridMovimenti";
             gridMovimenti.NewItemRowText = "Clicca qui per inserire un nuovo movimento";
             gridMovimenti.OptionsBehavior.AllowDeleteRows = DevExpress.Utils.DefaultBoolean.True;
+            gridMovimenti.OptionsSelection.MultiSelect = true;
+            gridMovimenti.OptionsSelection.MultiSelectMode = DevExpress.XtraGrid.Views.Grid.GridMultiSelectMode.CheckBoxRowSelect;
             gridMovimenti.OptionsView.NewItemRowPosition = DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.Top;
             gridMovimenti.OptionsView.ShowFooter = true;
             gridMovimenti.SortInfo.AddRange(new DevExpress.XtraGrid.Columns.GridColumnSortInfo[] { new DevExpress.XtraGrid.Columns.GridColumnSortInfo(colDataCreato, DevExpress.Data.ColumnSortOrder.Descending) });
             gridMovimenti.RowClick += gridMovimenti_RowClick;
             gridMovimenti.RowStyle += gridMovimenti_RowStyle;
+            gridMovimenti.SelectionChanged += gridMovimenti_SelectionChanged;
             gridMovimenti.CellValueChanging += gridMovimenti_CellValueChanging;
             gridMovimenti.ValidateRow += gridTest_ValidateRow;
+            gridMovimenti.RowUpdated += gridMovimenti_RowUpdated;
             gridMovimenti.KeyDown += gridMovimenti_KeyDown;
             gridMovimenti.RowCountChanged += gridMovimenti_RowCountChanged;
             // 
@@ -308,7 +322,7 @@
             colImporto.Name = "colImporto";
             colImporto.Summary.AddRange(new DevExpress.XtraGrid.GridSummaryItem[] { new DevExpress.XtraGrid.GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "Importo", "{0:c2}") });
             colImporto.Visible = true;
-            colImporto.VisibleIndex = 2;
+            colImporto.VisibleIndex = 3;
             colImporto.Width = 230;
             // 
             // repositoryItemCalcEdit1
@@ -335,7 +349,7 @@
             colImportoPagato.Name = "colImportoPagato";
             colImportoPagato.Summary.AddRange(new DevExpress.XtraGrid.GridSummaryItem[] { new DevExpress.XtraGrid.GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "ImportoPagato", "{0:c2}") });
             colImportoPagato.Visible = true;
-            colImportoPagato.VisibleIndex = 3;
+            colImportoPagato.VisibleIndex = 4;
             colImportoPagato.Width = 222;
             // 
             // repositoryItemCalcEdit2
@@ -364,7 +378,7 @@
             colSaldo.UnboundDataType = typeof(float);
             colSaldo.UnboundExpression = "Iif(IsNullOrEmpty([ImportoPagato]), [Importo], [Importo] - [ImportoPagato])";
             colSaldo.Visible = true;
-            colSaldo.VisibleIndex = 4;
+            colSaldo.VisibleIndex = 5;
             colSaldo.Width = 170;
             // 
             // colDataCreato
@@ -380,7 +394,7 @@
             colDataCreato.Name = "colDataCreato";
             colDataCreato.SortMode = DevExpress.XtraGrid.ColumnSortMode.Value;
             colDataCreato.Visible = true;
-            colDataCreato.VisibleIndex = 0;
+            colDataCreato.VisibleIndex = 1;
             colDataCreato.Width = 211;
             // 
             // repositoryItemDateEdit3
@@ -415,7 +429,7 @@
             colDataChiuso.MinWidth = 40;
             colDataChiuso.Name = "colDataChiuso";
             colDataChiuso.Visible = true;
-            colDataChiuso.VisibleIndex = 5;
+            colDataChiuso.VisibleIndex = 6;
             colDataChiuso.Width = 224;
             // 
             // repositoryItemDateEdit1
@@ -443,7 +457,7 @@
             colRifDoc.MinWidth = 40;
             colRifDoc.Name = "colRifDoc";
             colRifDoc.Visible = true;
-            colRifDoc.VisibleIndex = 1;
+            colRifDoc.VisibleIndex = 2;
             colRifDoc.Width = 200;
             // 
             // colIsChiuso
@@ -455,7 +469,7 @@
             colIsChiuso.Name = "colIsChiuso";
             colIsChiuso.Tag = false;
             colIsChiuso.Visible = true;
-            colIsChiuso.VisibleIndex = 6;
+            colIsChiuso.VisibleIndex = 7;
             colIsChiuso.Width = 167;
             // 
             // repositoryItemCheckEdit1
@@ -545,6 +559,8 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Movimenti Cliente";
             FormClosing += MovimentiCliente_FormClosing;
+            Move += MovimentiCliente_Move;
+            Resize += MovimentiCliente_Resize;
             ((System.ComponentModel.ISupportInitialize)barManager1).EndInit();
             ((System.ComponentModel.ISupportInitialize)gridControl1).EndInit();
             ((System.ComponentModel.ISupportInitialize)gridMovimenti).EndInit();
@@ -599,5 +615,6 @@
         private DevExpress.XtraGrid.Columns.GridColumn colSaldo;
         private DevExpress.XtraBars.BarButtonItem barButtonDeleteMovimento;
         private DevExpress.XtraBars.PopupMenu popupMenuRow;
+        private DevExpress.XtraBars.BarStaticItem statusBarTextNumSelezionati;
     }
 }

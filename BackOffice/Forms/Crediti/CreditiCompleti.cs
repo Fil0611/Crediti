@@ -1,4 +1,6 @@
-﻿namespace BackOffice.Forms.Crediti {
+﻿using System.Diagnostics;
+
+namespace BackOffice.Forms.Crediti {
     public partial class CreditiCompleti : Form {
         public CreditiCompleti() {
             InitializeComponent();
@@ -33,6 +35,24 @@
 
         private void CreditiCompleti_FormClosing(object sender, FormClosingEventArgs e) {
             this.DialogResult = DialogResult.OK;
+        }
+
+        private void gridViewCreditiCompleti_RowStyle(object sender, DevExpress.XtraGrid.Views.Grid.RowStyleEventArgs e) {
+            object rowOpenDate = gridViewCreditiCompleti.GetRowCellValue(e.RowHandle, "DataCreato");
+
+            // Testo in rosso e in grassetto se il movimento è aperto da più di 30 giorni
+            if (rowOpenDate != DBNull.Value && rowOpenDate != null) {
+                DateOnly date = (DateOnly)rowOpenDate;
+                var daysTillOpened = DateTime.Today - date.ToDateTime(new(0, 0));
+                if (daysTillOpened.Days >= 30) {
+                    // Colore testo in rosso
+                    e.Appearance.ForeColor = Color.Red;
+
+                    // Testo in corsivo
+                    e.Appearance.Font = new(e.Appearance.Font, FontStyle.Bold);
+                }
+                Debug.WriteLine($"Handle: {e.RowHandle} - {daysTillOpened.Days}");
+            }
         }
     }
 }
