@@ -351,31 +351,31 @@
             barDockControlTop.Dock = DockStyle.Top;
             barDockControlTop.Location = new Point(0, 0);
             barDockControlTop.Manager = barManager1;
-            barDockControlTop.Size = new Size(1770, 45);
+            barDockControlTop.Size = new Size(1770, 44);
             // 
             // barDockControlBottom
             // 
             barDockControlBottom.CausesValidation = false;
             barDockControlBottom.Dock = DockStyle.Bottom;
-            barDockControlBottom.Location = new Point(0, 780);
+            barDockControlBottom.Location = new Point(0, 781);
             barDockControlBottom.Manager = barManager1;
-            barDockControlBottom.Size = new Size(1770, 49);
+            barDockControlBottom.Size = new Size(1770, 48);
             // 
             // barDockControlLeft
             // 
             barDockControlLeft.CausesValidation = false;
             barDockControlLeft.Dock = DockStyle.Left;
-            barDockControlLeft.Location = new Point(0, 45);
+            barDockControlLeft.Location = new Point(0, 44);
             barDockControlLeft.Manager = barManager1;
-            barDockControlLeft.Size = new Size(0, 735);
+            barDockControlLeft.Size = new Size(0, 737);
             // 
             // barDockControlRight
             // 
             barDockControlRight.CausesValidation = false;
             barDockControlRight.Dock = DockStyle.Right;
-            barDockControlRight.Location = new Point(1770, 45);
+            barDockControlRight.Location = new Point(1770, 44);
             barDockControlRight.Manager = barManager1;
-            barDockControlRight.Size = new Size(0, 735);
+            barDockControlRight.Size = new Size(0, 737);
             // 
             // barButtonElimina
             // 
@@ -421,7 +421,7 @@
             gridControl1.MainView = gridClienti;
             gridControl1.MenuManager = barManager1;
             gridControl1.Name = "gridControl1";
-            gridControl1.Size = new Size(1770, 669);
+            gridControl1.Size = new Size(1770, 671);
             gridControl1.TabIndex = 4;
             gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridClienti });
             // 
@@ -668,14 +668,15 @@
             tabPaneClientiFornitori.AllowHtmlDraw = false;
             tabPaneClientiFornitori.Controls.Add(tabClienti);
             tabPaneClientiFornitori.Controls.Add(tabFornitori);
+            tabPaneClientiFornitori.Cursor = Cursors.Hand;
             tabPaneClientiFornitori.Dock = DockStyle.Fill;
-            tabPaneClientiFornitori.Location = new Point(0, 45);
+            tabPaneClientiFornitori.Location = new Point(0, 44);
             tabPaneClientiFornitori.Name = "tabPaneClientiFornitori";
             tabPaneClientiFornitori.PageProperties.ShowMode = DevExpress.XtraBars.Navigation.ItemShowMode.ImageAndText;
             tabPaneClientiFornitori.Pages.AddRange(new DevExpress.XtraBars.Navigation.NavigationPageBase[] { tabClienti, tabFornitori });
-            tabPaneClientiFornitori.RegularSize = new Size(1770, 735);
+            tabPaneClientiFornitori.RegularSize = new Size(1770, 737);
             tabPaneClientiFornitori.SelectedPage = tabClienti;
-            tabPaneClientiFornitori.Size = new Size(1770, 735);
+            tabPaneClientiFornitori.Size = new Size(1770, 737);
             tabPaneClientiFornitori.TabIndex = 9;
             tabPaneClientiFornitori.Text = "tabClientiFornitori";
             tabPaneClientiFornitori.SelectedPageChanged += tabPaneClientiFornitori_SelectedPageChanged;
@@ -687,7 +688,7 @@
             tabClienti.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("tabClienti.ImageOptions.SvgImage");
             tabClienti.ImageOptions.SvgImageSize = new Size(15, 15);
             tabClienti.Name = "tabClienti";
-            tabClienti.Size = new Size(1770, 669);
+            tabClienti.Size = new Size(1770, 671);
             // 
             // tabFornitori
             // 
@@ -696,7 +697,7 @@
             tabFornitori.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("tabFornitori.ImageOptions.SvgImage");
             tabFornitori.ImageOptions.SvgImageSize = new Size(15, 15);
             tabFornitori.Name = "tabFornitori";
-            tabFornitori.Size = new Size(1770, 669);
+            tabFornitori.Size = new Size(1770, 671);
             // 
             // gridControl2
             // 
@@ -707,7 +708,7 @@
             gridControl2.MainView = gridFornitori;
             gridControl2.MenuManager = barManager1;
             gridControl2.Name = "gridControl2";
-            gridControl2.Size = new Size(1770, 669);
+            gridControl2.Size = new Size(1770, 671);
             gridControl2.TabIndex = 5;
             gridControl2.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridFornitori });
             // 

@@ -115,6 +115,7 @@
             // 
             // buttonSave
             // 
+            buttonSave.Cursor = Cursors.Hand;
             buttonSave.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("buttonSave.ImageOptions.SvgImage");
             buttonSave.ImageOptions.SvgImageSize = new Size(15, 15);
             buttonSave.Location = new Point(1016, 611);
@@ -127,6 +128,7 @@
             // 
             // buttonCheckUpdates
             // 
+            buttonCheckUpdates.Cursor = Cursors.Hand;
             buttonCheckUpdates.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("buttonCheckUpdates.ImageOptions.SvgImage");
             buttonCheckUpdates.ImageOptions.SvgImageSize = new Size(15, 15);
             buttonCheckUpdates.Location = new Point(48, 516);

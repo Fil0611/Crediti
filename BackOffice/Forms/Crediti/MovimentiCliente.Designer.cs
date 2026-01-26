@@ -175,31 +175,31 @@
             barDockControlTop.Dock = DockStyle.Top;
             barDockControlTop.Location = new Point(0, 0);
             barDockControlTop.Manager = barManager1;
-            barDockControlTop.Size = new Size(1630, 45);
+            barDockControlTop.Size = new Size(1630, 44);
             // 
             // barDockControlBottom
             // 
             barDockControlBottom.CausesValidation = false;
             barDockControlBottom.Dock = DockStyle.Bottom;
-            barDockControlBottom.Location = new Point(0, 881);
+            barDockControlBottom.Location = new Point(0, 882);
             barDockControlBottom.Manager = barManager1;
-            barDockControlBottom.Size = new Size(1630, 49);
+            barDockControlBottom.Size = new Size(1630, 48);
             // 
             // barDockControlLeft
             // 
             barDockControlLeft.CausesValidation = false;
             barDockControlLeft.Dock = DockStyle.Left;
-            barDockControlLeft.Location = new Point(0, 45);
+            barDockControlLeft.Location = new Point(0, 44);
             barDockControlLeft.Manager = barManager1;
-            barDockControlLeft.Size = new Size(0, 836);
+            barDockControlLeft.Size = new Size(0, 838);
             // 
             // barDockControlRight
             // 
             barDockControlRight.CausesValidation = false;
             barDockControlRight.Dock = DockStyle.Right;
-            barDockControlRight.Location = new Point(1630, 45);
+            barDockControlRight.Location = new Point(1630, 44);
             barDockControlRight.Manager = barManager1;
-            barDockControlRight.Size = new Size(0, 836);
+            barDockControlRight.Size = new Size(0, 838);
             // 
             // barButtonDeleteMovimento
             // 
@@ -413,6 +413,7 @@
             repositoryItemDateEdit3.MaskSettings.Set("culture", "it-IT");
             repositoryItemDateEdit3.MaskSettings.Set("MaskManagerType", typeof(DevExpress.Data.Mask.DateOnlyMaskManager));
             repositoryItemDateEdit3.MaskSettings.Set("MaskManagerSignature", "allowNull=False");
+            repositoryItemDateEdit3.MaskSettings.Set("useAdvancingCaret", true);
             repositoryItemDateEdit3.Name = "repositoryItemDateEdit3";
             repositoryItemDateEdit3.UseAdvancedMode = DevExpress.Utils.DefaultBoolean.True;
             repositoryItemDateEdit3.UseMaskAsDisplayFormat = true;
@@ -444,6 +445,7 @@
             repositoryItemDateEdit1.MaskSettings.Set("culture", "it-IT");
             repositoryItemDateEdit1.MaskSettings.Set("MaskManagerType", typeof(DevExpress.Data.Mask.DateOnlyMaskManager));
             repositoryItemDateEdit1.MaskSettings.Set("MaskManagerSignature", "allowNull=False");
+            repositoryItemDateEdit1.MaskSettings.Set("useAdvancingCaret", true);
             repositoryItemDateEdit1.Name = "repositoryItemDateEdit1";
             repositoryItemDateEdit1.UseAdvancedMode = DevExpress.Utils.DefaultBoolean.True;
             repositoryItemDateEdit1.UseMaskAsDisplayFormat = true;

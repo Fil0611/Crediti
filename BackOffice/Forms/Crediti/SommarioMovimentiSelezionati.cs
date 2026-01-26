@@ -1,5 +1,6 @@
 ﻿using Common.Utility;
 using DevExpress.CodeParser;
+using DevExpress.XtraEditors;
 using System.Configuration;
 using System.Diagnostics;
 using System.Globalization;
@@ -33,9 +34,13 @@ namespace BackOffice.Forms.Crediti {
                     totImportiPagati = value.Sum(mov => mov.ImportoPagato);
                     totSaldi = totImporti - totImportiPagati;
 
+                    Debug.WriteLine($"{totImporti} - {totImportiPagati} - {totSaldi}");
+
                     labelTextTotImporti.Text = FormatToCurrencyString(totImporti);
                     labelTextTotImportiPagati.Text = FormatToCurrencyString(totImportiPagati);
                     labelTextTotSaldi.Text = FormatToCurrencyString(totSaldi);
+
+                    Debug.WriteLine($"TOTSALDITEXT: {labelTotSaldi.Text}");
                 }
             }
         }
@@ -47,7 +52,7 @@ namespace BackOffice.Forms.Crediti {
 
         // METODI
         private string FormatToCurrencyString(float? val) {
-            if (val > 0 && val != null) return $"{val.Value.ToString("C", CultureInfo.CurrentCulture)}";
+            if (val != null) return $"{val.Value.ToString("C", CultureInfo.CurrentCulture)}";
             else return "0,00 €";
         }
 
@@ -60,18 +65,26 @@ namespace BackOffice.Forms.Crediti {
             if (val == null || val == 0 || val == totSaldi) {
                 buttonSalda.Text = "Salda Tutti";
                 saldaTutto = true;
-            } else {
+            }
+            else {
                 buttonSalda.Text = "Salda (più vecchio prima)";
                 saldaTutto = false;
             }
         }
 
         private void buttonSalda_Click(object sender, EventArgs e) {
+            if (totSaldi < 0) {
+                if (XtraMessageBox.Show("Il saldo totale è negativo.\nGli importi pagati esistenti verranno sovrascritti.\nSei sicuro di voler saldare i movimenti?", "Chiusura Movimenti", MessageBoxButtons.YesNo) == DialogResult.No) {
+                    return;
+                }
+            }
+
             if (saldaTutto) {
                 foreach (Movimento mov in _movimenti) {
                     deltaMovimenti.Add(new(mov.ID, isChiuso: true));
                 }
-            } else {
+            }
+            else {
                 // Ordino i movimento per data di apertura (più vecchio prima)
                 movimenti = movimenti.OrderBy(mov => mov.DataCreato).ToList();
                 //foreach (var mov in _movimenti) Debug.WriteLine($"{mov.ID} - {mov.Importo}/{mov.ImportoPagato} - {mov.DataCreato}");
@@ -90,7 +103,8 @@ namespace BackOffice.Forms.Crediti {
 
                     if (val >= saldoMov) {
                         deltaMovimenti.Add(new(mov.ID, isChiuso: true));
-                    } else if (val < saldoMov) {
+                    }
+                    else if (val < saldoMov) {
                         deltaMovimenti.Add(new(mov.ID, val, false));
                         break;
                     }
@@ -98,7 +112,7 @@ namespace BackOffice.Forms.Crediti {
                     val -= saldoMov;
                 }
             }
-                this.Close();
+            this.Close();
         }
     }
 

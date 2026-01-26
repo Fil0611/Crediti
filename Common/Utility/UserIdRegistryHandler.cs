@@ -8,7 +8,7 @@ namespace Common.Utility {
         private const string RegistryPath = @"Software\FilBatta\Crediti\Ordini";
         private const string ValueName = "UserID";
 
-        private static readonly HttpClient client = new HttpClient();
+        private static readonly HttpClient client = new();
 
         public static async Task<string> GetOrCreateUserId() {
             using (RegistryKey? key = Registry.CurrentUser.OpenSubKey(RegistryPath, true)) {

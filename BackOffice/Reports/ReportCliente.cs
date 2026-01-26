@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel;
 using System.IO;
 
-namespace Crediti.Reports {
+namespace BackOffice.Reports {
     public partial class ReportCliente : DevExpress.XtraReports.UI.XtraReport {
         public ReportCliente() {
             InitializeComponent();

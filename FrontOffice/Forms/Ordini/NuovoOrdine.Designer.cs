@@ -80,6 +80,7 @@
             // 
             // buttonCancel
             // 
+            buttonCancel.Cursor = Cursors.Hand;
             buttonCancel.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("buttonCancel.ImageOptions.SvgImage");
             buttonCancel.ImageOptions.SvgImageSize = new Size(15, 15);
             buttonCancel.Location = new Point(621, 561);
@@ -91,6 +92,7 @@
             // 
             // buttonCreateOrdine
             // 
+            buttonCreateOrdine.Cursor = Cursors.Hand;
             buttonCreateOrdine.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("buttonCreateOrdine.ImageOptions.SvgImage");
             buttonCreateOrdine.ImageOptions.SvgImageSize = new Size(15, 15);
             buttonCreateOrdine.Location = new Point(919, 561);

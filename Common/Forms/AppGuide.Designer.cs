@@ -36,7 +36,7 @@
             webView21.Location = new Point(0, 0);
             webView21.Name = "webView21";
             webView21.Size = new Size(1411, 908);
-            webView21.Source = new Uri("https://www.google.it/", UriKind.Absolute);
+            webView21.Source = new Uri("https://filbatta.gitbook.io/crediti/", UriKind.Absolute);
             webView21.TabIndex = 0;
             webView21.ZoomFactor = 1D;
             // 

@@ -9,6 +9,7 @@ using System.Text.Json.Nodes;
 namespace Common.Utility {
     public class OrdiniHandler {
         private enum OrdiniEndpoint {
+            Test,
             Fornitori,
             Ordini,
             Articoli
@@ -18,6 +19,9 @@ namespace Common.Utility {
             string url = $"{Properties.Settings.Default.APIOrdini}";
 
             switch (endpoint) {
+                case OrdiniEndpoint.Test:
+                    url += "/test";
+                    break;
                 case OrdiniEndpoint.Fornitori:
                     url += "/fornitori";
                     break;
@@ -34,6 +38,31 @@ namespace Common.Utility {
             client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
             return client;
+        }
+
+        public static async Task<bool> IsDBUp() {
+            const int maxAttempts = 3;
+            TimeSpan timeout = TimeSpan.FromSeconds(3);
+
+            HttpClient client = new OrdiniHandler().SetupHttpClient(OrdiniEndpoint.Test);
+
+            for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+                try {
+                    using var cts = new CancellationTokenSource(timeout);
+                    HttpResponseMessage response = await client.GetAsync("", cts.Token);
+
+                    if (response.IsSuccessStatusCode) return true;
+                } catch (OperationCanceledException) {
+                    // timeout -> ritento
+                    Debug.WriteLine($"Timeout n. {attempt}. Ritento.");
+                } catch (HttpRequestException) {
+                    // errore rete -> ritento
+                    Debug.WriteLine($"Errore rete n. {attempt}. Ritento.");
+                }
+
+                await Task.Delay(500); // piccolo respiro
+            }
+            return false;
         }
 
         // ORDINI

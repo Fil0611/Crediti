@@ -13,18 +13,25 @@ namespace BackOffice.Forms {
         private JsonSettingsHandler settingsHandler = new();
 
         // EVENTI
-        private void simpleButton1_Click(object sender, EventArgs e) {
+        private void buttonCrediti_Click(object sender, EventArgs e) {
             var FormCrediti = new ListaClienti();
             FormCrediti.Show(this);
         }
 
-        private void simpleButton2_Click(object sender, EventArgs e) {
+        private void buttonOrdini_Click(object sender, EventArgs e) {
             var FormOrdini = new ListaOrdini();
             FormOrdini.Show(this);
         }
 
         private async void StartingPage_Load(object sender, EventArgs e) {
             if (settingsHandler.settings.UpdateSettings.AutoUpdate) await Updater.CheckUpdate(Properties.Settings.Default.UpdatePath);
+            if (!Properties.Settings.Default.IsOrdiniDBUp) {
+                buttonOrdini.Enabled = false;
+                labelOrdiniAvailability.Visible = true;
+            } else {
+                //buttonOrdini.Enabled = true;
+                labelOrdiniAvailability.Visible = false;
+            }
         }
     }
 }

@@ -49,6 +49,7 @@
             // buttonModificaClienteAnnulla
             // 
             buttonModificaClienteAnnulla.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            buttonModificaClienteAnnulla.Cursor = Cursors.Hand;
             buttonModificaClienteAnnulla.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("buttonModificaClienteAnnulla.ImageOptions.SvgImage");
             buttonModificaClienteAnnulla.Location = new Point(477, 323);
             buttonModificaClienteAnnulla.Name = "buttonModificaClienteAnnulla";
@@ -162,6 +163,7 @@
             // buttonModificaClienteModifica
             // 
             buttonModificaClienteModifica.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            buttonModificaClienteModifica.Cursor = Cursors.Hand;
             buttonModificaClienteModifica.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("buttonModificaClienteModifica.ImageOptions.SvgImage");
             buttonModificaClienteModifica.Location = new Point(731, 323);
             buttonModificaClienteModifica.Name = "buttonModificaClienteModifica";

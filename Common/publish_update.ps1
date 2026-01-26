@@ -61,6 +61,11 @@ function Publish-App {
 
     $outputFolder = "$projectPath\bin\Release\net8.0-windows\publish\win-x64"
 
+    #if (Test-Path $outputFolder) {
+    #    Write-Host "`n=== PULIZIA CARTELLA DI OUTPUT -> $packTitle ==="
+    #    Remove-Item "$outputFolder\*" -Recurse -Force
+    #}
+
     Write-Host "`n=== DOTNET PUBLISH -> $packTitle ==="
 
     dotnet publish "$projectPath" `
@@ -87,7 +92,7 @@ function Publish-App {
         --packTitle $packTitle `
         --mainExe $exeName `
         -i $iconPath `
-        --exclude '(^|/|\\)(Releases|cs|de|es|fr|ja|ko|pl|pt-BR|ru|tr|zh-Hans|zh-Hant|Crediti.exe)(/|\\).*' `
+        --exclude '(^|/|\\)(Releases|cs|de|es|fr|ja|ko|pl|pt-BR|ru|tr|zh-Hans|zh-Hant)(/|\\).*' `
         --noPortable
 
     Write-Host "`n=== VELOPACK UPLOAD -> $packTitle ==="

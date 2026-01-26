@@ -1,4 +1,4 @@
-﻿namespace Crediti.Reports {
+﻿namespace BackOffice.Reports {
     partial class ReportCliente {
         /// <summary>
         /// Required designer variable.

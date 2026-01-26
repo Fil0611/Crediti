@@ -53,6 +53,7 @@
             tablePanel1.Controls.Add(textImportoPagato);
             tablePanel1.Dock = DockStyle.Fill;
             tablePanel1.Location = new Point(0, 0);
+            tablePanel1.Margin = new Padding(4, 2, 4, 2);
             tablePanel1.Name = "tablePanel1";
             tablePanel1.Rows.AddRange(new DevExpress.Utils.Layout.TablePanelRow[] { new DevExpress.Utils.Layout.TablePanelRow(DevExpress.Utils.Layout.TablePanelEntityStyle.Relative, 20F), new DevExpress.Utils.Layout.TablePanelRow(DevExpress.Utils.Layout.TablePanelEntityStyle.Relative, 20F), new DevExpress.Utils.Layout.TablePanelRow(DevExpress.Utils.Layout.TablePanelEntityStyle.Relative, 5F), new DevExpress.Utils.Layout.TablePanelRow(DevExpress.Utils.Layout.TablePanelEntityStyle.Relative, 20F) });
             tablePanel1.Size = new Size(914, 198);
@@ -64,12 +65,13 @@
             tablePanel1.SetColumn(separatorControl1, 2);
             separatorControl1.Dock = DockStyle.Fill;
             separatorControl1.LineOrientation = Orientation.Vertical;
-            separatorControl1.LineThickness = 5;
-            separatorControl1.Location = new Point(587, 24);
+            separatorControl1.LineThickness = 4;
+            separatorControl1.Location = new Point(587, 22);
+            separatorControl1.Margin = new Padding(4, 2, 4, 2);
             separatorControl1.Name = "separatorControl1";
             tablePanel1.SetRow(separatorControl1, 0);
             tablePanel1.SetRowSpan(separatorControl1, 2);
-            separatorControl1.Size = new Size(20, 88);
+            separatorControl1.Size = new Size(20, 92);
             separatorControl1.TabIndex = 8;
             // 
             // labelTextTotSaldi
@@ -78,10 +80,11 @@
             labelTextTotSaldi.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             tablePanel1.SetColumn(labelTextTotSaldi, 3);
             labelTextTotSaldi.Dock = DockStyle.Fill;
-            labelTextTotSaldi.Location = new Point(615, 72);
+            labelTextTotSaldi.Location = new Point(615, 70);
+            labelTextTotSaldi.Margin = new Padding(4, 2, 4, 2);
             labelTextTotSaldi.Name = "labelTextTotSaldi";
             tablePanel1.SetRow(labelTextTotSaldi, 1);
-            labelTextTotSaldi.Size = new Size(273, 40);
+            labelTextTotSaldi.Size = new Size(273, 44);
             labelTextTotSaldi.TabIndex = 7;
             labelTextTotSaldi.Text = "0,00 €";
             // 
@@ -91,10 +94,11 @@
             labelTextTotImportiPagati.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             tablePanel1.SetColumn(labelTextTotImportiPagati, 1);
             labelTextTotImportiPagati.Dock = DockStyle.Fill;
-            labelTextTotImportiPagati.Location = new Point(307, 72);
+            labelTextTotImportiPagati.Location = new Point(307, 70);
+            labelTextTotImportiPagati.Margin = new Padding(4, 2, 4, 2);
             labelTextTotImportiPagati.Name = "labelTextTotImportiPagati";
             tablePanel1.SetRow(labelTextTotImportiPagati, 1);
-            labelTextTotImportiPagati.Size = new Size(273, 40);
+            labelTextTotImportiPagati.Size = new Size(273, 44);
             labelTextTotImportiPagati.TabIndex = 6;
             labelTextTotImportiPagati.Text = "0,00 €";
             // 
@@ -104,10 +108,11 @@
             labelTextTotImporti.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             tablePanel1.SetColumn(labelTextTotImporti, 0);
             labelTextTotImporti.Dock = DockStyle.Fill;
-            labelTextTotImporti.Location = new Point(26, 72);
+            labelTextTotImporti.Location = new Point(26, 70);
+            labelTextTotImporti.Margin = new Padding(4, 2, 4, 2);
             labelTextTotImporti.Name = "labelTextTotImporti";
             tablePanel1.SetRow(labelTextTotImporti, 1);
-            labelTextTotImporti.Size = new Size(273, 40);
+            labelTextTotImporti.Size = new Size(273, 44);
             labelTextTotImporti.TabIndex = 5;
             labelTextTotImporti.Text = "0,00 €";
             // 
@@ -119,10 +124,11 @@
             labelTotSaldi.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             tablePanel1.SetColumn(labelTotSaldi, 3);
             labelTotSaldi.Dock = DockStyle.Fill;
-            labelTotSaldi.Location = new Point(615, 24);
+            labelTotSaldi.Location = new Point(615, 22);
+            labelTotSaldi.Margin = new Padding(4, 2, 4, 2);
             labelTotSaldi.Name = "labelTotSaldi";
             tablePanel1.SetRow(labelTotSaldi, 0);
-            labelTotSaldi.Size = new Size(273, 40);
+            labelTotSaldi.Size = new Size(273, 44);
             labelTotSaldi.TabIndex = 4;
             labelTotSaldi.Text = "Tot. Saldi";
             // 
@@ -134,10 +140,11 @@
             labelTotImporti.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             tablePanel1.SetColumn(labelTotImporti, 0);
             labelTotImporti.Dock = DockStyle.Fill;
-            labelTotImporti.Location = new Point(26, 24);
+            labelTotImporti.Location = new Point(26, 22);
+            labelTotImporti.Margin = new Padding(4, 2, 4, 2);
             labelTotImporti.Name = "labelTotImporti";
             tablePanel1.SetRow(labelTotImporti, 0);
-            labelTotImporti.Size = new Size(273, 40);
+            labelTotImporti.Size = new Size(273, 44);
             labelTotImporti.TabIndex = 2;
             labelTotImporti.Text = "Tot. Importi";
             // 
@@ -149,20 +156,24 @@
             labelTotImportiPagati.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             tablePanel1.SetColumn(labelTotImportiPagati, 1);
             labelTotImportiPagati.Dock = DockStyle.Fill;
-            labelTotImportiPagati.Location = new Point(307, 24);
+            labelTotImportiPagati.Location = new Point(307, 22);
+            labelTotImportiPagati.Margin = new Padding(4, 2, 4, 2);
             labelTotImportiPagati.Name = "labelTotImportiPagati";
             tablePanel1.SetRow(labelTotImportiPagati, 0);
-            labelTotImportiPagati.Size = new Size(273, 40);
+            labelTotImportiPagati.Size = new Size(273, 44);
             labelTotImportiPagati.TabIndex = 3;
             labelTotImportiPagati.Text = "Tot. Importi Pagati";
             // 
             // buttonSalda
             // 
             tablePanel1.SetColumn(buttonSalda, 3);
-            buttonSalda.Location = new Point(615, 132);
+            buttonSalda.Cursor = Cursors.Hand;
+            buttonSalda.Dock = DockStyle.Fill;
+            buttonSalda.Location = new Point(615, 130);
+            buttonSalda.Margin = new Padding(4, 2, 4, 2);
             buttonSalda.Name = "buttonSalda";
             tablePanel1.SetRow(buttonSalda, 3);
-            buttonSalda.Size = new Size(273, 40);
+            buttonSalda.Size = new Size(273, 44);
             buttonSalda.TabIndex = 0;
             buttonSalda.Text = "Salda Tutti";
             buttonSalda.Click += buttonSalda_Click;
@@ -172,6 +183,7 @@
             tablePanel1.SetColumn(textImportoPagato, 0);
             tablePanel1.SetColumnSpan(textImportoPagato, 2);
             textImportoPagato.Location = new Point(26, 132);
+            textImportoPagato.Margin = new Padding(4, 2, 4, 2);
             textImportoPagato.Name = "textImportoPagato";
             textImportoPagato.Properties.AllowNullInput = DevExpress.Utils.DefaultBoolean.False;
             textImportoPagato.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
@@ -194,10 +206,10 @@
             ClientSize = new Size(914, 198);
             Controls.Add(tablePanel1);
             FormBorderStyle = FormBorderStyle.None;
+            Margin = new Padding(4, 2, 4, 2);
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "SommarioMovimentiSelezionati";
-            Opacity = 0.8D;
             ShowIcon = false;
             ShowInTaskbar = false;
             Text = "SommarioMovimentiSelezionati";
@@ -210,8 +222,6 @@
         }
 
         #endregion
-
-        private DevExpress.Utils.Layout.TablePanel tablePanel1;
         private DevExpress.XtraEditors.SimpleButton buttonSalda;
         private DevExpress.XtraEditors.LabelControl labelTotImporti;
         private DevExpress.XtraEditors.LabelControl labelTotSaldi;
@@ -221,5 +231,6 @@
         private DevExpress.XtraEditors.LabelControl labelTextTotImportiPagati;
         private DevExpress.XtraEditors.LabelControl labelTextTotImporti;
         private DevExpress.XtraEditors.SeparatorControl separatorControl1;
+        public DevExpress.Utils.Layout.TablePanel tablePanel1;
     }
 }

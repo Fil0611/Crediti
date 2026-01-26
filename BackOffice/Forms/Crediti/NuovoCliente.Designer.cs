@@ -51,6 +51,7 @@
             // buttonNuovoClienteAggiungi
             // 
             buttonNuovoClienteAggiungi.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            buttonNuovoClienteAggiungi.Cursor = Cursors.Hand;
             buttonNuovoClienteAggiungi.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("buttonNuovoClienteAggiungi.ImageOptions.SvgImage");
             buttonNuovoClienteAggiungi.Location = new Point(731, 321);
             buttonNuovoClienteAggiungi.Name = "buttonNuovoClienteAggiungi";
@@ -164,6 +165,7 @@
             // buttonNuovoClienteAnnulla
             // 
             buttonNuovoClienteAnnulla.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            buttonNuovoClienteAnnulla.Cursor = Cursors.Hand;
             buttonNuovoClienteAnnulla.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("buttonNuovoClienteAnnulla.ImageOptions.SvgImage");
             buttonNuovoClienteAnnulla.Location = new Point(477, 321);
             buttonNuovoClienteAnnulla.Name = "buttonNuovoClienteAnnulla";
@@ -174,6 +176,7 @@
             // 
             // toggleClienteIsFornitore
             // 
+            toggleClienteIsFornitore.Cursor = Cursors.Hand;
             toggleClienteIsFornitore.Location = new Point(118, 343);
             toggleClienteIsFornitore.Name = "toggleClienteIsFornitore";
             toggleClienteIsFornitore.Properties.GlyphAlignment = DevExpress.Utils.HorzAlignment.Far;

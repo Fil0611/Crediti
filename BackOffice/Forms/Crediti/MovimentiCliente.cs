@@ -1,5 +1,7 @@
-﻿using Crediti.Reports;
+﻿using BackOffice.Reports;
 using Common.Utility;
+using DevExpress.CodeParser;
+using DevExpress.Mvvm.Xpf;
 using DevExpress.XtraEditors;
 using DevExpress.XtraReports.UI;
 using Microsoft.Data.Sqlite;
@@ -7,14 +9,13 @@ using System.Data;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
-using DevExpress.Mvvm.Xpf;
 
 namespace BackOffice.Forms.Crediti {
     public partial class MovimentiCliente : Form {
         public MovimentiCliente() {
             InitializeComponent();
 
-            sommarioMovimentiSelezionatiForm.FormClosing += SommarioMovimentiSelezionatiSelezionati_FormClosing;
+            SubscribeSommarioEvents();
         }
 
         [method: SetsRequiredMembers]
@@ -339,15 +340,37 @@ namespace BackOffice.Forms.Crediti {
         private void PositionSommario() {
             if (!isSommarioShowing) return;
 
-            var parent = this.Bounds;
+            /*var parent = this.Bounds;
             int x = parent.Right - sommarioMovimentiSelezionatiForm.Width - 25;
             int y = parent.Bottom - sommarioMovimentiSelezionatiForm.Height - 145;
 
-            sommarioMovimentiSelezionatiForm.Location = new Point(x, y);
+            sommarioMovimentiSelezionatiForm.Location = new Point(x, y);*/
+
+            Form parent = this;
+
+            Debug.WriteLine($"Punti finestra\n{parent.Bounds.ToString()}");
+
+            // coordinate CLIENT del parent
+            var clientBottomRight = new Point(
+                parent.ClientSize.Width,
+                parent.ClientSize.Height
+            );
+
+            // converto in coordinate SCREEN (DPI-aware)
+            var screenBottomRight = parent.PointToScreen(clientBottomRight);
+
+            sommarioMovimentiSelezionatiForm.Location = new Point(
+                screenBottomRight.X - sommarioMovimentiSelezionatiForm.Width,
+                screenBottomRight.Y - sommarioMovimentiSelezionatiForm.Height + 100
+            );
+        }
+
+        private void SubscribeSommarioEvents() {
+            sommarioMovimentiSelezionatiForm.FormClosing += SommarioMovimentiSelezionati_FormClosing;
         }
 
         //EVENTI
-        private void SommarioMovimentiSelezionatiSelezionati_FormClosing(object? sender, FormClosingEventArgs e) {
+        private void SommarioMovimentiSelezionati_FormClosing(object? sender, FormClosingEventArgs e) {
             List<DeltaMovimento> deltaMovimenti = sommarioMovimentiSelezionatiForm.deltaMovimenti;
 
             foreach (DeltaMovimento delta in deltaMovimenti) {
@@ -520,7 +543,8 @@ namespace BackOffice.Forms.Crediti {
                 if (isSommarioShowing) {
                     sommarioMovimentiSelezionatiForm.Dispose();
                     sommarioMovimentiSelezionatiForm = new();
-                    sommarioMovimentiSelezionatiForm.FormClosing += SommarioMovimentiSelezionatiSelezionati_FormClosing;
+
+                    SubscribeSommarioEvents();
 
                     isSommarioShowing = false;
                 }
