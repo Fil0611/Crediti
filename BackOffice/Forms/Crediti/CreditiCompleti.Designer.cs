@@ -24,6 +24,7 @@
         /// </summary>
         private void InitializeComponent() {
             components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CreditiCompleti));
             DevExpress.DataAccess.ConnectionParameters.SQLiteConnectionParameters sqLiteConnectionParameters1 = new DevExpress.DataAccess.ConnectionParameters.SQLiteConnectionParameters();
             DevExpress.DataAccess.Sql.SelectQuery selectQuery1 = new DevExpress.DataAccess.Sql.SelectQuery();
             DevExpress.DataAccess.Sql.Column column1 = new DevExpress.DataAccess.Sql.Column();
@@ -52,9 +53,9 @@
             DevExpress.DataAccess.Sql.ColumnExpression columnExpression11 = new DevExpress.DataAccess.Sql.ColumnExpression();
             DevExpress.DataAccess.Sql.Join join1 = new DevExpress.DataAccess.Sql.Join();
             DevExpress.DataAccess.Sql.RelationColumnInfo relationColumnInfo1 = new DevExpress.DataAccess.Sql.RelationColumnInfo();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CreditiCompleti));
             barManager1 = new DevExpress.XtraBars.BarManager(components);
             bar2 = new DevExpress.XtraBars.Bar();
+            barButtonReport = new DevExpress.XtraBars.BarButtonItem();
             bar3 = new DevExpress.XtraBars.Bar();
             barDockControlTop = new DevExpress.XtraBars.BarDockControl();
             barDockControlBottom = new DevExpress.XtraBars.BarDockControl();
@@ -88,7 +89,9 @@
             barManager1.DockControls.Add(barDockControlLeft);
             barManager1.DockControls.Add(barDockControlRight);
             barManager1.Form = this;
+            barManager1.Items.AddRange(new DevExpress.XtraBars.BarItem[] { barButtonReport });
             barManager1.MainMenu = bar2;
+            barManager1.MaxItemId = 1;
             barManager1.StatusBar = bar3;
             // 
             // bar2
@@ -97,11 +100,22 @@
             bar2.DockCol = 0;
             bar2.DockRow = 0;
             bar2.DockStyle = DevExpress.XtraBars.BarDockStyle.Top;
+            bar2.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] { new DevExpress.XtraBars.LinkPersistInfo(barButtonReport) });
             bar2.OptionsBar.AllowQuickCustomization = false;
             bar2.OptionsBar.DrawDragBorder = false;
             bar2.OptionsBar.MultiLine = true;
             bar2.OptionsBar.UseWholeRow = true;
             bar2.Text = "Main menu";
+            // 
+            // barButtonReport
+            // 
+            barButtonReport.Caption = "Report Crediti";
+            barButtonReport.Id = 0;
+            barButtonReport.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("barButtonReport.ImageOptions.SvgImage");
+            barButtonReport.ImageOptions.SvgImageSize = new Size(15, 15);
+            barButtonReport.Name = "barButtonReport";
+            barButtonReport.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
+            barButtonReport.ItemClick += barButtonReport_ItemClick;
             // 
             // bar3
             // 
@@ -121,7 +135,7 @@
             barDockControlTop.Dock = DockStyle.Top;
             barDockControlTop.Location = new Point(0, 0);
             barDockControlTop.Manager = barManager1;
-            barDockControlTop.Size = new Size(1550, 20);
+            barDockControlTop.Size = new Size(1550, 44);
             // 
             // barDockControlBottom
             // 
@@ -135,28 +149,28 @@
             // 
             barDockControlLeft.CausesValidation = false;
             barDockControlLeft.Dock = DockStyle.Left;
-            barDockControlLeft.Location = new Point(0, 20);
+            barDockControlLeft.Location = new Point(0, 44);
             barDockControlLeft.Manager = barManager1;
-            barDockControlLeft.Size = new Size(0, 659);
+            barDockControlLeft.Size = new Size(0, 635);
             // 
             // barDockControlRight
             // 
             barDockControlRight.CausesValidation = false;
             barDockControlRight.Dock = DockStyle.Right;
-            barDockControlRight.Location = new Point(1550, 20);
+            barDockControlRight.Location = new Point(1550, 44);
             barDockControlRight.Manager = barManager1;
-            barDockControlRight.Size = new Size(0, 659);
+            barDockControlRight.Size = new Size(0, 635);
             // 
             // gridControl1
             // 
             gridControl1.DataMember = "Clienti";
             gridControl1.DataSource = sqlDataSourceCreditiCompleti;
             gridControl1.Dock = DockStyle.Fill;
-            gridControl1.Location = new Point(0, 20);
+            gridControl1.Location = new Point(0, 44);
             gridControl1.MainView = gridViewCreditiCompleti;
             gridControl1.MenuManager = barManager1;
             gridControl1.Name = "gridControl1";
-            gridControl1.Size = new Size(1550, 659);
+            gridControl1.Size = new Size(1550, 635);
             gridControl1.TabIndex = 4;
             gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridViewCreditiCompleti });
             // 
@@ -233,9 +247,10 @@
             // 
             gridViewCreditiCompleti.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colID, colNome, colIDMovimento, colImporto, colImportoPagato, colSaldo, colRifDoc, colDataCreato, colPIva, colCell, colEMail, colIsFornitore });
             gridViewCreditiCompleti.GridControl = gridControl1;
-            gridViewCreditiCompleti.GroupPanelText = "Premere sulla Lente di Ingrandimento per cercare un Cliente →";
+            gridViewCreditiCompleti.GroupPanelText = "Trascinare qui una colonna per raggruppare le righe";
             gridViewCreditiCompleti.Name = "gridViewCreditiCompleti";
             gridViewCreditiCompleti.OptionsBehavior.Editable = false;
+            gridViewCreditiCompleti.OptionsFind.AlwaysVisible = true;
             gridViewCreditiCompleti.OptionsView.ShowFooter = true;
             gridViewCreditiCompleti.SortInfo.AddRange(new DevExpress.XtraGrid.Columns.GridColumnSortInfo[] { new DevExpress.XtraGrid.Columns.GridColumnSortInfo(colNome, DevExpress.Data.ColumnSortOrder.Ascending) });
             gridViewCreditiCompleti.RowClick += gridViewCreditiCompleti_RowClick;
@@ -267,6 +282,7 @@
             // 
             // colImporto
             // 
+            colImporto.Caption = "Importo";
             colImporto.DisplayFormat.FormatString = "c2";
             colImporto.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             colImporto.FieldName = "Importo";
@@ -279,6 +295,7 @@
             // 
             // colImportoPagato
             // 
+            colImportoPagato.Caption = "Importo Pagato";
             colImportoPagato.DisplayFormat.FormatString = "c2";
             colImportoPagato.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             colImportoPagato.FieldName = "ImportoPagato";
@@ -402,5 +419,6 @@
         private DevExpress.XtraGrid.Columns.GridColumn colCell;
         private DevExpress.XtraGrid.Columns.GridColumn colEMail;
         private DevExpress.XtraGrid.Columns.GridColumn colIsFornitore;
+        private DevExpress.XtraBars.BarButtonItem barButtonReport;
     }
 }

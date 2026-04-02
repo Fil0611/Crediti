@@ -65,8 +65,7 @@ namespace BackOffice.Forms.Crediti {
             if (val == null || val == 0 || val == totSaldi) {
                 buttonSalda.Text = "Salda Tutti";
                 saldaTutto = true;
-            }
-            else {
+            } else {
                 buttonSalda.Text = "Salda (più vecchio prima)";
                 saldaTutto = false;
             }
@@ -81,10 +80,9 @@ namespace BackOffice.Forms.Crediti {
 
             if (saldaTutto) {
                 foreach (Movimento mov in _movimenti) {
-                    deltaMovimenti.Add(new(mov.ID, isChiuso: true));
+                    deltaMovimenti.Add(new(mov.ID, dataChiuso: dateDataChiuso.DateOnly, isChiuso: true));
                 }
-            }
-            else {
+            } else {
                 // Ordino i movimento per data di apertura (più vecchio prima)
                 movimenti = movimenti.OrderBy(mov => mov.DataCreato).ToList();
                 //foreach (var mov in _movimenti) Debug.WriteLine($"{mov.ID} - {mov.Importo}/{mov.ImportoPagato} - {mov.DataCreato}");
@@ -97,15 +95,15 @@ namespace BackOffice.Forms.Crediti {
                     // Se è l'ultimo elemento, gli attribuisco tutto il restante
                     if (mov == _movimenti.Last()) {
                         float impPagato = (mov.ImportoPagato ?? 0) + val!.Value;
-                        deltaMovimenti.Add(new(mov.ID, impPagato, impPagato > saldoMov ? true : false));
+                        bool isChiuso = impPagato > saldoMov ? true : false;
+                        deltaMovimenti.Add(new(mov.ID, impPagato, isChiuso ? dateDataChiuso.DateOnly : null, isChiuso));
                         break;
                     }
 
                     if (val >= saldoMov) {
-                        deltaMovimenti.Add(new(mov.ID, isChiuso: true));
-                    }
-                    else if (val < saldoMov) {
-                        deltaMovimenti.Add(new(mov.ID, val, false));
+                        deltaMovimenti.Add(new(mov.ID, dataChiuso: dateDataChiuso.DateOnly, isChiuso: true));
+                    } else if (val < saldoMov) {
+                        deltaMovimenti.Add(new(mov.ID, val, null, false));
                         break;
                     }
 
@@ -119,10 +117,12 @@ namespace BackOffice.Forms.Crediti {
     public class DeltaMovimento(
         int ID,
         float? importoPagato = null,
+        DateOnly? dataChiuso = null,
         bool isChiuso = false
     ) {
         public int ID { get; set; } = ID;
         public float? importoPagato { get; set; } = importoPagato;
+        public DateOnly? dataChiuso { get; set; } = dataChiuso;
         public bool isChiuso { get; set; } = isChiuso;
     }
 }

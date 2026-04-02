@@ -1,8 +1,11 @@
-﻿using System.IO;
+﻿using System.Diagnostics;
+using System.IO;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 
 namespace Common.Utility {
     public class JsonSettingsHandler {
+        // ATTRIBUTI
         private static string settingsFilepath = Path.Combine(
             "C:",
             Properties.Settings.Default.CompanyName,
@@ -23,16 +26,22 @@ namespace Common.Utility {
                 AziendaIban = null,
                 AziendaNomeBanca = null
             },
-            UpdateSettings = new UpdateSettings { AutoUpdate = true }
+            UpdateSettings = new UpdateSettings { AutoUpdate = true },
+            ConditionalFormat = new ConditionalFormat {
+                MovimentiApertiMese = true,
+                MovimentiChiusi = true
+            }
         };
 
         public Settings settings = FetchSettings() ?? defaultSettings;
 
+        // METODI
         public static Settings? FetchSettings() {
             // Se il file esiste leggo le impostazioni, sennò lo creo senza contenuto
             if (File.Exists(settingsFilepath)) {
                 string jsonString = File.ReadAllText(settingsFilepath);
-                Settings? fetchedSettings = JsonSerializer.Deserialize<Settings>(jsonString);
+                Settings? fetchedSettings;
+                fetchedSettings = JsonSerializer.Deserialize<Settings>(jsonString);
 
                 return fetchedSettings;
             } else {
@@ -56,7 +65,8 @@ namespace Common.Utility {
 
     public class Settings {
         public DatiAzienda? DatiAzienda { get; set; }
-        public required UpdateSettings UpdateSettings { get; set; }
+        public UpdateSettings? UpdateSettings { get; set; }
+        public ConditionalFormat? ConditionalFormat { get; set; }
     }
 
     public class DatiAzienda {
@@ -73,6 +83,11 @@ namespace Common.Utility {
     }
 
     public class UpdateSettings {
-        public required bool AutoUpdate { get; set; }
+        public bool? AutoUpdate { get; set; }
+    }
+
+    public class ConditionalFormat {
+        public bool? MovimentiApertiMese { get; set; }
+        public bool? MovimentiChiusi {  get; set; }
     }
 }

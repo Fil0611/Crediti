@@ -117,9 +117,98 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="xrTableCellDataCreato.ExpressionBindings" xml:space="preserve">
+    <value>Iif(
+	[IsChiuso] == True &amp;&amp; ?MovimentiChiusi,
+	'Gray',
+	Iif(
+		DateDiffDay(
+			[DataCreato], 
+			AddDays(Today(), -30)
+		) &gt; 30 &amp;&amp; [IsChiuso] == False &amp;&amp; ?MovimentiApertiMese,
+ 		'Red', 
+		'Black'
+	)
+)</value>
+  </data>
+  <data name="xrTableCellRifDoc.ExpressionBindings" xml:space="preserve">
+    <value>Iif(
+	[IsChiuso] == True &amp;&amp; ?MovimentiChiusi,
+	'Gray',
+	Iif(
+		DateDiffDay(
+			[DataCreato], 
+			AddDays(Today(), -30)
+		) &gt; 30 &amp;&amp; [IsChiuso] == False &amp;&amp; ?MovimentiApertiMese,
+ 		'Red', 
+		'Black'
+	)
+)
+</value>
+  </data>
+  <data name="xrTableCellImporto.ExpressionBindings" xml:space="preserve">
+    <value>Iif(
+	[IsChiuso] == True &amp;&amp; ?MovimentiChiusi,
+	'Gray',
+	Iif(
+		DateDiffDay(
+			[DataCreato], 
+			AddDays(Today(), -30)
+		) &gt; 30 &amp;&amp; [IsChiuso] == False &amp;&amp; ?MovimentiApertiMese,
+ 		'Red', 
+		'Black'
+	)
+)
+</value>
+  </data>
+  <data name="xrTableCellImportoPagato.ExpressionBindings" xml:space="preserve">
+    <value>Iif(
+	[IsChiuso] == True &amp;&amp; ?MovimentiChiusi,
+	'Gray',
+	Iif(
+		DateDiffDay(
+			[DataCreato], 
+			AddDays(Today(), -30)
+		) &gt; 30 &amp;&amp; [IsChiuso] == False &amp;&amp; ?MovimentiApertiMese,
+ 		'Red', 
+		'Black'
+	)
+)
+</value>
+  </data>
+  <data name="xrTableCellDataChiuso.ExpressionBindings" xml:space="preserve">
+    <value>Iif(
+	[IsChiuso] == True &amp;&amp; ?MovimentiChiusi,
+	'Gray',
+	Iif(
+		DateDiffDay(
+			[DataCreato], 
+			AddDays(Today(), -30)
+		) &gt; 30 &amp;&amp; [IsChiuso] == False &amp;&amp; ?MovimentiApertiMese,
+ 		'Red', 
+		'Black'
+	)
+)
+</value>
+  </data>
+  <data name="xrTableCellIsChiuso.ExpressionBindings" xml:space="preserve">
+    <value>Iif(
+	[IsChiuso] == True &amp;&amp; ?MovimentiChiusi,
+	'Gray',
+	Iif(
+		DateDiffDay(
+			[DataCreato], 
+			AddDays(Today(), -30)
+		) &gt; 30 &amp;&amp; [IsChiuso] == False &amp;&amp; ?MovimentiApertiMese,
+ 		'Red', 
+		'Black'
+	)
+)
+</value>
+  </data>
   <data name="rtfFooter.ExpressionBindings" xml:space="preserve">
     <value>'Buongiorno, inviamo estratto conto a tutt’oggi delle ns. fatture in sospeso di pagamento.&lt;br&gt;
-Se, con noi d’accordo, vi invitiamo a effettuare il saldo presso &lt;b&gt;VOLKSBANK AGENZIA COLCERESA IBAN: ' + ?AziendaIban + '&lt;/b&gt; intestato a ' + ?AziendaNome + '.&lt;br&gt;
+Se, con noi d’accordo, vi invitiamo a effettuare il saldo presso &lt;b&gt;' + ?AziendaNomeBanca + ' - IBAN: ' + ?AziendaIban + '&lt;/b&gt; intestato a ' + ?AziendaNome + '.&lt;br&gt;
 Cordiali Saluti.'
 
 </value>

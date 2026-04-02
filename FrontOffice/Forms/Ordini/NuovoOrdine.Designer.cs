@@ -134,14 +134,15 @@
             controlArticolo1.BorderStyle = BorderStyle.FixedSingle;
             controlArticolo1.Location = new Point(40, 24);
             controlArticolo1.Name = "controlArticolo1";
-            controlArticolo1.Size = new Size(1100, 220);
+            controlArticolo1.Size = new Size(1100, 217);
             controlArticolo1.TabIndex = 2;
             // 
             // buttonAddArticolo
             // 
+            buttonAddArticolo.Cursor = Cursors.Hand;
             buttonAddArticolo.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("buttonAddArticolo.ImageOptions.SvgImage");
             buttonAddArticolo.ImageOptions.SvgImageSize = new Size(15, 15);
-            buttonAddArticolo.Location = new Point(484, 252);
+            buttonAddArticolo.Location = new Point(484, 249);
             buttonAddArticolo.Name = "buttonAddArticolo";
             buttonAddArticolo.Size = new Size(212, 44);
             buttonAddArticolo.TabIndex = 1;

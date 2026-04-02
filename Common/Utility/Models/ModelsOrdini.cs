@@ -4,7 +4,10 @@ using System.Text.Json.Serialization;
 namespace Common.Utility.Models {
     [Serializable]
     [method: SetsRequiredMembers]
-    public class Ordine(string? NomeCliente, string? CellCliente, string? Note) {
+    public class Ordine(int ID, string? NomeCliente, string? CellCliente, string? Note, bool IsChiuso) {
+        [JsonPropertyName("ID")]
+        public int ID { get; set; } = ID;
+
         [JsonPropertyName("NomeCliente")]
         public string? NomeCliente { get; set; } = NomeCliente;
 
@@ -16,6 +19,11 @@ namespace Common.Utility.Models {
 
         [JsonPropertyName("Note")]
         public string? Note { get; set; } = Note;
+
+        [JsonPropertyName("IsChiuso")]
+        public bool IsChiuso { get; set; } = IsChiuso;
+
+        public List<Articolo>? Articoli { get; set; } = null;
     }
     public class OrdineResponse(string Esito, int IDOrdine) {
         public string Esito { get; set; } = Esito;

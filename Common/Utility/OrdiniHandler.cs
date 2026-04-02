@@ -86,7 +86,7 @@ namespace Common.Utility {
             return idOrdine;
         }
 
-        public async Task GetOrdini() {
+        public async Task<List<Ordine>> GetOrdini() {
             List<Ordine> ordini = [];
 
             string parameters = $"?chiave_utente={await UserIdRegistryHandler.GetOrCreateUserId()}";
@@ -101,13 +101,15 @@ namespace Common.Utility {
                     JsonSerializer.Deserialize<JsonObject>(jsonString)?["Ordini"]    
                 );
 
-                if (listaOrdini != null) {
-                    ordini.AddRange(listaOrdini);
-                }
+                if (listaOrdini != null) ordini.AddRange(listaOrdini);
+
+                Debug.WriteLine(ordini[0].NomeCliente);
             }
 
-            Debug.WriteLine(ordini[0].NomeCliente);
+            return ordini;
         }
+
+        // Aggiungere funzione modifica stato ordine
 
         // ARTICOLI
         public async Task AddArticoli(List<Articolo> articoli, int idOrdine) {
@@ -124,6 +126,31 @@ namespace Common.Utility {
 
                 if (response.IsSuccessStatusCode) Debug.WriteLine("Inserito articolo.");
             }
+        }
+
+        public async Task<List<Articolo>> GetOrdineArticoli(int idOrdine) {
+            List<Articolo> articoli = [];
+
+            string parameters = $"{idOrdine}?chiave_utente={await UserIdRegistryHandler.GetOrCreateUserId()}";
+
+            HttpClient client = SetupHttpClient(OrdiniEndpoint.Articoli);
+
+            HttpResponseMessage response = await client.GetAsync(parameters).ConfigureAwait(false);
+
+            if (response.IsSuccessStatusCode) {
+                var jsonString = await response.Content.ReadAsStringAsync();
+                var listaArticoli = JsonSerializer.Deserialize<List<Articolo>>(
+                    JsonSerializer.Deserialize<JsonObject>(jsonString)?["Articoli"]
+                );
+
+                if (listaArticoli != null) {
+                    articoli.AddRange(listaArticoli);
+
+                    Debug.WriteLine(articoli[0].NomeArticolo);
+                }
+            }
+
+            return articoli;
         }
 
         // FORNITORI

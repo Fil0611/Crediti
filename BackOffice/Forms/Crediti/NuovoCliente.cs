@@ -12,12 +12,14 @@ namespace BackOffice.Forms.Crediti {
         public bool Fornitore { get; private set; } = false;    // Contiene lo stato effettivo del cliente
         
         public bool IsFornitore {                               // Serve per impostare lo stato inziale del toggle
-            private get => IsFornitore;
+            private get => isFornitore;
             set {
+                this.isFornitore = value;
                 toggleClienteIsFornitore.IsOn = value;
                 if (value) this.Text = "Nuovo Fornitore";
             }
         }
+        private bool isFornitore;
 
         private void buttonNuovoClienteAnnulla_Click(object sender, EventArgs e) {
             this.Close();
@@ -32,9 +34,9 @@ namespace BackOffice.Forms.Crediti {
 
             var dbHandler = new DBHandler();
 
-            // Controllo che la P. IVA non esista già in DB
-            if (dbHandler.ClientePIvaExists(textNuovoClientePIva.Text)) {
-                XtraMessageBox.Show("Il cliente con la P. IVA specificata esiste già.", "Nuovo Cliente", MessageBoxButtons.OK);
+            // Controllo che la P. IVA non esista già in DB (distinguo tra cliente e fornitore)
+            if (dbHandler.ClientePIvaExists(textNuovoClientePIva.Text, isFornitore)) {
+                XtraMessageBox.Show($"Il {(isFornitore ? "fornitore" : "cliente")} con la P. IVA specificata esiste già.", "Nuovo Cliente", MessageBoxButtons.OK);
                 TextFieldUtilities.FlashBackground(textNuovoClientePIva);
                 return;
             }

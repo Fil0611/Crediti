@@ -24,39 +24,40 @@
         /// </summary>
         private void InitializeComponent() {
             components = new System.ComponentModel.Container();
-            DevExpress.DataAccess.ConnectionParameters.SQLiteConnectionParameters sqLiteConnectionParameters2 = new DevExpress.DataAccess.ConnectionParameters.SQLiteConnectionParameters();
-            DevExpress.DataAccess.Sql.SelectQuery selectQuery2 = new DevExpress.DataAccess.Sql.SelectQuery();
-            DevExpress.DataAccess.Sql.Column column13 = new DevExpress.DataAccess.Sql.Column();
-            DevExpress.DataAccess.Sql.ColumnExpression columnExpression13 = new DevExpress.DataAccess.Sql.ColumnExpression();
-            DevExpress.DataAccess.Sql.Table table3 = new DevExpress.DataAccess.Sql.Table();
-            DevExpress.DataAccess.Sql.Column column14 = new DevExpress.DataAccess.Sql.Column();
-            DevExpress.DataAccess.Sql.ColumnExpression columnExpression14 = new DevExpress.DataAccess.Sql.ColumnExpression();
-            DevExpress.DataAccess.Sql.Column column15 = new DevExpress.DataAccess.Sql.Column();
-            DevExpress.DataAccess.Sql.ColumnExpression columnExpression15 = new DevExpress.DataAccess.Sql.ColumnExpression();
-            DevExpress.DataAccess.Sql.Column column16 = new DevExpress.DataAccess.Sql.Column();
-            DevExpress.DataAccess.Sql.ColumnExpression columnExpression16 = new DevExpress.DataAccess.Sql.ColumnExpression();
-            DevExpress.DataAccess.Sql.Column column17 = new DevExpress.DataAccess.Sql.Column();
-            DevExpress.DataAccess.Sql.ColumnExpression columnExpression17 = new DevExpress.DataAccess.Sql.ColumnExpression();
-            DevExpress.DataAccess.Sql.Column column18 = new DevExpress.DataAccess.Sql.Column();
-            DevExpress.DataAccess.Sql.ColumnExpression columnExpression18 = new DevExpress.DataAccess.Sql.ColumnExpression();
-            DevExpress.DataAccess.Sql.Column column19 = new DevExpress.DataAccess.Sql.Column();
-            DevExpress.DataAccess.Sql.ColumnExpression columnExpression19 = new DevExpress.DataAccess.Sql.ColumnExpression();
-            DevExpress.DataAccess.Sql.Table table4 = new DevExpress.DataAccess.Sql.Table();
-            DevExpress.DataAccess.Sql.Column column20 = new DevExpress.DataAccess.Sql.Column();
-            DevExpress.DataAccess.Sql.ColumnExpression columnExpression20 = new DevExpress.DataAccess.Sql.ColumnExpression();
-            DevExpress.DataAccess.Sql.Column column21 = new DevExpress.DataAccess.Sql.Column();
-            DevExpress.DataAccess.Sql.ColumnExpression columnExpression21 = new DevExpress.DataAccess.Sql.ColumnExpression();
-            DevExpress.DataAccess.Sql.Column column22 = new DevExpress.DataAccess.Sql.Column();
-            DevExpress.DataAccess.Sql.ColumnExpression columnExpression22 = new DevExpress.DataAccess.Sql.ColumnExpression();
-            DevExpress.DataAccess.Sql.Column column23 = new DevExpress.DataAccess.Sql.Column();
-            DevExpress.DataAccess.Sql.ColumnExpression columnExpression23 = new DevExpress.DataAccess.Sql.ColumnExpression();
-            DevExpress.DataAccess.Sql.Column column24 = new DevExpress.DataAccess.Sql.Column();
-            DevExpress.DataAccess.Sql.ColumnExpression columnExpression24 = new DevExpress.DataAccess.Sql.ColumnExpression();
-            DevExpress.DataAccess.Sql.Join join2 = new DevExpress.DataAccess.Sql.Join();
-            DevExpress.DataAccess.Sql.RelationColumnInfo relationColumnInfo2 = new DevExpress.DataAccess.Sql.RelationColumnInfo();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(DebitiCompleti));
+            DevExpress.DataAccess.ConnectionParameters.SQLiteConnectionParameters sqLiteConnectionParameters1 = new DevExpress.DataAccess.ConnectionParameters.SQLiteConnectionParameters();
+            DevExpress.DataAccess.Sql.SelectQuery selectQuery1 = new DevExpress.DataAccess.Sql.SelectQuery();
+            DevExpress.DataAccess.Sql.Column column1 = new DevExpress.DataAccess.Sql.Column();
+            DevExpress.DataAccess.Sql.ColumnExpression columnExpression1 = new DevExpress.DataAccess.Sql.ColumnExpression();
+            DevExpress.DataAccess.Sql.Table table1 = new DevExpress.DataAccess.Sql.Table();
+            DevExpress.DataAccess.Sql.Column column2 = new DevExpress.DataAccess.Sql.Column();
+            DevExpress.DataAccess.Sql.ColumnExpression columnExpression2 = new DevExpress.DataAccess.Sql.ColumnExpression();
+            DevExpress.DataAccess.Sql.Column column3 = new DevExpress.DataAccess.Sql.Column();
+            DevExpress.DataAccess.Sql.ColumnExpression columnExpression3 = new DevExpress.DataAccess.Sql.ColumnExpression();
+            DevExpress.DataAccess.Sql.Column column4 = new DevExpress.DataAccess.Sql.Column();
+            DevExpress.DataAccess.Sql.ColumnExpression columnExpression4 = new DevExpress.DataAccess.Sql.ColumnExpression();
+            DevExpress.DataAccess.Sql.Column column5 = new DevExpress.DataAccess.Sql.Column();
+            DevExpress.DataAccess.Sql.ColumnExpression columnExpression5 = new DevExpress.DataAccess.Sql.ColumnExpression();
+            DevExpress.DataAccess.Sql.Column column6 = new DevExpress.DataAccess.Sql.Column();
+            DevExpress.DataAccess.Sql.ColumnExpression columnExpression6 = new DevExpress.DataAccess.Sql.ColumnExpression();
+            DevExpress.DataAccess.Sql.Column column7 = new DevExpress.DataAccess.Sql.Column();
+            DevExpress.DataAccess.Sql.ColumnExpression columnExpression7 = new DevExpress.DataAccess.Sql.ColumnExpression();
+            DevExpress.DataAccess.Sql.Table table2 = new DevExpress.DataAccess.Sql.Table();
+            DevExpress.DataAccess.Sql.Column column8 = new DevExpress.DataAccess.Sql.Column();
+            DevExpress.DataAccess.Sql.ColumnExpression columnExpression8 = new DevExpress.DataAccess.Sql.ColumnExpression();
+            DevExpress.DataAccess.Sql.Column column9 = new DevExpress.DataAccess.Sql.Column();
+            DevExpress.DataAccess.Sql.ColumnExpression columnExpression9 = new DevExpress.DataAccess.Sql.ColumnExpression();
+            DevExpress.DataAccess.Sql.Column column10 = new DevExpress.DataAccess.Sql.Column();
+            DevExpress.DataAccess.Sql.ColumnExpression columnExpression10 = new DevExpress.DataAccess.Sql.ColumnExpression();
+            DevExpress.DataAccess.Sql.Column column11 = new DevExpress.DataAccess.Sql.Column();
+            DevExpress.DataAccess.Sql.ColumnExpression columnExpression11 = new DevExpress.DataAccess.Sql.ColumnExpression();
+            DevExpress.DataAccess.Sql.Column column12 = new DevExpress.DataAccess.Sql.Column();
+            DevExpress.DataAccess.Sql.ColumnExpression columnExpression12 = new DevExpress.DataAccess.Sql.ColumnExpression();
+            DevExpress.DataAccess.Sql.Join join1 = new DevExpress.DataAccess.Sql.Join();
+            DevExpress.DataAccess.Sql.RelationColumnInfo relationColumnInfo1 = new DevExpress.DataAccess.Sql.RelationColumnInfo();
             barManager1 = new DevExpress.XtraBars.BarManager(components);
             bar2 = new DevExpress.XtraBars.Bar();
+            barButtonReport = new DevExpress.XtraBars.BarButtonItem();
             bar3 = new DevExpress.XtraBars.Bar();
             barDockControlTop = new DevExpress.XtraBars.BarDockControl();
             barDockControlBottom = new DevExpress.XtraBars.BarDockControl();
@@ -90,7 +91,9 @@
             barManager1.DockControls.Add(barDockControlLeft);
             barManager1.DockControls.Add(barDockControlRight);
             barManager1.Form = this;
+            barManager1.Items.AddRange(new DevExpress.XtraBars.BarItem[] { barButtonReport });
             barManager1.MainMenu = bar2;
+            barManager1.MaxItemId = 1;
             barManager1.StatusBar = bar3;
             // 
             // bar2
@@ -99,12 +102,23 @@
             bar2.DockCol = 0;
             bar2.DockRow = 0;
             bar2.DockStyle = DevExpress.XtraBars.BarDockStyle.Top;
+            bar2.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] { new DevExpress.XtraBars.LinkPersistInfo(barButtonReport) });
             bar2.OptionsBar.AllowQuickCustomization = false;
             bar2.OptionsBar.DisableCustomization = true;
             bar2.OptionsBar.DrawDragBorder = false;
             bar2.OptionsBar.MultiLine = true;
             bar2.OptionsBar.UseWholeRow = true;
             bar2.Text = "Main menu";
+            // 
+            // barButtonReport
+            // 
+            barButtonReport.Caption = "Report Debiti";
+            barButtonReport.Id = 0;
+            barButtonReport.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("barButtonReport.ImageOptions.SvgImage");
+            barButtonReport.ImageOptions.SvgImageSize = new Size(15, 15);
+            barButtonReport.Name = "barButtonReport";
+            barButtonReport.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
+            barButtonReport.ItemClick += barButtonReport_ItemClick;
             // 
             // bar3
             // 
@@ -124,7 +138,7 @@
             barDockControlTop.Dock = DockStyle.Top;
             barDockControlTop.Location = new Point(0, 0);
             barDockControlTop.Manager = barManager1;
-            barDockControlTop.Size = new Size(1550, 20);
+            barDockControlTop.Size = new Size(1550, 44);
             // 
             // barDockControlBottom
             // 
@@ -138,89 +152,89 @@
             // 
             barDockControlLeft.CausesValidation = false;
             barDockControlLeft.Dock = DockStyle.Left;
-            barDockControlLeft.Location = new Point(0, 20);
+            barDockControlLeft.Location = new Point(0, 44);
             barDockControlLeft.Manager = barManager1;
-            barDockControlLeft.Size = new Size(0, 659);
+            barDockControlLeft.Size = new Size(0, 635);
             // 
             // barDockControlRight
             // 
             barDockControlRight.CausesValidation = false;
             barDockControlRight.Dock = DockStyle.Right;
-            barDockControlRight.Location = new Point(1550, 20);
+            barDockControlRight.Location = new Point(1550, 44);
             barDockControlRight.Manager = barManager1;
-            barDockControlRight.Size = new Size(0, 659);
+            barDockControlRight.Size = new Size(0, 635);
             // 
             // sqlDataSourceDebitiCompleti
             // 
             sqlDataSourceDebitiCompleti.ConnectionName = "database";
-            sqLiteConnectionParameters2.FileName = "C:\\FilBatta\\Crediti\\database.db";
-            sqlDataSourceDebitiCompleti.ConnectionParameters = sqLiteConnectionParameters2;
+            sqLiteConnectionParameters1.FileName = "C:\\FilBatta\\Crediti\\database.db";
+            sqlDataSourceDebitiCompleti.ConnectionParameters = sqLiteConnectionParameters1;
             sqlDataSourceDebitiCompleti.Name = "sqlDataSourceDebitiCompleti";
-            columnExpression13.ColumnName = "ID";
-            table3.MetaSerializable = "<Meta X=\"30\" Y=\"30\" Width=\"125\" Height=\"238\" />";
-            table3.Name = "Clienti";
-            columnExpression13.Table = table3;
-            column13.Expression = columnExpression13;
-            columnExpression14.ColumnName = "Nome";
-            columnExpression14.Table = table3;
-            column14.Expression = columnExpression14;
-            columnExpression15.ColumnName = "PIva";
-            columnExpression15.Table = table3;
-            column15.Expression = columnExpression15;
-            columnExpression16.ColumnName = "Cell";
-            columnExpression16.Table = table3;
-            column16.Expression = columnExpression16;
-            columnExpression17.ColumnName = "EMail";
-            columnExpression17.Table = table3;
-            column17.Expression = columnExpression17;
-            columnExpression18.ColumnName = "IsFornitore";
-            columnExpression18.Table = table3;
-            column18.Expression = columnExpression18;
-            column19.Alias = "IDMovimento";
-            columnExpression19.ColumnName = "ID";
-            table4.MetaSerializable = "<Meta X=\"185\" Y=\"30\" Width=\"125\" Height=\"238\" />";
-            table4.Name = "Movimenti";
-            columnExpression19.Table = table4;
-            column19.Expression = columnExpression19;
-            columnExpression20.ColumnName = "Importo";
-            columnExpression20.Table = table4;
-            column20.Expression = columnExpression20;
-            columnExpression21.ColumnName = "ImportoPagato";
-            columnExpression21.Table = table4;
-            column21.Expression = columnExpression21;
-            columnExpression22.ColumnName = "RifDoc";
-            columnExpression22.Table = table4;
-            column22.Expression = columnExpression22;
-            columnExpression23.ColumnName = "DataCreato";
-            columnExpression23.Table = table4;
-            column23.Expression = columnExpression23;
-            columnExpression24.ColumnName = "IsChiuso";
-            columnExpression24.Table = table4;
-            column24.Expression = columnExpression24;
-            selectQuery2.Columns.Add(column13);
-            selectQuery2.Columns.Add(column14);
-            selectQuery2.Columns.Add(column15);
-            selectQuery2.Columns.Add(column16);
-            selectQuery2.Columns.Add(column17);
-            selectQuery2.Columns.Add(column18);
-            selectQuery2.Columns.Add(column19);
-            selectQuery2.Columns.Add(column20);
-            selectQuery2.Columns.Add(column21);
-            selectQuery2.Columns.Add(column22);
-            selectQuery2.Columns.Add(column23);
-            selectQuery2.Columns.Add(column24);
-            selectQuery2.FilterString = "[Movimenti.IsChiuso] = False And [Clienti.IsFornitore] = True";
-            selectQuery2.GroupFilterString = "";
-            selectQuery2.Name = "Clienti";
-            relationColumnInfo2.NestedKeyColumn = "IDCliente";
-            relationColumnInfo2.ParentKeyColumn = "ID";
-            join2.KeyColumns.Add(relationColumnInfo2);
-            join2.Nested = table4;
-            join2.Parent = table3;
-            selectQuery2.Relations.Add(join2);
-            selectQuery2.Tables.Add(table3);
-            selectQuery2.Tables.Add(table4);
-            sqlDataSourceDebitiCompleti.Queries.AddRange(new DevExpress.DataAccess.Sql.SqlQuery[] { selectQuery2 });
+            columnExpression1.ColumnName = "ID";
+            table1.MetaSerializable = "<Meta X=\"30\" Y=\"30\" Width=\"125\" Height=\"238\" />";
+            table1.Name = "Clienti";
+            columnExpression1.Table = table1;
+            column1.Expression = columnExpression1;
+            columnExpression2.ColumnName = "Nome";
+            columnExpression2.Table = table1;
+            column2.Expression = columnExpression2;
+            columnExpression3.ColumnName = "PIva";
+            columnExpression3.Table = table1;
+            column3.Expression = columnExpression3;
+            columnExpression4.ColumnName = "Cell";
+            columnExpression4.Table = table1;
+            column4.Expression = columnExpression4;
+            columnExpression5.ColumnName = "EMail";
+            columnExpression5.Table = table1;
+            column5.Expression = columnExpression5;
+            columnExpression6.ColumnName = "IsFornitore";
+            columnExpression6.Table = table1;
+            column6.Expression = columnExpression6;
+            column7.Alias = "IDMovimento";
+            columnExpression7.ColumnName = "ID";
+            table2.MetaSerializable = "<Meta X=\"185\" Y=\"30\" Width=\"125\" Height=\"238\" />";
+            table2.Name = "Movimenti";
+            columnExpression7.Table = table2;
+            column7.Expression = columnExpression7;
+            columnExpression8.ColumnName = "Importo";
+            columnExpression8.Table = table2;
+            column8.Expression = columnExpression8;
+            columnExpression9.ColumnName = "ImportoPagato";
+            columnExpression9.Table = table2;
+            column9.Expression = columnExpression9;
+            columnExpression10.ColumnName = "RifDoc";
+            columnExpression10.Table = table2;
+            column10.Expression = columnExpression10;
+            columnExpression11.ColumnName = "DataCreato";
+            columnExpression11.Table = table2;
+            column11.Expression = columnExpression11;
+            columnExpression12.ColumnName = "IsChiuso";
+            columnExpression12.Table = table2;
+            column12.Expression = columnExpression12;
+            selectQuery1.Columns.Add(column1);
+            selectQuery1.Columns.Add(column2);
+            selectQuery1.Columns.Add(column3);
+            selectQuery1.Columns.Add(column4);
+            selectQuery1.Columns.Add(column5);
+            selectQuery1.Columns.Add(column6);
+            selectQuery1.Columns.Add(column7);
+            selectQuery1.Columns.Add(column8);
+            selectQuery1.Columns.Add(column9);
+            selectQuery1.Columns.Add(column10);
+            selectQuery1.Columns.Add(column11);
+            selectQuery1.Columns.Add(column12);
+            selectQuery1.FilterString = "[Movimenti.IsChiuso] = False And [Clienti.IsFornitore] = True";
+            selectQuery1.GroupFilterString = "";
+            selectQuery1.Name = "Clienti";
+            relationColumnInfo1.NestedKeyColumn = "IDCliente";
+            relationColumnInfo1.ParentKeyColumn = "ID";
+            join1.KeyColumns.Add(relationColumnInfo1);
+            join1.Nested = table2;
+            join1.Parent = table1;
+            selectQuery1.Relations.Add(join1);
+            selectQuery1.Tables.Add(table1);
+            selectQuery1.Tables.Add(table2);
+            sqlDataSourceDebitiCompleti.Queries.AddRange(new DevExpress.DataAccess.Sql.SqlQuery[] { selectQuery1 });
             sqlDataSourceDebitiCompleti.ResultSchemaSerializable = resources.GetString("sqlDataSourceDebitiCompleti.ResultSchemaSerializable");
             // 
             // gridControl1
@@ -228,11 +242,11 @@
             gridControl1.DataMember = "Clienti";
             gridControl1.DataSource = sqlDataSourceDebitiCompleti;
             gridControl1.Dock = DockStyle.Fill;
-            gridControl1.Location = new Point(0, 20);
+            gridControl1.Location = new Point(0, 44);
             gridControl1.MainView = gridViewDebitiCompleti;
             gridControl1.MenuManager = barManager1;
             gridControl1.Name = "gridControl1";
-            gridControl1.Size = new Size(1550, 659);
+            gridControl1.Size = new Size(1550, 635);
             gridControl1.TabIndex = 5;
             gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridViewDebitiCompleti });
             // 
@@ -240,12 +254,14 @@
             // 
             gridViewDebitiCompleti.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colID, colNome, colIDMovimento, colImporto, colImportoPagato, colSaldo, colRifDoc, colDataCreato, colPIva, colCell, colEMail, colIsFornitore });
             gridViewDebitiCompleti.GridControl = gridControl1;
-            gridViewDebitiCompleti.GroupPanelText = "Premere sulla Lente di Ingrandimento per cercare un Cliente →";
+            gridViewDebitiCompleti.GroupPanelText = "Trascinare qui una colonna per raggruppare le righe";
             gridViewDebitiCompleti.Name = "gridViewDebitiCompleti";
             gridViewDebitiCompleti.OptionsBehavior.Editable = false;
+            gridViewDebitiCompleti.OptionsFind.AlwaysVisible = true;
             gridViewDebitiCompleti.OptionsView.ShowFooter = true;
             gridViewDebitiCompleti.SortInfo.AddRange(new DevExpress.XtraGrid.Columns.GridColumnSortInfo[] { new DevExpress.XtraGrid.Columns.GridColumnSortInfo(colNome, DevExpress.Data.ColumnSortOrder.Ascending) });
             gridViewDebitiCompleti.RowClick += gridViewDebitiCompleti_RowClick;
+            gridViewDebitiCompleti.RowCellStyle += gridViewDebitiCompleti_RowCellStyle;
             // 
             // colID
             // 
@@ -273,6 +289,7 @@
             // 
             // colImporto
             // 
+            colImporto.Caption = "Importo";
             colImporto.DisplayFormat.FormatString = "c2";
             colImporto.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             colImporto.FieldName = "Importo";
@@ -285,6 +302,7 @@
             // 
             // colImportoPagato
             // 
+            colImportoPagato.Caption = "Importo Pagato";
             colImportoPagato.DisplayFormat.FormatString = "c2";
             colImportoPagato.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             colImportoPagato.FieldName = "ImportoPagato";
@@ -407,5 +425,6 @@
         private DevExpress.XtraGrid.Columns.GridColumn colCell;
         private DevExpress.XtraGrid.Columns.GridColumn colEMail;
         private DevExpress.XtraGrid.Columns.GridColumn colIsFornitore;
+        private DevExpress.XtraBars.BarButtonItem barButtonReport;
     }
 }

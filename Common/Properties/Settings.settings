@@ -23,5 +23,8 @@
     <Setting Name="APIOrdini" Type="System.String" Scope="Application">
       <Value Profile="(Default)">http://152.89.254.108:8000</Value>
     </Setting>
+    <Setting Name="IsOrdiniDBUp" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

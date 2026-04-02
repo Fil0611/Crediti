@@ -23,7 +23,6 @@
         /// the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent() {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(StartingPage));
             buttonCrediti = new DevExpress.XtraEditors.SimpleButton();
             buttonOrdini = new DevExpress.XtraEditors.SimpleButton();
             pictureLogo = new PictureBox();
@@ -51,7 +50,7 @@
             buttonOrdini.Appearance.Font = new Font("Tahoma", 7.875F, FontStyle.Bold);
             buttonOrdini.Appearance.Options.UseBackColor = true;
             buttonOrdini.Appearance.Options.UseFont = true;
-            buttonOrdini.Enabled = false;
+            buttonOrdini.Cursor = Cursors.Hand;
             buttonOrdini.Location = new Point(325, 182);
             buttonOrdini.Name = "buttonOrdini";
             buttonOrdini.Size = new Size(275, 100);
@@ -61,7 +60,7 @@
             // 
             // pictureLogo
             // 
-            pictureLogo.Image = (Image)resources.GetObject("pictureLogo.Image");
+            pictureLogo.Image = Properties.Resources.logo_crediti;
             pictureLogo.Location = new Point(204, 12);
             pictureLogo.Name = "pictureLogo";
             pictureLogo.Size = new Size(217, 147);

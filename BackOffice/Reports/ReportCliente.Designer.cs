@@ -23,16 +23,20 @@
         /// the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent() {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ReportCliente));
             DevExpress.XtraReports.UI.XRSummary xrSummary1 = new DevExpress.XtraReports.UI.XRSummary();
             DevExpress.XtraReports.UI.XRSummary xrSummary2 = new DevExpress.XtraReports.UI.XRSummary();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ReportCliente));
-            DevExpress.XtraReports.Parameters.GroupLayoutItem groupLayoutItem1 = new DevExpress.XtraReports.Parameters.GroupLayoutItem("Azienda", true);
-            DevExpress.XtraReports.Parameters.GroupLayoutItem groupLayoutItem2 = new DevExpress.XtraReports.Parameters.GroupLayoutItem("Cliente", true);
+            DevExpress.XtraReports.Parameters.GroupLayoutItem groupLayoutItem1 = new DevExpress.XtraReports.Parameters.GroupLayoutItem("Impostazioni", true);
+            DevExpress.XtraReports.Parameters.GroupLayoutItem groupLayoutItem2 = new DevExpress.XtraReports.Parameters.GroupLayoutItem("Azienda", true);
+            DevExpress.XtraReports.Parameters.GroupLayoutItem groupLayoutItem3 = new DevExpress.XtraReports.Parameters.GroupLayoutItem("Cliente", true);
+            this.MovimentiApertiMese = new DevExpress.XtraReports.Parameters.Parameter();
+            this.MovimentiChiusi = new DevExpress.XtraReports.Parameters.Parameter();
             this.AziendaNome = new DevExpress.XtraReports.Parameters.Parameter();
             this.AziendaIndirizzo = new DevExpress.XtraReports.Parameters.Parameter();
             this.AziendaPIva = new DevExpress.XtraReports.Parameters.Parameter();
             this.AziendaCodFis = new DevExpress.XtraReports.Parameters.Parameter();
             this.AziendaIban = new DevExpress.XtraReports.Parameters.Parameter();
+            this.AziendaNomeBanca = new DevExpress.XtraReports.Parameters.Parameter();
             this.AziendaTel = new DevExpress.XtraReports.Parameters.Parameter();
             this.AziendaCell = new DevExpress.XtraReports.Parameters.Parameter();
             this.AziendaEMail = new DevExpress.XtraReports.Parameters.Parameter();
@@ -94,6 +98,20 @@
             ((System.ComponentModel.ISupportInitialize)(this.rtfFooter)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
+            // MovimentiApertiMese
+            // 
+            this.MovimentiApertiMese.Description = "Il movimento è aperto da 30 o più giorni";
+            this.MovimentiApertiMese.Name = "MovimentiApertiMese";
+            this.MovimentiApertiMese.Type = typeof(bool);
+            this.MovimentiApertiMese.ValueInfo = "True";
+            // 
+            // MovimentiChiusi
+            // 
+            this.MovimentiChiusi.Description = "Movimento chiuso";
+            this.MovimentiChiusi.Name = "MovimentiChiusi";
+            this.MovimentiChiusi.Type = typeof(bool);
+            this.MovimentiChiusi.ValueInfo = "True";
+            // 
             // AziendaNome
             // 
             this.AziendaNome.Description = "Nome o Ragione Sociale dell\'azienda";
@@ -122,6 +140,12 @@
             this.AziendaIban.AllowNull = true;
             this.AziendaIban.Description = "IBAN dell\'azienda";
             this.AziendaIban.Name = "AziendaIban";
+            // 
+            // AziendaNomeBanca
+            // 
+            this.AziendaNomeBanca.AllowNull = true;
+            this.AziendaNomeBanca.Description = "Nome della banca di appoggio";
+            this.AziendaNomeBanca.Name = "AziendaNomeBanca";
             // 
             // AziendaTel
             // 
@@ -232,8 +256,10 @@
             // xrTableCellDataCreato
             // 
             this.xrTableCellDataCreato.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Font.Italic", "Iif([IsChiuso] == True, True, False)\n\n"),
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "ForeColor", "Iif([IsChiuso] == True, \'Gray\', \'Black\')\n")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Font.Italic", "Iif(\n\t[IsChiuso] == True && ?MovimentiChiusi, \n\tTrue, \n\tFalse\n)\n\n"),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Font.Bold", "Iif(\n\t[IsChiuso] == True, \n\tFalse, \n\tDateDiffDay(\n\t\t[DataCreato], \n\t\tAddDays(Toda" +
+                    "y(), -30)\n\t) > 30 && ?MovimentiApertiMese\n)"),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "ForeColor", resources.GetString("xrTableCellDataCreato.ExpressionBindings"))});
             this.xrTableCellDataCreato.Multiline = true;
             this.xrTableCellDataCreato.Name = "xrTableCellDataCreato";
             this.xrTableCellDataCreato.StylePriority.UseTextAlignment = false;
@@ -245,8 +271,10 @@
             // xrTableCellRifDoc
             // 
             this.xrTableCellRifDoc.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "ForeColor", "Iif([IsChiuso] == True, \'Gray\', \'Black\')"),
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Font.Italic", "Iif([IsChiuso] == True, True, False)")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "ForeColor", resources.GetString("xrTableCellRifDoc.ExpressionBindings")),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Font.Italic", "Iif(\n\t[IsChiuso] == True && ?MovimentiChiusi, \n\tTrue, \n\tFalse\n)\n\n\n"),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Font.Bold", "Iif(\n\t[IsChiuso] == True, \n\tFalse, \n\tDateDiffDay(\n\t\t[DataCreato], \n\t\tAddDays(Toda" +
+                    "y(), -30)\n\t) > 30 && ?MovimentiApertiMese\n)\n")});
             this.xrTableCellRifDoc.Multiline = true;
             this.xrTableCellRifDoc.Name = "xrTableCellRifDoc";
             this.xrTableCellRifDoc.StylePriority.UseForeColor = false;
@@ -258,9 +286,11 @@
             // xrTableCellImporto
             // 
             this.xrTableCellImporto.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Font.Italic", "Iif([IsChiuso] == True, True, False)\n"),
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "ForeColor", "Iif([IsChiuso] == True, \'Gray\', \'Black\')\n"),
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "FormatString(\'{0:c2}\', [Importo])")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "FormatString(\'{0:c2}\', [Importo])"),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "ForeColor", resources.GetString("xrTableCellImporto.ExpressionBindings")),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Font.Italic", "Iif(\n\t[IsChiuso] == True && ?MovimentiChiusi, \n\tTrue, \n\tFalse\n)\n\n\n"),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Font.Bold", "Iif(\n\t[IsChiuso] == True, \n\tFalse, \n\tDateDiffDay(\n\t\t[DataCreato], \n\t\tAddDays(Toda" +
+                    "y(), -30)\n\t) > 30 && ?MovimentiApertiMese\n)\n")});
             this.xrTableCellImporto.Multiline = true;
             this.xrTableCellImporto.Name = "xrTableCellImporto";
             this.xrTableCellImporto.StylePriority.UseTextAlignment = false;
@@ -272,9 +302,11 @@
             // xrTableCellImportoPagato
             // 
             this.xrTableCellImportoPagato.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Font.Italic", "Iif([IsChiuso] == True, True, False)\n"),
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "ForeColor", "Iif([IsChiuso] == True, \'Gray\', \'Black\')\n"),
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "FormatString(\'{0:c2}\', [ImportoPagato])")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "FormatString(\'{0:c2}\', [ImportoPagato])"),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "ForeColor", resources.GetString("xrTableCellImportoPagato.ExpressionBindings")),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Font.Italic", "Iif(\n\t[IsChiuso] == True && ?MovimentiChiusi, \n\tTrue, \n\tFalse\n)\n\n\n"),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Font.Bold", "Iif(\n\t[IsChiuso] == True, \n\tFalse, \n\tDateDiffDay(\n\t\t[DataCreato], \n\t\tAddDays(Toda" +
+                    "y(), -30)\n\t) > 30 && ?MovimentiApertiMese\n)\n")});
             this.xrTableCellImportoPagato.Multiline = true;
             this.xrTableCellImportoPagato.Name = "xrTableCellImportoPagato";
             this.xrTableCellImportoPagato.StylePriority.UseTextAlignment = false;
@@ -286,8 +318,10 @@
             // xrTableCellDataChiuso
             // 
             this.xrTableCellDataChiuso.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Font.Italic", "Iif([IsChiuso] == True, True, False)\n\n"),
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "ForeColor", "Iif([IsChiuso] == True, \'Gray\', \'Black\')\n\n")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "ForeColor", resources.GetString("xrTableCellDataChiuso.ExpressionBindings")),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Font.Italic", "Iif(\n\t[IsChiuso] == True && ?MovimentiChiusi, \n\tTrue, \n\tFalse\n)\n\n\n"),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Font.Bold", "Iif(\n\t[IsChiuso] == True, \n\tFalse, \n\tDateDiffDay(\n\t\t[DataCreato], \n\t\tAddDays(Toda" +
+                    "y(), -30)\n\t) > 30 && ?MovimentiApertiMese\n)\n")});
             this.xrTableCellDataChiuso.Multiline = true;
             this.xrTableCellDataChiuso.Name = "xrTableCellDataChiuso";
             this.xrTableCellDataChiuso.StylePriority.UseTextAlignment = false;
@@ -299,9 +333,11 @@
             // xrTableCellIsChiuso
             // 
             this.xrTableCellIsChiuso.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Font.Italic", "Iif([IsChiuso] == True, True, False)\n\n"),
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "ForeColor", "Iif([IsChiuso] == True, \'Gray\', \'Black\')\n\n"),
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Importo] - [ImportoPagato]")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Importo] - [ImportoPagato]"),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "ForeColor", resources.GetString("xrTableCellIsChiuso.ExpressionBindings")),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Font.Italic", "Iif(\n\t[IsChiuso] == True && ?MovimentiChiusi, \n\tTrue, \n\tFalse\n)\n\n\n"),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Font.Bold", "Iif(\n\t[IsChiuso] == True, \n\tFalse, \n\tDateDiffDay(\n\t\t[DataCreato], \n\t\tAddDays(Toda" +
+                    "y(), -30)\n\t) > 30 && ?MovimentiApertiMese\n)\n")});
             this.xrTableCellIsChiuso.Multiline = true;
             this.xrTableCellIsChiuso.Name = "xrTableCellIsChiuso";
             this.xrTableCellIsChiuso.StylePriority.UseTextAlignment = false;
@@ -732,32 +768,42 @@
             this.PageWidthF = 826.7717F;
             this.PaperKind = DevExpress.Drawing.Printing.DXPaperKind.A4;
             groupLayoutItem1.Items.AddRange(new DevExpress.XtraReports.Parameters.ParameterPanelLayoutItem[] {
+            new DevExpress.XtraReports.Parameters.ParameterLayoutItem(this.MovimentiApertiMese, DevExpress.XtraReports.Parameters.Orientation.Horizontal),
+            new DevExpress.XtraReports.Parameters.ParameterLayoutItem(this.MovimentiChiusi, DevExpress.XtraReports.Parameters.Orientation.Horizontal)});
+            groupLayoutItem1.ShowExpandButton = true;
+            groupLayoutItem1.Title = "Impostazioni";
+            groupLayoutItem2.Items.AddRange(new DevExpress.XtraReports.Parameters.ParameterPanelLayoutItem[] {
             new DevExpress.XtraReports.Parameters.ParameterLayoutItem(this.AziendaNome, DevExpress.XtraReports.Parameters.Orientation.Horizontal),
             new DevExpress.XtraReports.Parameters.ParameterLayoutItem(this.AziendaIndirizzo, DevExpress.XtraReports.Parameters.Orientation.Horizontal),
             new DevExpress.XtraReports.Parameters.ParameterLayoutItem(this.AziendaPIva, DevExpress.XtraReports.Parameters.Orientation.Horizontal),
             new DevExpress.XtraReports.Parameters.ParameterLayoutItem(this.AziendaCodFis, DevExpress.XtraReports.Parameters.Orientation.Horizontal),
             new DevExpress.XtraReports.Parameters.ParameterLayoutItem(this.AziendaIban, DevExpress.XtraReports.Parameters.Orientation.Horizontal),
+            new DevExpress.XtraReports.Parameters.ParameterLayoutItem(this.AziendaNomeBanca, DevExpress.XtraReports.Parameters.Orientation.Horizontal),
             new DevExpress.XtraReports.Parameters.ParameterLayoutItem(this.AziendaTel, DevExpress.XtraReports.Parameters.Orientation.Horizontal),
             new DevExpress.XtraReports.Parameters.ParameterLayoutItem(this.AziendaCell, DevExpress.XtraReports.Parameters.Orientation.Horizontal),
             new DevExpress.XtraReports.Parameters.ParameterLayoutItem(this.AziendaEMail, DevExpress.XtraReports.Parameters.Orientation.Horizontal)});
-            groupLayoutItem1.ShowExpandButton = true;
-            groupLayoutItem1.Title = "Azienda";
-            groupLayoutItem2.Items.AddRange(new DevExpress.XtraReports.Parameters.ParameterPanelLayoutItem[] {
+            groupLayoutItem2.ShowExpandButton = true;
+            groupLayoutItem2.Title = "Azienda";
+            groupLayoutItem3.Items.AddRange(new DevExpress.XtraReports.Parameters.ParameterPanelLayoutItem[] {
             new DevExpress.XtraReports.Parameters.ParameterLayoutItem(this.Nome, DevExpress.XtraReports.Parameters.Orientation.Horizontal),
             new DevExpress.XtraReports.Parameters.ParameterLayoutItem(this.PIva, DevExpress.XtraReports.Parameters.Orientation.Horizontal),
             new DevExpress.XtraReports.Parameters.ParameterLayoutItem(this.Cell, DevExpress.XtraReports.Parameters.Orientation.Horizontal),
             new DevExpress.XtraReports.Parameters.ParameterLayoutItem(this.EMail, DevExpress.XtraReports.Parameters.Orientation.Horizontal)});
-            groupLayoutItem2.ShowExpandButton = true;
-            groupLayoutItem2.Title = "Cliente";
+            groupLayoutItem3.ShowExpandButton = true;
+            groupLayoutItem3.Title = "Cliente";
             this.ParameterPanelLayoutItems.AddRange(new DevExpress.XtraReports.Parameters.ParameterPanelLayoutItem[] {
             groupLayoutItem1,
-            groupLayoutItem2});
+            groupLayoutItem2,
+            groupLayoutItem3});
             this.Parameters.AddRange(new DevExpress.XtraReports.Parameters.Parameter[] {
+            this.MovimentiApertiMese,
+            this.MovimentiChiusi,
             this.AziendaNome,
             this.AziendaIndirizzo,
             this.AziendaPIva,
             this.AziendaCodFis,
             this.AziendaIban,
+            this.AziendaNomeBanca,
             this.AziendaTel,
             this.AziendaCell,
             this.AziendaEMail,
@@ -836,5 +882,8 @@
         private DevExpress.XtraReports.UI.XRLabel xrLabel1;
         private DevExpress.XtraReports.UI.XRLabel xrLabel2;
         private DevExpress.XtraReports.UI.XRLabel xrLabel3;
+        private DevExpress.XtraReports.Parameters.Parameter AziendaNomeBanca;
+        private DevExpress.XtraReports.Parameters.Parameter MovimentiApertiMese;
+        private DevExpress.XtraReports.Parameters.Parameter MovimentiChiusi;
     }
 }

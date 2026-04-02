@@ -62,7 +62,7 @@ namespace FrontOffice.Forms.Ordini {
             string? nomeCliente = textNome.Text != "" ? textNome.Text : null;
             string? cellCliente = textCell.Text != "" ? textCell.Text : null;
             string? note = textNote.Text != "" ? textNote.Text : null;
-            Ordine ordine = new Ordine(nomeCliente, cellCliente, note);
+            Ordine ordine = new Ordine(-1, nomeCliente, cellCliente, note, false);
 
             // Richiesta POST dell'ordine e dei suoi dettagli
             int? idOrdine = await ordiniHandler.AddOrdine(ordine);
@@ -77,7 +77,7 @@ namespace FrontOffice.Forms.Ordini {
         }
 
         private async void NuovoOrdine_Load(object sender, EventArgs e) {
-            if (settingsHandler.settings.UpdateSettings.AutoUpdate) await Updater.CheckUpdate(Properties.Settings.Default.UpdatePath);
+            if (settingsHandler.settings.UpdateSettings?.AutoUpdate ?? true) await Updater.CheckUpdate(Properties.Settings.Default.UpdatePath);
         }
     }
 }

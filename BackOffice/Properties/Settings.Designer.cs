@@ -31,17 +31,5 @@ namespace BackOffice.Properties {
                 return ((string)(this["UpdatePath"]));
             }
         }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("False")]
-        public bool IsOrdiniDBUp {
-            get {
-                return ((bool)(this["IsOrdiniDBUp"]));
-            }
-            set {
-                this["IsOrdiniDBUp"] = value;
-            }
-        }
     }
 }

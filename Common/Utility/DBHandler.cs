@@ -159,8 +159,8 @@ namespace Common.Utility {
             }
         }
 
-        public bool ClientePIvaExists(string pIva) {
-            string checkPIvaQuery = $"SELECT COUNT(*) FROM Clienti WHERE PIva = '{pIva}'";
+        public bool ClientePIvaExists(string pIva, bool isFornitore) {
+            string checkPIvaQuery = $"SELECT COUNT(*) FROM Clienti WHERE PIva = '{pIva}' AND IsFornitore = {isFornitore}";
             bool esito = false;
 
             Debug.WriteLine(checkPIvaQuery);

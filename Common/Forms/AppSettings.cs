@@ -11,18 +11,23 @@ namespace Common.Forms {
             // Carico le impostazioni
             //JsonSettingsHandler settingsHandler = new();
             // - Aggiornamenti
-            checkAutoUpdate.Checked = settingsHandler.settings.UpdateSettings.AutoUpdate;
+            checkAutoUpdate.Checked = settingsHandler.settings.UpdateSettings?.AutoUpdate ?? true;
+
+            // - Formattazione Condizionale
+            checkMovimentiApertiMese.Checked = settingsHandler.settings.ConditionalFormat?.MovimentiApertiMese ?? true;
+            checkMovimentiChiusi.Checked = settingsHandler.settings.ConditionalFormat?.MovimentiChiusi ?? true;
 
             // - Info Azienda
-            textNome.Text = settingsHandler.settings.DatiAzienda.AziendaNome ?? "";
-            textIndirizzo.Text = settingsHandler.settings.DatiAzienda.AziendaIndirizzo;
-            textPIva.Text = settingsHandler.settings.DatiAzienda.AziendaPIva;
-            textCodFis.Text = settingsHandler.settings.DatiAzienda.AziendaCodFis;
-            textTel.Text = settingsHandler.settings.DatiAzienda.AziendaTel;
-            textCell.Text = settingsHandler.settings.DatiAzienda.AziendaCell;
-            textEMail.Text = settingsHandler.settings.DatiAzienda.AziendaEMail;
-            textPec.Text = settingsHandler.settings.DatiAzienda.AziendaPec;
-            textIban.Text = settingsHandler.settings.DatiAzienda.AziendaIban;
+            textNome.Text = settingsHandler.settings.DatiAzienda?.AziendaNome ?? "";
+            textIndirizzo.Text = settingsHandler.settings.DatiAzienda?.AziendaIndirizzo;
+            textPIva.Text = settingsHandler.settings.DatiAzienda?.AziendaPIva;
+            textCodFis.Text = settingsHandler.settings.DatiAzienda?.AziendaCodFis;
+            textTel.Text = settingsHandler.settings.DatiAzienda?.AziendaTel;
+            textCell.Text = settingsHandler.settings.DatiAzienda?.AziendaCell;
+            textEMail.Text = settingsHandler.settings.DatiAzienda?.AziendaEMail;
+            textPec.Text = settingsHandler.settings.DatiAzienda?.AziendaPec;
+            textNomeBanca.Text = settingsHandler.settings.DatiAzienda?.AziendaNomeBanca;
+            textIban.Text = settingsHandler.settings.DatiAzienda?.AziendaIban;
             if (File.Exists(logoFilePath)) {
                 using (var fs = new FileStream(logoFilePath, FileMode.Open, FileAccess.Read)) {
                     pictureLogo.Image = Image.FromStream(fs);
@@ -56,10 +61,14 @@ namespace Common.Forms {
                     AziendaEMail = textEMail.Text,
                     AziendaPec = textPec.Text,
                     AziendaIban = textIban.Text,
-                    AziendaNomeBanca = ""
+                    AziendaNomeBanca = textNomeBanca.Text
                 },
                 UpdateSettings = new UpdateSettings {
                     AutoUpdate = checkAutoUpdate.Checked
+                },
+                ConditionalFormat = new ConditionalFormat {
+                    MovimentiApertiMese = checkMovimentiApertiMese.Checked,
+                    MovimentiChiusi = checkMovimentiChiusi.Checked
                 }
             });
 

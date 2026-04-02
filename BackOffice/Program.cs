@@ -2,6 +2,7 @@ using BackOffice.Forms;
 using BackOffice.Properties;
 using Common.Forms;
 using Common.Utility;
+using DevExpress.Utils.Svg;
 using DevExpress.XtraEditors;
 using DevExpress.XtraRichEdit.Model;
 using DevExpress.XtraSplashScreen;
@@ -38,14 +39,15 @@ namespace BackOffice {
 
             // Imposto e mostro lo Splash Screen
             FluentSplashScreenOptions op = new();
-            op.Title = "Crediti";
+            op.Title = "Back Office";
             op.Subtitle = "Gestisci al meglio la tua attività";
             op.RightFooter = "Avvio...";
             op.LeftFooter = "Copyright © 2026 Filippo Battaglin" + Environment.NewLine + "Tutti i diritti riservati.";
             op.LoadingIndicatorType = FluentLoadingIndicatorType.Dots;
             op.OpacityColor = Color.FromArgb(38, 68, 112);
             op.Opacity = 130;
-            //op.LogoImageOptions.SvgImage = Resources.crediti_icon;
+            op.LogoImageOptions.SvgImage = SvgImage.FromFile("C:\\Users\\fil\\Desktop\\Progetti\\Crediti\\logoname.svg");
+            op.LogoImageOptions.SvgImageSize = new Size(95, 35);
 
             SplashScreenManager.ShowFluentSplashScreen(
                 op,
@@ -63,7 +65,7 @@ namespace BackOffice {
             if (OrdiniHandler.IsDBUp().GetAwaiter().GetResult()) {
                 Task.Delay(2000).GetAwaiter().GetResult();
 
-                Properties.Settings.Default.IsOrdiniDBUp = true;
+                Common.Properties.Settings.Default.IsOrdiniDBUp = true;
 
                 // Controllo l'esistenza della chiave dell'utente in ENV
                 Debug.WriteLine("DB Ordini in funzione!");
@@ -71,7 +73,7 @@ namespace BackOffice {
                 string userID = UserIdRegistryHandler.GetOrCreateUserId().GetAwaiter().GetResult();
                 Debug.WriteLine($"ID Utente: {userID}");
             } else {
-                Properties.Settings.Default.IsOrdiniDBUp = false;
+                Common.Properties.Settings.Default.IsOrdiniDBUp = false;
 
                 XtraMessageBox.Show("La gestione degli ordini al momento non è disponibile.\nContatta l'operatore per sistemare il problema.", "Errore Gestione Ordini", MessageBoxButtons.OK);
             }

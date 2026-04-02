@@ -1,7 +1,9 @@
 ﻿using BackOffice.Reports;
 using Common.Utility;
 using DevExpress.CodeParser;
+using DevExpress.Drawing.Internal.Interop;
 using DevExpress.Mvvm.Xpf;
+using DevExpress.Utils;
 using DevExpress.XtraEditors;
 using DevExpress.XtraReports.UI;
 using Microsoft.Data.Sqlite;
@@ -9,6 +11,7 @@ using System.Data;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using System.Windows.Forms;
 
 namespace BackOffice.Forms.Crediti {
     public partial class MovimentiCliente : Form {
@@ -46,6 +49,10 @@ namespace BackOffice.Forms.Crediti {
                 if (_cliente.IsFornitore) {
                     this.Text = "Movimenti Fornitore";
                     barButtonReportCliente.Caption = "Report Fornitore";
+
+                    // Imposto ordinamento movimenti per Data Chiuso (usata per inserire la scadenza)
+                    gridMovimenti.ClearSorting();
+                    gridMovimenti.Columns["DataChiuso"].SortOrder = DevExpress.Data.ColumnSortOrder.Descending;
                 }
             }
         }
@@ -284,12 +291,17 @@ namespace BackOffice.Forms.Crediti {
             report.ExportOptions.Email.Body = $"Allegato estratto conto.\n\nCordiali saluti.\n\n{settingsHandler.settings.DatiAzienda.AziendaNome}";
 
             // Imposto i parametri manualmente
+            // - Impostazioni
+            report.Parameters["MovimentiApertiMese"].Value = settingsHandler.settings.ConditionalFormat?.MovimentiApertiMese;
+            report.Parameters["MovimentiChiusi"].Value = settingsHandler.settings.ConditionalFormat?.MovimentiChiusi;
+
             // - Azienda
             report.Parameters["AziendaNome"].Value = settingsHandler.settings.DatiAzienda.AziendaNome;
             report.Parameters["AziendaIndirizzo"].Value = settingsHandler.settings.DatiAzienda.AziendaIndirizzo;
             report.Parameters["AziendaPIva"].Value = settingsHandler.settings.DatiAzienda.AziendaPIva;
             report.Parameters["AziendaCodFis"].Value = settingsHandler.settings.DatiAzienda.AziendaCodFis;
             report.Parameters["AziendaIban"].Value = settingsHandler.settings.DatiAzienda.AziendaIban;
+            report.Parameters["AziendaNomeBanca"].Value = settingsHandler.settings.DatiAzienda.AziendaNomeBanca;
             report.Parameters["AziendaTel"].Value = settingsHandler.settings.DatiAzienda.AziendaTel;
             report.Parameters["AziendaCell"].Value = settingsHandler.settings.DatiAzienda.AziendaCell;
             report.Parameters["AziendaEMail"].Value = settingsHandler.settings.DatiAzienda.AziendaEMail;
@@ -301,12 +313,17 @@ namespace BackOffice.Forms.Crediti {
             report.Parameters["EMail"].Value = _cliente.EMail;
 
             // Nascondo i parametri
+            // - Impostazioni
+            report.Parameters["MovimentiApertiMese"].Visible = false;
+            report.Parameters["MovimentiChiusi"].Visible = false;
+
             // - Azienda
             report.Parameters["AziendaNome"].Visible = false;
             report.Parameters["AziendaIndirizzo"].Visible = false;
             report.Parameters["AziendaPIva"].Visible = false;
             report.Parameters["AziendaCodFis"].Visible = false;
             report.Parameters["AziendaIban"].Visible = false;
+            report.Parameters["AziendaNomeBanca"].Visible = false;
             report.Parameters["AziendaTel"].Visible = false;
             report.Parameters["AziendaCell"].Visible = false;
             report.Parameters["AziendaEMail"].Visible = false;
@@ -340,12 +357,6 @@ namespace BackOffice.Forms.Crediti {
         private void PositionSommario() {
             if (!isSommarioShowing) return;
 
-            /*var parent = this.Bounds;
-            int x = parent.Right - sommarioMovimentiSelezionatiForm.Width - 25;
-            int y = parent.Bottom - sommarioMovimentiSelezionatiForm.Height - 145;
-
-            sommarioMovimentiSelezionatiForm.Location = new Point(x, y);*/
-
             Form parent = this;
 
             Debug.WriteLine($"Punti finestra\n{parent.Bounds.ToString()}");
@@ -359,10 +370,31 @@ namespace BackOffice.Forms.Crediti {
             // converto in coordinate SCREEN (DPI-aware)
             var screenBottomRight = parent.PointToScreen(clientBottomRight);
 
-            sommarioMovimentiSelezionatiForm.Location = new Point(
-                screenBottomRight.X - sommarioMovimentiSelezionatiForm.Width,
-                screenBottomRight.Y - sommarioMovimentiSelezionatiForm.Height + 100
-            );
+            int x = screenBottomRight.X - sommarioMovimentiSelezionatiForm.Width;
+            int y = screenBottomRight.Y - sommarioMovimentiSelezionatiForm.Height + 130;
+
+            // schermo corrente del parent
+            Screen screen = Screen.FromControl(parent);
+
+            // ATTENZIONE: WorkingArea ≠ Bounds
+            // WorkingArea esclude taskbar
+            Rectangle workArea = screen.WorkingArea;
+
+            // ---- CLAMP ORIZZONTALE ----
+            if (x < workArea.Left)
+                x = workArea.Left;
+
+            if (x + sommarioMovimentiSelezionatiForm.Width > workArea.Right)
+                x = workArea.Right - sommarioMovimentiSelezionatiForm.Width;
+
+            // ---- CLAMP VERTICALE ----
+            if (y < workArea.Top)
+                y = workArea.Top;
+
+            if (y + sommarioMovimentiSelezionatiForm.Height > workArea.Bottom)
+                y = workArea.Bottom - sommarioMovimentiSelezionatiForm.Height;
+
+            sommarioMovimentiSelezionatiForm.Location = new Point(x, y);
         }
 
         private void SubscribeSommarioEvents() {
@@ -374,27 +406,28 @@ namespace BackOffice.Forms.Crediti {
             List<DeltaMovimento> deltaMovimenti = sommarioMovimentiSelezionatiForm.deltaMovimenti;
 
             foreach (DeltaMovimento delta in deltaMovimenti) {
-                Debug.WriteLine($"{delta.ID} - {delta.importoPagato} - {delta.isChiuso}");
+                Debug.WriteLine($"{delta.ID} - {delta.importoPagato} - {delta.dataChiuso} - {delta.isChiuso}");
 
                 int rowHandle = gridMovimenti.LocateByValue("ID", delta.ID);
+
+                DataRow row = gridMovimenti.GetDataRow(rowHandle);
 
                 if (delta.importoPagato != null && delta.importoPagato != 0) {
                     if (delta.isChiuso) {
                         // 44 - 12 - true
                         OnIsChiusoChanged(rowHandle, delta.isChiuso);
-                        DataRow row = gridMovimenti.GetDataRow(rowHandle);
                         row["ImportoPagato"] = delta.importoPagato;
-                    }
-                    else {
+                    } else {
                         // 44 - 12 - false
-                        DataRow row = gridMovimenti.GetDataRow(rowHandle);
                         row["ImportoPagato"] = delta.importoPagato;
                     }
-                }
-                else {
+                } else {
                     // 44 -  - true oppure 44 - 0 - false
                     OnIsChiusoChanged(rowHandle, delta.isChiuso);
                 }
+
+                if (delta.dataChiuso != null) row["DataChiuso"] = delta.dataChiuso;
+                else row["DataChiuso"] = DBNull.Value;
             }
 
             // Pulisco la selezione
@@ -433,28 +466,30 @@ namespace BackOffice.Forms.Crediti {
             object rowIsChiuso = gridMovimenti.GetRowCellValue(e.RowHandle, "IsChiuso");
             object rowOpenDate = gridMovimenti.GetRowCellValue(e.RowHandle, "DataCreato");
 
-            // Testo in grigio e in corsivo se il movimento è stato chiuso
             if (rowIsChiuso != DBNull.Value && Convert.ToBoolean(rowIsChiuso)) {
-                // Colore testo attenuato
-                e.Appearance.ForeColor = Color.Gray;
-
-                // Testo in corsivo
-                e.Appearance.Font = new(e.Appearance.Font, FontStyle.Italic);
-
-                return;
-            }
-
-            // Testo in rosso e in grassetto se il movimento è aperto da più di 30 giorni
-            if (rowOpenDate != DBNull.Value && rowOpenDate != null) {
-                DateOnly date = (DateOnly)rowOpenDate;
-                var daysTillOpened = DateTime.Today - date.ToDateTime(new(0, 0));
-
-                if (daysTillOpened.Days >= 30) {
-                    // Colore testo in rosso
-                    e.Appearance.ForeColor = Color.Red;
+                if (settingsHandler.settings.ConditionalFormat?.MovimentiChiusi ?? true) {
+                    // Colore testo attenuato
+                    e.Appearance.ForeColor = Color.Gray;
 
                     // Testo in corsivo
-                    e.Appearance.Font = new(e.Appearance.Font, FontStyle.Bold);
+                    e.Appearance.Font = new(e.Appearance.Font, FontStyle.Italic);
+
+                    return;
+                }
+            } else if (rowOpenDate != DBNull.Value && rowOpenDate != null) {
+                if (settingsHandler.settings.ConditionalFormat?.MovimentiApertiMese ?? true) {
+                    DateOnly date = (DateOnly)rowOpenDate;
+                    var daysTillOpened = DateTime.Today - date.ToDateTime(new(0, 0));
+
+                    if (daysTillOpened.Days >= 30) {
+                        // Colore testo in rosso
+                        e.Appearance.ForeColor = Color.Red;
+
+                        // Testo in corsivo
+                        e.Appearance.Font = new(e.Appearance.Font, FontStyle.Bold);
+                    }
+
+                    return;
                 }
             }
         }
@@ -491,9 +526,16 @@ namespace BackOffice.Forms.Crediti {
             }
         }
 
-        // Provare a vedere se si riesce a riscrivere più efficientemente
         private void barButtonDeleteMovimento_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) {
-            string confirmText = $"Sei sicuro di voler eliminare il movimento?\nQuesta azione è irreversibile.";
+            string confirmText;
+
+            // Controllo che la selezione non sia nulla
+            if (gridMovimenti.SelectedRowsCount <= 0) return;
+            else if (gridMovimenti.SelectedRowsCount == 1)
+                confirmText = $"Sei sicuro di voler eliminare il movimento?\nQuesta azione è irreversibile.";
+            else
+                confirmText = $"Sei sicuro di voler eliminare i movimenti?\nQuesta azione è irreversibile.";
+
             if (XtraMessageBox.Show(confirmText, "Eliminare", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) == DialogResult.Yes) {
                 Debug.WriteLine(gridMovimenti.SelectedRowsCount);
 
@@ -535,8 +577,7 @@ namespace BackOffice.Forms.Crediti {
                 }
 
                 PositionSommario();
-            }
-            else {
+            } else {
                 statusBarTextNumSelezionati.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
 
                 // Nascondo il sommario dei movimenti selezionati
