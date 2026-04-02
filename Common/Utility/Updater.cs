@@ -1,4 +1,6 @@
 ﻿using DevExpress.XtraEditors;   // RELEASE
+using DevExpress.XtraSplashScreen;
+using DevExpress.XtraWaitForm;
 using System.Diagnostics;
 using Velopack;                 // RELEASE
 
@@ -8,6 +10,13 @@ namespace Common.Utility {
 #if !DEBUG
             UpdateManager mgr = new UpdateManager(updatePath);
             UpdateInfo? nuovaVersione;
+            Action<int> progress = p => {
+                SplashScreenManager.Default
+                    ?.SetWaitFormCaption($"Scaricamento aggiornamento...");
+
+                SplashScreenManager.Default
+                    ?.SetWaitFormDescription($"{p}% completato");
+            };
 
             // Controllo se è disponibile una nuova versione
             nuovaVersione = await mgr.CheckForUpdatesAsync();
@@ -17,8 +26,20 @@ namespace Common.Utility {
             }
 
             if (XtraMessageBox.Show("Nuova versione disponibile.\nDesideri aggiornare?", "Aggiornamento App", MessageBoxButtons.YesNo) == DialogResult.Yes) {
+                // Mostro waiting form
+                SplashScreenManager.ShowForm(
+                    Application.OpenForms[0], 
+                    typeof(WaitForm), 
+                    true, 
+                    true
+                );
+                
                 // Scarico l'aggiornamento
-                await mgr.DownloadUpdatesAsync(nuovaVersione!);
+                await mgr.DownloadUpdatesAsync(nuovaVersione!, progress);
+
+                // Chiudo waiting form
+                try { SplashScreenManager.CloseForm(); }
+                finally { if (SplashScreenManager.Default != null) SplashScreenManager.CloseForm(false); }
 
                 // Installi l'aggiornamento
                 mgr.ApplyUpdatesAndRestart(nuovaVersione!);

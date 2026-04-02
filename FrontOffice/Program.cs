@@ -34,7 +34,7 @@ namespace FrontOffice {
             op.LoadingIndicatorType = FluentLoadingIndicatorType.Dots;
             op.OpacityColor = Color.FromArgb(38, 68, 112);
             op.Opacity = 130;
-            op.LogoImageOptions.SvgImage = SvgImage.FromFile("C:\\Users\\fil\\Desktop\\Progetti\\Crediti\\logoname.svg");
+            op.LogoImageOptions.SvgImage = Common.Properties.Resources.logoname;
             op.LogoImageOptions.SvgImageSize = new Size(95, 35);
 
             SplashScreenManager.ShowFluentSplashScreen(
