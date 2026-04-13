@@ -11,7 +11,74 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Localizations\it\DevExpress.Charts.Designer.v25.1.resources.dll" />
+    <None Remove="Localizations\it\DevExpress.Data.v25.1.resources.dll" />
+    <None Remove="Localizations\it\DevExpress.Drawing.v25.1.resources.dll" />
+    <None Remove="Localizations\it\DevExpress.EntityFrameworkCore.Security.v25.1.resources.dll" />
+    <None Remove="Localizations\it\DevExpress.Printing.v25.1.Core.resources.dll" />
+    <None Remove="Localizations\it\DevExpress.ReportServer.v25.1.Localization.resources.dll" />
+    <None Remove="Localizations\it\DevExpress.RichEdit.v25.1.Core.resources.dll" />
+    <None Remove="Localizations\it\DevExpress.XtraEditors.v25.1.resources.dll" />
+    <None Remove="Localizations\it\DevExpress.XtraGrid.v25.1.resources.dll" />
+    <None Remove="Localizations\it\DevExpress.XtraLayout.v25.1.resources.dll" />
+    <None Remove="Localizations\it\DevExpress.XtraNavBar.v25.1.resources.dll" />
+    <None Remove="Localizations\it\DevExpress.XtraPdfViewer.v25.1.resources.dll" />
+    <None Remove="Localizations\it\DevExpress.XtraPrinting.v25.1.resources.dll" />
+    <None Remove="Localizations\it\DevExpress.XtraReports.v25.1.Extensions.resources.dll" />
+    <None Remove="Localizations\it\DevExpress.XtraReports.v25.1.resources.dll" />
+    <None Remove="Localizations\it\DevExpress.XtraReports.v25.1.Web.resources.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Content Include="crediti_icon.ico" />
+    <Content Include="Localizations\it\DevExpress.Charts.Designer.v25.1.resources.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Localizations\it\DevExpress.Data.v25.1.resources.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Localizations\it\DevExpress.Drawing.v25.1.resources.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Localizations\it\DevExpress.EntityFrameworkCore.Security.v25.1.resources.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Localizations\it\DevExpress.Printing.v25.1.Core.resources.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Localizations\it\DevExpress.ReportServer.v25.1.Localization.resources.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Localizations\it\DevExpress.RichEdit.v25.1.Core.resources.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Localizations\it\DevExpress.XtraEditors.v25.1.resources.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Localizations\it\DevExpress.XtraGrid.v25.1.resources.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Localizations\it\DevExpress.XtraLayout.v25.1.resources.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Localizations\it\DevExpress.XtraNavBar.v25.1.resources.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Localizations\it\DevExpress.XtraPdfViewer.v25.1.resources.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Localizations\it\DevExpress.XtraPrinting.v25.1.resources.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Localizations\it\DevExpress.XtraReports.v25.1.Extensions.resources.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Localizations\it\DevExpress.XtraReports.v25.1.resources.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Localizations\it\DevExpress.XtraReports.v25.1.Web.resources.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
   <ItemGroup>
@@ -52,6 +119,14 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
       <Generator>PublicSettingsSingleFileGenerator</Generator>
     </None>
+  </ItemGroup>
+
+  <ItemGroup>
+	<Content Include="Localizations\**\*.dll">
+	  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+	  <Link>%(RecursiveDir)%(Filename)%(Extension)</Link>
+	</Content>
   </ItemGroup>
 
 </Project>

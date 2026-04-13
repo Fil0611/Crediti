@@ -92,7 +92,7 @@ function Publish-App {
         --packTitle $packTitle `
         --mainExe $exeName `
         -i $iconPath `
-        --exclude '(^|/|\\)(Releases|cs|de|es|fr|ja|ko|pl|pt-BR|ru|tr|zh-Hans|zh-Hant)(/|\\).*' `
+        --exclude '(^|/|\\)(Releases|Localizations|cs|de|es|fr|ja|ko|pl|pt-BR|ru|tr|zh-Hans|zh-Hant)(/|\\).*' `
         --noPortable
 
     Write-Host "`n=== VELOPACK UPLOAD -> $packTitle ==="

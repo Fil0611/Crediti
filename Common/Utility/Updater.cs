@@ -1,8 +1,9 @@
-﻿using DevExpress.XtraEditors;   // RELEASE
-using DevExpress.XtraSplashScreen;
-using DevExpress.XtraWaitForm;
-using System.Diagnostics;
-using Velopack;                 // RELEASE
+﻿using DevExpress.XtraEditors;       // RELEASE
+using DevExpress.XtraSplashScreen;  // RELEASE
+using DevExpress.XtraWaitForm;      // RELEASE
+using System.Threading;
+using System.Diagnostics;           // DEBUG
+using Velopack;                     // RELEASE
 
 namespace Common.Utility {
     public class Updater {
@@ -10,12 +11,15 @@ namespace Common.Utility {
 #if !DEBUG
             UpdateManager mgr = new UpdateManager(updatePath);
             UpdateInfo? nuovaVersione;
+            Form mainForm = Application.OpenForms.Cast<Form>().FirstOrDefault();
             Action<int> progress = p => {
-                SplashScreenManager.Default
-                    ?.SetWaitFormCaption($"Scaricamento aggiornamento...");
+                if (mainForm == null) return;
 
-                SplashScreenManager.Default
-                    ?.SetWaitFormDescription($"{p}% completato");
+                mainForm.BeginInvoke(new Action(() =>
+                {
+                    SplashScreenManager.Default.SetWaitFormCaption("Scaricamento aggiornamento...");
+                    SplashScreenManager.Default.SetWaitFormDescription($"{p}% completato");
+                }));
             };
 
             // Controllo se è disponibile una nuova versione
@@ -28,10 +32,11 @@ namespace Common.Utility {
             if (XtraMessageBox.Show("Nuova versione disponibile.\nDesideri aggiornare?", "Aggiornamento App", MessageBoxButtons.YesNo) == DialogResult.Yes) {
                 // Mostro waiting form
                 SplashScreenManager.ShowForm(
-                    Application.OpenForms[0], 
+                    mainForm, 
                     typeof(WaitForm), 
                     true, 
-                    true
+                    true,
+                    false
                 );
                 
                 // Scarico l'aggiornamento

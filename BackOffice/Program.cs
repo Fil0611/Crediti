@@ -19,13 +19,13 @@ namespace BackOffice {
             VelopackApp.Build().Run();
 #endif
 
-            // Imposto cultura della UI DevExpress
-            CultureInfo culture = CultureInfo.CreateSpecificCulture("it-IT");
+            // Imposto cultura della UI DevExpress (commentare -> imposta automaticamente locale in base al sistema)
+            /*CultureInfo culture = CultureInfo.CreateSpecificCulture("it-IT");
             Thread.CurrentThread.CurrentUICulture = culture;
             Thread.CurrentThread.CurrentCulture = culture;
 
             CultureInfo.DefaultThreadCurrentCulture = culture;
-            CultureInfo.DefaultThreadCurrentUICulture = culture;
+            CultureInfo.DefaultThreadCurrentUICulture = culture;*/
 
             // Controllo preventivamente impostazioni utente per prevenire errori fatali
             if (!Common.Properties.Settings.Default.DidUpdateSettingsFile) {
