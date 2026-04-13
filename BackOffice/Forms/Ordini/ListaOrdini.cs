@@ -18,6 +18,8 @@ namespace BackOffice.Forms.Ordini {
         private List<Ordine> listOrdini;
         private bool firstUpdate = true;
 
+        JsonSettingsHandler settingsHandler = new();
+
         // METODI
         private void UpdateOrdini() {
             if (firstUpdate) {
@@ -29,9 +31,10 @@ namespace BackOffice.Forms.Ordini {
             gridControl1.DataSource = listOrdini;
         }
 
-        private void OnIsChiusoChanged(int rowHandle, bool nuovoValore) {
-
-        } 
+        private async void OnIsChiusoChanged(int rowHandle, bool nuovoValore) {
+            int idOrdine = (int)gridOrdini.GetRowCellValue(rowHandle, "ID");
+            await ordiniHandler.ChangeStatusOrdine(nuovoValore, idOrdine);
+        }
 
         // EVENTI
         private void ListaOrdini_FormClosing(object sender, FormClosingEventArgs e) {
@@ -62,6 +65,24 @@ namespace BackOffice.Forms.Ordini {
             // Controllo se il valore cambiato è quello della colonna IsChiuso, nel caso chiudo l'ordine su DB
             if (e.Column.Name == "colIsChiuso") {
                 OnIsChiusoChanged(e.RowHandle, (bool)e.Value);
+            }
+
+            UpdateOrdini();
+        }
+
+        private void gridOrdini_RowStyle(object sender, DevExpress.XtraGrid.Views.Grid.RowStyleEventArgs e) {
+            object rowIsChiuso = gridOrdini.GetRowCellValue(e.RowHandle, "IsChiuso");
+
+            if (rowIsChiuso != DBNull.Value && Convert.ToBoolean(rowIsChiuso)) {
+                if (settingsHandler.settings.ConditionalFormat?.MovimentiChiusi ?? true) {
+                    // Colore testo attenuato
+                    e.Appearance.ForeColor = Color.Gray;
+
+                    // Testo in corsivo
+                    e.Appearance.Font = new(e.Appearance.Font, FontStyle.Italic);
+
+                    return;
+                }
             }
         }
     }

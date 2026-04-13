@@ -1,10 +1,9 @@
 using Common.Utility;
-using DevExpress.CodeParser;
 using DevExpress.XtraEditors;
 using DevExpress.XtraSplashScreen;
 using FrontOffice.Forms.Ordini;
 using System.Diagnostics;
-using DevExpress.Utils.Svg;
+using System.Globalization;
 using System.IO;    // RELEASE
 using Velopack;     // RELEASE
 
@@ -13,11 +12,25 @@ namespace FrontOffice {
         /// <summary>
         ///  The main entry point for the application.
         /// </summary>
+
         [STAThread]
         static void Main() {
 #if !DEBUG
             VelopackApp.Build().Run();
 #endif
+
+            // Imposto cultura della UI DevExpress
+            CultureInfo culture = CultureInfo.CreateSpecificCulture("it-IT");
+            Thread.CurrentThread.CurrentUICulture = culture;
+            Thread.CurrentThread.CurrentCulture = culture;
+
+            CultureInfo.DefaultThreadCurrentCulture = culture;
+            CultureInfo.DefaultThreadCurrentUICulture = culture;
+
+            // Controllo preventivamente impostazioni utente per prevenire errori fatali
+            if (!Common.Properties.Settings.Default.DidUpdateSettingsFile) {
+                JsonSettingsHandler settingsHandler = new();
+            }
 
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.

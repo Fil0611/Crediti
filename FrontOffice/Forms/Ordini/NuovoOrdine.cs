@@ -1,5 +1,7 @@
 ﻿using Common.Utility;
 using Common.Utility.Models;
+using DevExpress.XtraEditors;
+using System.Diagnostics;
 
 namespace FrontOffice.Forms.Ordini {
     public partial class NuovoOrdine : Form {
@@ -37,14 +39,11 @@ namespace FrontOffice.Forms.Ordini {
             ogControls.RemoveAt(ogControls.Count - 1);
             Control.ControlCollection controls = ogControls;
 
-            List<Articolo> articoli = new List<Articolo>();
+            List<Articolo> articoli = [];
 
             foreach (ControlArticolo item in stackPanel1.Controls) {
                 // Salto l'iterazione se un articolo non possiede i dettagli fondamentali
-                if (
-                    item.CodValue == "" &&
-                    item.NomeValue == ""
-                ) continue;
+                if (item.CodValue == "" && item.NomeValue == "") continue;
 
                 // Aggiungo l'articolo alla List
                 if (item != null) {
@@ -66,6 +65,10 @@ namespace FrontOffice.Forms.Ordini {
 
             // Richiesta POST dell'ordine e dei suoi dettagli
             int? idOrdine = await ordiniHandler.AddOrdine(ordine);
+
+            Debug.WriteLine($"ARTICOLO -> {articoli[0].NomeArticolo}-{articoli[0].CodArticolo}");
+            Debug.WriteLine($"IDORDINE -> {idOrdine}");
+            Debug.WriteLine($"COUNT -> {articoli.Count}");
 
             if (idOrdine != null && articoli.Count > 0) {
                 // Richiesta POST degli articoli dell'ordine (se ne esistono)

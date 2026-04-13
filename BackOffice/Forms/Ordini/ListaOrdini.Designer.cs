@@ -27,6 +27,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ListaOrdini));
             gridControl1 = new DevExpress.XtraGrid.GridControl();
             gridOrdini = new DevExpress.XtraGrid.Views.Grid.GridView();
+            colID = new DevExpress.XtraGrid.Columns.GridColumn();
             colNomeCliente = new DevExpress.XtraGrid.Columns.GridColumn();
             colCellCliente = new DevExpress.XtraGrid.Columns.GridColumn();
             colDataOrdine = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -56,23 +57,35 @@
             // gridControl1
             // 
             gridControl1.Dock = DockStyle.Fill;
-            gridControl1.Location = new Point(0, 44);
+            gridControl1.Location = new Point(0, 45);
             gridControl1.MainView = gridOrdini;
             gridControl1.Name = "gridControl1";
             gridControl1.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] { repositoryItemCheckEdit1, repositoryItemDateEdit1, repositoryItemMemoEdit1 });
-            gridControl1.Size = new Size(1510, 646);
+            gridControl1.Size = new Size(1510, 644);
             gridControl1.TabIndex = 0;
             gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridOrdini });
             // 
             // gridOrdini
             // 
-            gridOrdini.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colNomeCliente, colCellCliente, colDataOrdine, colNote, colIsChiuso });
+            gridOrdini.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colID, colNomeCliente, colCellCliente, colDataOrdine, colNote, colIsChiuso });
             gridOrdini.GridControl = gridControl1;
             gridOrdini.GroupPanelText = "Trascinare qui una colonna per raggruppare le righe";
             gridOrdini.Name = "gridOrdini";
+            gridOrdini.OptionsCustomization.AllowSort = false;
             gridOrdini.OptionsFind.AlwaysVisible = true;
+            gridOrdini.SortInfo.AddRange(new DevExpress.XtraGrid.Columns.GridColumnSortInfo[] { new DevExpress.XtraGrid.Columns.GridColumnSortInfo(colIsChiuso, DevExpress.Data.ColumnSortOrder.Ascending), new DevExpress.XtraGrid.Columns.GridColumnSortInfo(colDataOrdine, DevExpress.Data.ColumnSortOrder.Descending) });
+            gridOrdini.RowStyle += gridOrdini_RowStyle;
             gridOrdini.MasterRowExpanding += gridOrdini_MasterRowExpanding;
             gridOrdini.CellValueChanging += gridOrdini_CellValueChanging;
+            // 
+            // colID
+            // 
+            colID.Caption = "ID";
+            colID.FieldName = "ID";
+            colID.MinWidth = 40;
+            colID.Name = "colID";
+            colID.OptionsColumn.AllowEdit = false;
+            colID.Width = 150;
             // 
             // colNomeCliente
             // 
@@ -225,31 +238,31 @@
             barDockControlTop.Dock = DockStyle.Top;
             barDockControlTop.Location = new Point(0, 0);
             barDockControlTop.Manager = barManager1;
-            barDockControlTop.Size = new Size(1510, 44);
+            barDockControlTop.Size = new Size(1510, 45);
             // 
             // barDockControlBottom
             // 
             barDockControlBottom.CausesValidation = false;
             barDockControlBottom.Dock = DockStyle.Bottom;
-            barDockControlBottom.Location = new Point(0, 690);
+            barDockControlBottom.Location = new Point(0, 689);
             barDockControlBottom.Manager = barManager1;
-            barDockControlBottom.Size = new Size(1510, 48);
+            barDockControlBottom.Size = new Size(1510, 49);
             // 
             // barDockControlLeft
             // 
             barDockControlLeft.CausesValidation = false;
             barDockControlLeft.Dock = DockStyle.Left;
-            barDockControlLeft.Location = new Point(0, 44);
+            barDockControlLeft.Location = new Point(0, 45);
             barDockControlLeft.Manager = barManager1;
-            barDockControlLeft.Size = new Size(0, 646);
+            barDockControlLeft.Size = new Size(0, 644);
             // 
             // barDockControlRight
             // 
             barDockControlRight.CausesValidation = false;
             barDockControlRight.Dock = DockStyle.Right;
-            barDockControlRight.Location = new Point(1510, 44);
+            barDockControlRight.Location = new Point(1510, 45);
             barDockControlRight.Manager = barManager1;
-            barDockControlRight.Size = new Size(0, 646);
+            barDockControlRight.Size = new Size(0, 644);
             // 
             // ListaOrdini
             // 
@@ -297,5 +310,6 @@
         private DevExpress.XtraEditors.Repository.RepositoryItemCheckEdit repositoryItemCheckEdit1;
         private DevExpress.XtraEditors.Repository.RepositoryItemDateEdit repositoryItemDateEdit1;
         private DevExpress.XtraEditors.Repository.RepositoryItemMemoEdit repositoryItemMemoEdit1;
+        private DevExpress.XtraGrid.Columns.GridColumn colID;
     }
 }

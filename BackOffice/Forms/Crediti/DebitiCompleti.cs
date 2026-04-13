@@ -27,6 +27,7 @@ namespace BackOffice.Forms.Crediti {
             table.Columns.Add("RifDoc", typeof(string));
             table.Columns.Add("Importo", typeof(double));
             table.Columns.Add("ImportoPagato", typeof(double));
+            table.Columns.Add("DataChiuso", typeof(DateOnly));
 
             int rowCount = gridViewDebitiCompleti.RowCount;
             for (int i = 0; i < rowCount; i++) {
@@ -37,7 +38,8 @@ namespace BackOffice.Forms.Crediti {
                     gridViewDebitiCompleti.GetRowCellValue(handle, "DataCreato") != DBNull.Value ? (DateOnly)gridViewDebitiCompleti.GetRowCellValue(handle, "DataCreato") : DBNull.Value,
                     gridViewDebitiCompleti.GetRowCellValue(handle, "RifDoc") != DBNull.Value ? (string)gridViewDebitiCompleti.GetRowCellValue(handle, "RifDoc") : DBNull.Value,
                     gridViewDebitiCompleti.GetRowCellValue(handle, "Importo") != DBNull.Value ? (double)gridViewDebitiCompleti.GetRowCellValue(handle, "Importo") : DBNull.Value,
-                    gridViewDebitiCompleti.GetRowCellValue(handle, "ImportoPagato") != DBNull.Value ? (double)gridViewDebitiCompleti.GetRowCellValue(handle, "ImportoPagato") : DBNull.Value
+                    gridViewDebitiCompleti.GetRowCellValue(handle, "ImportoPagato") != DBNull.Value ? (double)gridViewDebitiCompleti.GetRowCellValue(handle, "ImportoPagato") : DBNull.Value,
+                    gridViewDebitiCompleti.GetRowCellValue(handle, "DataChiuso") != DBNull.Value ? (DateOnly)gridViewDebitiCompleti.GetRowCellValue(handle, "DataChiuso") : DBNull.Value
                 ]);
                 //Debug.WriteLine($"{n}\n");
             }
@@ -71,6 +73,9 @@ namespace BackOffice.Forms.Crediti {
                     break;
                 case "Saldo":
                     report.Parameters["SortColumn"].Value = "Saldo";
+                    break;
+                case "DataChiuso":
+                    report.Parameters["SortColumn"].Value = "DataChiuso";
                     break;
                 default:
                     break;

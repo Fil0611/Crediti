@@ -494,6 +494,7 @@
             Name = "AppSettings";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Impostazioni";
+            FormClosing += AppSettings_FormClosing;
             ((System.ComponentModel.ISupportInitialize)layoutControl1).EndInit();
             layoutControl1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)checkAutoUpdate.Properties).EndInit();

@@ -100,5 +100,17 @@ namespace Common.Properties {
                 this["IsOrdiniDBUp"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool DidUpdateSettingsFile {
+            get {
+                return ((bool)(this["DidUpdateSettingsFile"]));
+            }
+            set {
+                this["DidUpdateSettingsFile"] = value;
+            }
+        }
     }
 }

@@ -1,12 +1,9 @@
 using BackOffice.Forms;
-using BackOffice.Properties;
-using Common.Forms;
 using Common.Utility;
-using DevExpress.Utils.Svg;
 using DevExpress.XtraEditors;
-using DevExpress.XtraRichEdit.Model;
 using DevExpress.XtraSplashScreen;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;    // RELEASE
 using Velopack;     // RELEASE
 
@@ -22,20 +19,24 @@ namespace BackOffice {
             VelopackApp.Build().Run();
 #endif
 
+            // Imposto cultura della UI DevExpress
+            CultureInfo culture = CultureInfo.CreateSpecificCulture("it-IT");
+            Thread.CurrentThread.CurrentUICulture = culture;
+            Thread.CurrentThread.CurrentCulture = culture;
+
+            CultureInfo.DefaultThreadCurrentCulture = culture;
+            CultureInfo.DefaultThreadCurrentUICulture = culture;
+
+            // Controllo preventivamente impostazioni utente per prevenire errori fatali
+            if (!Common.Properties.Settings.Default.DidUpdateSettingsFile) {
+                JsonSettingsHandler settingsHandler = new();
+            }
+
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
 
             DevExpress.XtraEditors.WindowsFormsSettings.SetPerMonitorDpiAware();
-
-            // Controllo che le cartelle in AppData\Local\ siano presenti sennò vengono create
-            /*System.IO.Directory.CreateDirectory(
-                Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                    Properties.Settings.Default.CompanyName,
-                    Properties.Settings.Default.AppName
-                )
-            );*/
 
             // Imposto e mostro lo Splash Screen
             FluentSplashScreenOptions op = new();

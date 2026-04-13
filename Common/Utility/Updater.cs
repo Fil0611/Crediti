@@ -41,6 +41,10 @@ namespace Common.Utility {
                 try { SplashScreenManager.CloseForm(); }
                 finally { if (SplashScreenManager.Default != null) SplashScreenManager.CloseForm(false); }
 
+                // Imposto DidUpdateSettingsFile a False così che ala prossima esecuzione vengano controllate per nuove impostazioni
+                Properties.Settings.Default.DidUpdateSettingsFile = false;
+                Properties.Settings.Default.Save();
+
                 // Installi l'aggiornamento
                 mgr.ApplyUpdatesAndRestart(nuovaVersione!);
             } else return;

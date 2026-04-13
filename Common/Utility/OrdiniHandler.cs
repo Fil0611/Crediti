@@ -26,7 +26,7 @@ namespace Common.Utility {
                     url += "/fornitori";
                     break;
                 case OrdiniEndpoint.Ordini:
-                    url += "/ordini";
+                    url += "/ordini/";
                     break;
                 case OrdiniEndpoint.Articoli:
                     url += "/articoli/";
@@ -109,7 +109,19 @@ namespace Common.Utility {
             return ordini;
         }
 
-        // Aggiungere funzione modifica stato ordine
+        public async Task ChangeStatusOrdine(bool newStatusOrdine, int idOrdine) {
+            string parameters = $"{idOrdine}?chiave_utente={await UserIdRegistryHandler.GetOrCreateUserId()}&status={newStatusOrdine.ToString().ToLower()}";
+
+            HttpClient client = SetupHttpClient(OrdiniEndpoint.Ordini);
+            HttpResponseMessage response = await client.PostAsync(parameters, null);
+
+            Debug.WriteLine($"{new Uri(client.BaseAddress!, parameters)}");
+            Debug.WriteLine($"{idOrdine}");
+
+            if (response.IsSuccessStatusCode) {
+                Debug.WriteLine("Stato ordine cambiato");
+            } else { Debug.WriteLine($"ERRORE: {response.ReasonPhrase}"); }
+        }
 
         // ARTICOLI
         public async Task AddArticoli(List<Articolo> articoli, int idOrdine) {

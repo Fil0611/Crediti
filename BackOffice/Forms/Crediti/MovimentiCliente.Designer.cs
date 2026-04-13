@@ -24,28 +24,31 @@
         /// </summary>
         private void InitializeComponent() {
             components = new System.ComponentModel.Container();
-            DevExpress.DataAccess.ConnectionParameters.SQLiteConnectionParameters sqLiteConnectionParameters2 = new DevExpress.DataAccess.ConnectionParameters.SQLiteConnectionParameters();
-            DevExpress.DataAccess.Sql.SelectQuery selectQuery2 = new DevExpress.DataAccess.Sql.SelectQuery();
-            DevExpress.DataAccess.Sql.Column column8 = new DevExpress.DataAccess.Sql.Column();
-            DevExpress.DataAccess.Sql.ColumnExpression columnExpression8 = new DevExpress.DataAccess.Sql.ColumnExpression();
-            DevExpress.DataAccess.Sql.Table table2 = new DevExpress.DataAccess.Sql.Table();
-            DevExpress.DataAccess.Sql.Column column9 = new DevExpress.DataAccess.Sql.Column();
-            DevExpress.DataAccess.Sql.ColumnExpression columnExpression9 = new DevExpress.DataAccess.Sql.ColumnExpression();
-            DevExpress.DataAccess.Sql.Column column10 = new DevExpress.DataAccess.Sql.Column();
-            DevExpress.DataAccess.Sql.ColumnExpression columnExpression10 = new DevExpress.DataAccess.Sql.ColumnExpression();
-            DevExpress.DataAccess.Sql.Column column11 = new DevExpress.DataAccess.Sql.Column();
-            DevExpress.DataAccess.Sql.ColumnExpression columnExpression11 = new DevExpress.DataAccess.Sql.ColumnExpression();
-            DevExpress.DataAccess.Sql.Column column12 = new DevExpress.DataAccess.Sql.Column();
-            DevExpress.DataAccess.Sql.ColumnExpression columnExpression12 = new DevExpress.DataAccess.Sql.ColumnExpression();
-            DevExpress.DataAccess.Sql.Column column13 = new DevExpress.DataAccess.Sql.Column();
-            DevExpress.DataAccess.Sql.ColumnExpression columnExpression13 = new DevExpress.DataAccess.Sql.ColumnExpression();
-            DevExpress.DataAccess.Sql.Column column14 = new DevExpress.DataAccess.Sql.Column();
-            DevExpress.DataAccess.Sql.ColumnExpression columnExpression14 = new DevExpress.DataAccess.Sql.ColumnExpression();
-            DevExpress.DataAccess.Sql.QueryParameter queryParameter2 = new DevExpress.DataAccess.Sql.QueryParameter();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MovimentiCliente));
+            DevExpress.DataAccess.ConnectionParameters.SQLiteConnectionParameters sqLiteConnectionParameters1 = new DevExpress.DataAccess.ConnectionParameters.SQLiteConnectionParameters();
+            DevExpress.DataAccess.Sql.SelectQuery selectQuery1 = new DevExpress.DataAccess.Sql.SelectQuery();
+            DevExpress.DataAccess.Sql.Column column1 = new DevExpress.DataAccess.Sql.Column();
+            DevExpress.DataAccess.Sql.ColumnExpression columnExpression1 = new DevExpress.DataAccess.Sql.ColumnExpression();
+            DevExpress.DataAccess.Sql.Table table1 = new DevExpress.DataAccess.Sql.Table();
+            DevExpress.DataAccess.Sql.Column column2 = new DevExpress.DataAccess.Sql.Column();
+            DevExpress.DataAccess.Sql.ColumnExpression columnExpression2 = new DevExpress.DataAccess.Sql.ColumnExpression();
+            DevExpress.DataAccess.Sql.Column column3 = new DevExpress.DataAccess.Sql.Column();
+            DevExpress.DataAccess.Sql.ColumnExpression columnExpression3 = new DevExpress.DataAccess.Sql.ColumnExpression();
+            DevExpress.DataAccess.Sql.Column column4 = new DevExpress.DataAccess.Sql.Column();
+            DevExpress.DataAccess.Sql.ColumnExpression columnExpression4 = new DevExpress.DataAccess.Sql.ColumnExpression();
+            DevExpress.DataAccess.Sql.Column column5 = new DevExpress.DataAccess.Sql.Column();
+            DevExpress.DataAccess.Sql.ColumnExpression columnExpression5 = new DevExpress.DataAccess.Sql.ColumnExpression();
+            DevExpress.DataAccess.Sql.Column column6 = new DevExpress.DataAccess.Sql.Column();
+            DevExpress.DataAccess.Sql.ColumnExpression columnExpression6 = new DevExpress.DataAccess.Sql.ColumnExpression();
+            DevExpress.DataAccess.Sql.Column column7 = new DevExpress.DataAccess.Sql.Column();
+            DevExpress.DataAccess.Sql.ColumnExpression columnExpression7 = new DevExpress.DataAccess.Sql.ColumnExpression();
+            DevExpress.DataAccess.Sql.QueryParameter queryParameter1 = new DevExpress.DataAccess.Sql.QueryParameter();
             barManager1 = new DevExpress.XtraBars.BarManager(components);
             bar2 = new DevExpress.XtraBars.Bar();
-            barButtonReportCliente = new DevExpress.XtraBars.BarButtonItem();
+            barButtonReport = new DevExpress.XtraBars.BarSubItem();
+            barButtonReportCompleto = new DevExpress.XtraBars.BarButtonItem();
+            barButtonReportDaA = new DevExpress.XtraBars.BarButtonItem();
+            repositoryItemDateEdit2 = new DevExpress.XtraEditors.Repository.RepositoryItemDateEdit();
             bar3 = new DevExpress.XtraBars.Bar();
             statusBarTextNumMovimenti = new DevExpress.XtraBars.BarStaticItem();
             statusBarTextNumMovimentiChiusi = new DevExpress.XtraBars.BarStaticItem();
@@ -79,6 +82,8 @@
             labelPIvaCliente = new DevExpress.XtraEditors.LabelControl();
             popupMenuRow = new DevExpress.XtraBars.PopupMenu(components);
             ((System.ComponentModel.ISupportInitialize)barManager1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)repositoryItemDateEdit2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)repositoryItemDateEdit2.CalendarTimeProperties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridControl1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridMovimenti).BeginInit();
             ((System.ComponentModel.ISupportInitialize)repositoryItemCalcEdit1).BeginInit();
@@ -101,9 +106,10 @@
             barManager1.DockControls.Add(barDockControlLeft);
             barManager1.DockControls.Add(barDockControlRight);
             barManager1.Form = this;
-            barManager1.Items.AddRange(new DevExpress.XtraBars.BarItem[] { statusBarTextNumMovimenti, statusBarTextNumMovimentiChiusi, barButtonReportCliente, barButtonDeleteMovimento, statusBarTextNumSelezionati });
+            barManager1.Items.AddRange(new DevExpress.XtraBars.BarItem[] { statusBarTextNumMovimenti, statusBarTextNumMovimentiChiusi, barButtonDeleteMovimento, statusBarTextNumSelezionati, barButtonReport, barButtonReportCompleto, barButtonReportDaA });
             barManager1.MainMenu = bar2;
-            barManager1.MaxItemId = 6;
+            barManager1.MaxItemId = 10;
+            barManager1.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] { repositoryItemDateEdit2 });
             barManager1.StatusBar = bar3;
             // 
             // bar2
@@ -112,22 +118,48 @@
             bar2.DockCol = 0;
             bar2.DockRow = 0;
             bar2.DockStyle = DevExpress.XtraBars.BarDockStyle.Top;
-            bar2.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] { new DevExpress.XtraBars.LinkPersistInfo(barButtonReportCliente) });
+            bar2.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] { new DevExpress.XtraBars.LinkPersistInfo(barButtonReport) });
             bar2.OptionsBar.AllowQuickCustomization = false;
             bar2.OptionsBar.DrawDragBorder = false;
             bar2.OptionsBar.MultiLine = true;
             bar2.OptionsBar.UseWholeRow = true;
             bar2.Text = "Main menu";
             // 
-            // barButtonReportCliente
+            // barButtonReport
             // 
-            barButtonReportCliente.Caption = "Report Cliente";
-            barButtonReportCliente.Id = 3;
-            barButtonReportCliente.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("barButtonReportCliente.ImageOptions.SvgImage");
-            barButtonReportCliente.ImageOptions.SvgImageSize = new Size(15, 15);
-            barButtonReportCliente.Name = "barButtonReportCliente";
-            barButtonReportCliente.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
-            barButtonReportCliente.ItemClick += barButtonReport_ItemClick;
+            barButtonReport.Caption = "Report Cliente";
+            barButtonReport.Id = 6;
+            barButtonReport.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("barButtonReport.ImageOptions.SvgImage");
+            barButtonReport.ImageOptions.SvgImageSize = new Size(15, 15);
+            barButtonReport.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] { new DevExpress.XtraBars.LinkPersistInfo(barButtonReportCompleto), new DevExpress.XtraBars.LinkPersistInfo(barButtonReportDaA) });
+            barButtonReport.Name = "barButtonReport";
+            barButtonReport.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
+            // 
+            // barButtonReportCompleto
+            // 
+            barButtonReportCompleto.Caption = "Completo";
+            barButtonReportCompleto.Id = 7;
+            barButtonReportCompleto.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("barButtonReportCompleto.ImageOptions.SvgImage");
+            barButtonReportCompleto.ImageOptions.SvgImageSize = new Size(15, 15);
+            barButtonReportCompleto.Name = "barButtonReportCompleto";
+            barButtonReportCompleto.ItemClick += barButtonReportCompleto_ItemClick;
+            // 
+            // barButtonReportDaA
+            // 
+            barButtonReportDaA.Caption = "Da - A (data apertura)";
+            barButtonReportDaA.Id = 8;
+            barButtonReportDaA.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("barButtonReportDaA.ImageOptions.SvgImage");
+            barButtonReportDaA.ImageOptions.SvgImageSize = new Size(15, 15);
+            barButtonReportDaA.Name = "barButtonReportDaA";
+            barButtonReportDaA.ItemClick += barButtonReportDaA_ItemClick;
+            // 
+            // repositoryItemDateEdit2
+            // 
+            repositoryItemDateEdit2.AutoHeight = false;
+            repositoryItemDateEdit2.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            repositoryItemDateEdit2.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            repositoryItemDateEdit2.Name = "repositoryItemDateEdit2";
+            repositoryItemDateEdit2.SelectionMode = DevExpress.XtraEditors.Repository.CalendarSelectionMode.Multiple;
             // 
             // bar3
             // 
@@ -175,31 +207,31 @@
             barDockControlTop.Dock = DockStyle.Top;
             barDockControlTop.Location = new Point(0, 0);
             barDockControlTop.Manager = barManager1;
-            barDockControlTop.Size = new Size(1630, 44);
+            barDockControlTop.Size = new Size(1630, 45);
             // 
             // barDockControlBottom
             // 
             barDockControlBottom.CausesValidation = false;
             barDockControlBottom.Dock = DockStyle.Bottom;
-            barDockControlBottom.Location = new Point(0, 882);
+            barDockControlBottom.Location = new Point(0, 881);
             barDockControlBottom.Manager = barManager1;
-            barDockControlBottom.Size = new Size(1630, 48);
+            barDockControlBottom.Size = new Size(1630, 49);
             // 
             // barDockControlLeft
             // 
             barDockControlLeft.CausesValidation = false;
             barDockControlLeft.Dock = DockStyle.Left;
-            barDockControlLeft.Location = new Point(0, 44);
+            barDockControlLeft.Location = new Point(0, 45);
             barDockControlLeft.Manager = barManager1;
-            barDockControlLeft.Size = new Size(0, 838);
+            barDockControlLeft.Size = new Size(0, 836);
             // 
             // barDockControlRight
             // 
             barDockControlRight.CausesValidation = false;
             barDockControlRight.Dock = DockStyle.Right;
-            barDockControlRight.Location = new Point(1630, 44);
+            barDockControlRight.Location = new Point(1630, 45);
             barDockControlRight.Manager = barManager1;
-            barDockControlRight.Size = new Size(0, 838);
+            barDockControlRight.Size = new Size(0, 836);
             // 
             // barButtonDeleteMovimento
             // 
@@ -215,48 +247,48 @@
             // sqlDataSourceMovimentiCliente
             // 
             sqlDataSourceMovimentiCliente.ConnectionName = "database";
-            sqLiteConnectionParameters2.FileName = "C:\\FilBatta\\Crediti\\database.db";
-            sqlDataSourceMovimentiCliente.ConnectionParameters = sqLiteConnectionParameters2;
+            sqLiteConnectionParameters1.FileName = "C:\\FilBatta\\Crediti\\database.db";
+            sqlDataSourceMovimentiCliente.ConnectionParameters = sqLiteConnectionParameters1;
             sqlDataSourceMovimentiCliente.Name = "sqlDataSourceMovimentiCliente";
-            columnExpression8.ColumnName = "ID";
-            table2.MetaSerializable = "<Meta X=\"30\" Y=\"30\" Width=\"125\" Height=\"218\" />";
-            table2.Name = "Movimenti";
-            columnExpression8.Table = table2;
-            column8.Expression = columnExpression8;
-            columnExpression9.ColumnName = "IDCliente";
-            columnExpression9.Table = table2;
-            column9.Expression = columnExpression9;
-            columnExpression10.ColumnName = "Importo";
-            columnExpression10.Table = table2;
-            column10.Expression = columnExpression10;
-            columnExpression11.ColumnName = "ImportoPagato";
-            columnExpression11.Table = table2;
-            column11.Expression = columnExpression11;
-            columnExpression12.ColumnName = "RifDoc";
-            columnExpression12.Table = table2;
-            column12.Expression = columnExpression12;
-            columnExpression13.ColumnName = "DataCreato";
-            columnExpression13.Table = table2;
-            column13.Expression = columnExpression13;
-            columnExpression14.ColumnName = "DataChiuso";
-            columnExpression14.Table = table2;
-            column14.Expression = columnExpression14;
-            selectQuery2.Columns.Add(column8);
-            selectQuery2.Columns.Add(column9);
-            selectQuery2.Columns.Add(column10);
-            selectQuery2.Columns.Add(column11);
-            selectQuery2.Columns.Add(column12);
-            selectQuery2.Columns.Add(column13);
-            selectQuery2.Columns.Add(column14);
-            selectQuery2.FilterString = "[Movimenti.IDCliente] = ?IDClienteSelezionato";
-            selectQuery2.GroupFilterString = "";
-            selectQuery2.Name = "Movimenti";
-            queryParameter2.Name = "IDClienteSelezionato";
-            queryParameter2.Type = typeof(int);
-            queryParameter2.ValueInfo = "41";
-            selectQuery2.Parameters.AddRange(new DevExpress.DataAccess.Sql.QueryParameter[] { queryParameter2 });
-            selectQuery2.Tables.Add(table2);
-            sqlDataSourceMovimentiCliente.Queries.AddRange(new DevExpress.DataAccess.Sql.SqlQuery[] { selectQuery2 });
+            columnExpression1.ColumnName = "ID";
+            table1.MetaSerializable = "<Meta X=\"30\" Y=\"30\" Width=\"125\" Height=\"218\" />";
+            table1.Name = "Movimenti";
+            columnExpression1.Table = table1;
+            column1.Expression = columnExpression1;
+            columnExpression2.ColumnName = "IDCliente";
+            columnExpression2.Table = table1;
+            column2.Expression = columnExpression2;
+            columnExpression3.ColumnName = "Importo";
+            columnExpression3.Table = table1;
+            column3.Expression = columnExpression3;
+            columnExpression4.ColumnName = "ImportoPagato";
+            columnExpression4.Table = table1;
+            column4.Expression = columnExpression4;
+            columnExpression5.ColumnName = "RifDoc";
+            columnExpression5.Table = table1;
+            column5.Expression = columnExpression5;
+            columnExpression6.ColumnName = "DataCreato";
+            columnExpression6.Table = table1;
+            column6.Expression = columnExpression6;
+            columnExpression7.ColumnName = "DataChiuso";
+            columnExpression7.Table = table1;
+            column7.Expression = columnExpression7;
+            selectQuery1.Columns.Add(column1);
+            selectQuery1.Columns.Add(column2);
+            selectQuery1.Columns.Add(column3);
+            selectQuery1.Columns.Add(column4);
+            selectQuery1.Columns.Add(column5);
+            selectQuery1.Columns.Add(column6);
+            selectQuery1.Columns.Add(column7);
+            selectQuery1.FilterString = "[Movimenti.IDCliente] = ?IDClienteSelezionato";
+            selectQuery1.GroupFilterString = "";
+            selectQuery1.Name = "Movimenti";
+            queryParameter1.Name = "IDClienteSelezionato";
+            queryParameter1.Type = typeof(int);
+            queryParameter1.ValueInfo = "41";
+            selectQuery1.Parameters.AddRange(new DevExpress.DataAccess.Sql.QueryParameter[] { queryParameter1 });
+            selectQuery1.Tables.Add(table1);
+            sqlDataSourceMovimentiCliente.Queries.AddRange(new DevExpress.DataAccess.Sql.SqlQuery[] { selectQuery1 });
             sqlDataSourceMovimentiCliente.ResultSchemaSerializable = resources.GetString("sqlDataSourceMovimentiCliente.ResultSchemaSerializable");
             // 
             // gridControl1
@@ -288,10 +320,10 @@
             gridMovimenti.RowClick += gridMovimenti_RowClick;
             gridMovimenti.RowStyle += gridMovimenti_RowStyle;
             gridMovimenti.SelectionChanged += gridMovimenti_SelectionChanged;
+            gridMovimenti.HiddenEditor += gridMovimenti_HiddenEditor;
             gridMovimenti.CellValueChanging += gridMovimenti_CellValueChanging;
             gridMovimenti.ValidateRow += gridTest_ValidateRow;
             gridMovimenti.RowUpdated += gridMovimenti_RowUpdated;
-            gridMovimenti.KeyDown += gridMovimenti_KeyDown;
             gridMovimenti.RowCountChanged += gridMovimenti_RowCountChanged;
             // 
             // colID
@@ -565,6 +597,8 @@
             Move += MovimentiCliente_Move;
             Resize += MovimentiCliente_Resize;
             ((System.ComponentModel.ISupportInitialize)barManager1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)repositoryItemDateEdit2.CalendarTimeProperties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)repositoryItemDateEdit2).EndInit();
             ((System.ComponentModel.ISupportInitialize)gridControl1).EndInit();
             ((System.ComponentModel.ISupportInitialize)gridMovimenti).EndInit();
             ((System.ComponentModel.ISupportInitialize)repositoryItemCalcEdit1).EndInit();
@@ -609,7 +643,6 @@
         private DevExpress.XtraEditors.Repository.RepositoryItemCheckEdit repositoryItemCheckEdit1;
         private DevExpress.XtraBars.BarStaticItem statusBarTextNumMovimenti;
         private DevExpress.XtraBars.BarStaticItem statusBarTextNumMovimentiChiusi;
-        private DevExpress.XtraBars.BarButtonItem barButtonReportCliente;
         private DevExpress.XtraEditors.LabelControl labelNomeCliente;
         private DevExpress.Utils.Layout.TablePanel tablePanel1;
         private DevExpress.XtraEditors.LabelControl labelCellCliente;
@@ -619,5 +652,9 @@
         private DevExpress.XtraBars.BarButtonItem barButtonDeleteMovimento;
         private DevExpress.XtraBars.PopupMenu popupMenuRow;
         private DevExpress.XtraBars.BarStaticItem statusBarTextNumSelezionati;
+        private DevExpress.XtraBars.BarSubItem barButtonReport;
+        private DevExpress.XtraBars.BarButtonItem barButtonReportCompleto;
+        private DevExpress.XtraBars.BarButtonItem barButtonReportDaA;
+        private DevExpress.XtraEditors.Repository.RepositoryItemDateEdit repositoryItemDateEdit2;
     }
 }

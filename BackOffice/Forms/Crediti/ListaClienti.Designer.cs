@@ -698,7 +698,7 @@
             tabFornitori.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("tabFornitori.ImageOptions.SvgImage");
             tabFornitori.ImageOptions.SvgImageSize = new Size(15, 15);
             tabFornitori.Name = "tabFornitori";
-            tabFornitori.Size = new Size(1770, 671);
+            tabFornitori.Size = new Size(1770, 669);
             // 
             // gridControl2
             // 
@@ -709,7 +709,7 @@
             gridControl2.MainView = gridFornitori;
             gridControl2.MenuManager = barManager1;
             gridControl2.Name = "gridControl2";
-            gridControl2.Size = new Size(1770, 671);
+            gridControl2.Size = new Size(1770, 669);
             gridControl2.TabIndex = 5;
             gridControl2.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridFornitori });
             // 
@@ -818,12 +818,13 @@
             // 
             gridFornitori.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colID2, colNome2, colPIva2, colTel2, colPec2, colCell2, colEMail2, colTotImporto2, colTotImportoPagato2, colTotSaldi2, colIsFornitore2 });
             gridFornitori.GridControl = gridControl2;
-            gridFornitori.GroupPanelText = "Premere sulla Lente di Ingrandimento per cercare un Fornitore →";
+            gridFornitori.GroupPanelText = "Trascinare qui una colonna per raggruppare le righe";
             gridFornitori.Name = "gridFornitori";
             gridFornitori.OptionsBehavior.AllowAddRows = DevExpress.Utils.DefaultBoolean.False;
             gridFornitori.OptionsBehavior.AllowDeleteRows = DevExpress.Utils.DefaultBoolean.True;
             gridFornitori.OptionsBehavior.Editable = false;
             gridFornitori.OptionsCustomization.AllowQuickHideColumns = false;
+            gridFornitori.OptionsFind.AlwaysVisible = true;
             gridFornitori.OptionsView.ShowFooter = true;
             gridFornitori.SortInfo.AddRange(new DevExpress.XtraGrid.Columns.GridColumnSortInfo[] { new DevExpress.XtraGrid.Columns.GridColumnSortInfo(colNome2, DevExpress.Data.ColumnSortOrder.Ascending) });
             gridFornitori.RowClick += gridClienti_RowClick;

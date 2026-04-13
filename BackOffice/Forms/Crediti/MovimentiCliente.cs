@@ -5,12 +5,14 @@ using DevExpress.Drawing.Internal.Interop;
 using DevExpress.Mvvm.Xpf;
 using DevExpress.Utils;
 using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraReports.UI;
 using Microsoft.Data.Sqlite;
 using System.Data;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using Common.Forms;
 using System.Windows.Forms;
 
 namespace BackOffice.Forms.Crediti {
@@ -48,7 +50,7 @@ namespace BackOffice.Forms.Crediti {
 
                 if (_cliente.IsFornitore) {
                     this.Text = "Movimenti Fornitore";
-                    barButtonReportCliente.Caption = "Report Fornitore";
+                    barButtonReport.Caption = "Report Fornitore";
 
                     // Imposto ordinamento movimenti per Data Chiuso (usata per inserire la scadenza)
                     gridMovimenti.ClearSorting();
@@ -66,6 +68,8 @@ namespace BackOffice.Forms.Crediti {
 
         private SommarioMovimentiSelezionati sommarioMovimentiSelezionatiForm = new();
         private bool isSommarioShowing = false;
+
+        private DateRangePicker dateRangePicker = new();
 
         // METODI
         private void LinkDB() {
@@ -131,17 +135,13 @@ namespace BackOffice.Forms.Crediti {
                                 if (row[col] != DBNull.Value) {
                                     DateOnly date = (DateOnly)row[col];
                                     consideredUpdateColsValues.Add($"{col.ColumnName}={string.Concat("\"", date.ToString("o", CultureInfo.InvariantCulture), "\"")}");
-                                }
-                                else consideredUpdateColsValues.Add($"{col.ColumnName}=NULL");
-                            }
-                            else if (col.ColumnName == "Importo" || col.ColumnName == "ImportoPagato") {
+                                } else consideredUpdateColsValues.Add($"{col.ColumnName}=NULL");
+                            } else if (col.ColumnName == "Importo" || col.ColumnName == "ImportoPagato") {
                                 if (row[col] != DBNull.Value) {
                                     float value = (float)row[col];
                                     consideredUpdateColsValues.Add($"{col.ColumnName}={value.ToString("0.00", CultureInfo.InvariantCulture)}");
-                                }
-                                else consideredUpdateColsValues.Add($"{col.ColumnName}=NULL");
-                            }
-                            else if (col.ColumnName == "RifDoc") consideredUpdateColsValues.Add($"{col.ColumnName}=\"{row[col]}\"");
+                                } else consideredUpdateColsValues.Add($"{col.ColumnName}=NULL");
+                            } else if (col.ColumnName == "RifDoc") consideredUpdateColsValues.Add($"{col.ColumnName}=\"{row[col]}\"");
                             else if (col.ColumnName == "IsChiuso") consideredUpdateColsValues.Add($"{col.ColumnName}={((bool)row[col] ? 1 : 0)}");
                             else consideredUpdateColsValues.Add($"{col.ColumnName}={row[col].ToString()}");
                         }
@@ -153,12 +153,10 @@ namespace BackOffice.Forms.Crediti {
                             if (col.ColumnName == "Importo" || col.ColumnName == "ImportoPagato") {
                                 float value = (float)row[col];
                                 consideredAddValues.Add(value.ToString("0.00", CultureInfo.InvariantCulture));
-                            }
-                            else if (col.ColumnName == "DataCreato" || col.ColumnName == "DataChiuso") {
+                            } else if (col.ColumnName == "DataCreato" || col.ColumnName == "DataChiuso") {
                                 DateOnly date = (DateOnly)row[col];
                                 consideredAddValues.Add($"\"{date.ToString("o", CultureInfo.InvariantCulture)}\"");
-                            }
-                            else if (col.ColumnName == "RifDoc") consideredAddValues.Add($"\"{row[col]}\"");
+                            } else if (col.ColumnName == "RifDoc") consideredAddValues.Add($"\"{row[col]}\"");
                             else if (col.ColumnName == "IsChiuso") consideredAddValues.Add($"{((bool)row[col] ? 1 : 0)}");
                             else consideredAddValues.Add(row[col].ToString() ?? "NULL");
                         }
@@ -215,8 +213,7 @@ namespace BackOffice.Forms.Crediti {
             if (nuovoValore) {
                 if (row["DataChiuso"] == DBNull.Value) row["DataChiuso"] = DateOnly.FromDateTime(DateTime.Now);
                 row["ImportoPagato"] = row["Importo"];
-            }
-            else {
+            } else {
                 row["DataChiuso"] = DBNull.Value;
                 row["ImportoPagato"] = DBNull.Value;
             }
@@ -278,7 +275,7 @@ namespace BackOffice.Forms.Crediti {
             return movimenti;
         }
 
-        private void PresentReportCliente() {
+        private void PresentReportCliente(DataTable table) {
             var report = new ReportCliente();
 
             report.IsReportFornitore = _cliente.IsFornitore;
@@ -335,8 +332,7 @@ namespace BackOffice.Forms.Crediti {
             report.Parameters["EMail"].Visible = false;
 
             // Imposto la tabella movimenti come DataSource
-            var movimentiTable = GetMovimentiByCliente(_cliente.IDCliente);
-            report.DataSource = movimentiTable;
+            report.DataSource = table;
 
             // Disattivo la finestra dei parametri
             report.RequestParameters = false;
@@ -494,27 +490,74 @@ namespace BackOffice.Forms.Crediti {
             }
         }
 
-        private void barButtonReport_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) {
+        private void barButtonReportCompleto_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) {
             SaveChanges();
 
             if (dtMovimenti.Rows.Count > 0) {
-                if (!String.IsNullOrWhiteSpace(settingsHandler.settings.DatiAzienda.AziendaNome)) PresentReportCliente();
-                else XtraMessageBox.Show("Non è possibile generare il report.\nNon sono stati specificati i dati aziendali.\nRecarsi nelle Impostazioni e poi riprovare.", $"Report {(_cliente.IsFornitore ? "Fornitore" : "Cliente")}", MessageBoxButtons.OK);
-            }
-            else XtraMessageBox.Show($"Non è possibile generare il report.\nIl {(_cliente.IsFornitore ? "fornitore" : "cliente")} non possiede movimenti a suo nome.", $"Report {(_cliente.IsFornitore ? "Fornitore" : "Cliente")}", MessageBoxButtons.OK);
+                if (!String.IsNullOrWhiteSpace(settingsHandler.settings.DatiAzienda.AziendaNome)) {
+                    var movimentiTable = GetMovimentiByCliente(_cliente.IDCliente);
+                    PresentReportCliente(movimentiTable);
+                } else XtraMessageBox.Show("Non è possibile generare il report.\nNon sono stati specificati i dati aziendali.\nRecarsi nelle Impostazioni e poi riprovare.", $"Report {(_cliente.IsFornitore ? "Fornitore" : "Cliente")}", MessageBoxButtons.OK);
+            } else XtraMessageBox.Show($"Non è possibile generare il report.\nIl {(_cliente.IsFornitore ? "fornitore" : "cliente")} non possiede movimenti a suo nome.", $"Report {(_cliente.IsFornitore ? "Fornitore" : "Cliente")}", MessageBoxButtons.OK);
+        }
+
+        private void barButtonReportDaA_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e) {
+            SaveChanges();
+
+            if (dtMovimenti.Rows.Count > 0) {
+                if (!String.IsNullOrWhiteSpace(settingsHandler.settings.DatiAzienda.AziendaNome)) {
+                    // Apro il dialog per la scelta del range di date
+                    DateRange range = new();
+
+                    DialogResult resultDRPForm = dateRangePicker.ShowDialog();
+
+                    if (resultDRPForm == DialogResult.Continue) {
+                        Debug.WriteLine($"RANGE DATE -> Da {(dateRangePicker.dataDa != null ? dateRangePicker.dataDa : "null")} - A {(dateRangePicker.dataA != null ? dateRangePicker.dataA : "null")}");
+
+                        var movimentiTable = GetMovimentiByCliente(_cliente.IDCliente);
+
+                        DateOnly? from = dateRangePicker.dataDa;
+                        DateOnly? to = dateRangePicker.dataA;
+
+                        var rows = movimentiTable.AsEnumerable();
+
+                        if (from.HasValue && !to.HasValue) {
+                            rows = rows.Where(r => {
+                                var d = r.Field<DateOnly?>("DataCreato");
+                                return d.HasValue && d.Value >= from.Value;
+                            });
+                        } else if (to.HasValue && !from.HasValue) {
+                            rows = rows.Where(r => {
+                                var d = r.Field<DateOnly?>("DataCreato");
+                                return d.HasValue && d.Value <= to.Value;
+                            });
+                        } else {
+                            rows = rows.Where(r => {
+                                var d = r.Field<DateOnly?>("DataCreato");
+                                return d.HasValue && d.Value >= from!.Value && d.Value <= to!.Value;
+                            });
+                        }
+
+                        DataTable table;
+                        if (rows.Any()) table = rows.CopyToDataTable();
+                        else table = movimentiTable.Clone(); // tabella vuota con stesso schema
+
+                        if (table.Rows.Count > 0) PresentReportCliente(table);
+                        else {
+                            XtraMessageBox.Show("Nessun movimento nell'intervallo selezionato.", "Report", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        }
+                    } else if (resultDRPForm == DialogResult.Cancel) {
+                        Debug.WriteLine("OP ANNULLATA");
+                    }
+
+                    dateRangePicker.Dispose();
+                    dateRangePicker = new();
+                } else XtraMessageBox.Show("Non è possibile generare il report.\nNon sono stati specificati i dati aziendali.\nRecarsi nelle Impostazioni e poi riprovare.", $"Report {(_cliente.IsFornitore ? "Fornitore" : "Cliente")}", MessageBoxButtons.OK);
+            } else XtraMessageBox.Show($"Non è possibile generare il report.\nIl {(_cliente.IsFornitore ? "fornitore" : "cliente")} non possiede movimenti a suo nome.", $"Report {(_cliente.IsFornitore ? "Fornitore" : "Cliente")}", MessageBoxButtons.OK);
         }
 
         private void gridMovimenti_RowCountChanged(object sender, EventArgs e) {
             UpdateStatusBarTexts();
-        }
-
-        private void gridMovimenti_KeyDown(object sender, KeyEventArgs e) {
-            // Valida la riga premendo invio
-            if (e.KeyCode == Keys.Enter) {
-                gridMovimenti.CloseEditor();
-                gridMovimenti.UpdateCurrentRow();
-                e.Handled = true;
-            }
         }
 
         private void gridMovimenti_RowClick(object sender, DevExpress.XtraGrid.Views.Grid.RowClickEventArgs e) {
@@ -604,6 +647,12 @@ namespace BackOffice.Forms.Crediti {
             SaveChanges();
             dtMovimenti = new();
             LinkDB();
+        }
+
+        private void gridMovimenti_HiddenEditor(object sender, EventArgs e) {
+            // Confermo la cella quando l'editor viene chiuso (INVIO, TAB, FRECCE, uscita con mouse)
+            gridMovimenti.CloseEditor();
+            gridMovimenti.UpdateCurrentRow();
         }
     }
 }

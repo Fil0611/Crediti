@@ -22,8 +22,8 @@ namespace BackOffice.Forms {
 
         private async void buttonOrdini_Click(object sender, EventArgs e) {
             var WIP = new WIP();
-            WIP.Show(this);
-            return;
+            //WIP.Show(this);
+            //return;
 
             // Secondo controllo di sicurezza per verificare se il servizio ordini è disponibile
             if (!await OrdiniHandler.IsDBUp()) {

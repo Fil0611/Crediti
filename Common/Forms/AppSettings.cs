@@ -2,6 +2,7 @@
 using DevExpress.XtraEditors;
 using System.Drawing.Imaging;
 using System.IO;
+using System.Text.Json;
 
 namespace Common.Forms {
     public partial class AppSettings : Form {
@@ -47,10 +48,12 @@ namespace Common.Forms {
             Properties.Settings.Default.AziendaLogoFileName
         );
 
+        private bool didSave = false;
+
         // METODI
         private void SalvaImpostazioni() {
             // Salvo le impostazioni
-            settingsHandler.SaveSettings(new Settings {
+            JsonSettingsHandler.SaveSettings(new Settings {
                 DatiAzienda = new DatiAzienda {
                     AziendaNome = textNome.Text,
                     AziendaIndirizzo = textIndirizzo.Text,
@@ -79,6 +82,41 @@ namespace Common.Forms {
                     bmp.Save(logoFilePath, ImageFormat.Png);
                 }
             }
+
+            didSave = true;
+        }
+
+        private bool SettingsChanged() {
+            Settings current = new Settings {
+                DatiAzienda = new DatiAzienda {
+                    AziendaNome = textNome.Text,
+                    AziendaIndirizzo = textIndirizzo.Text,
+                    AziendaPIva = textPIva.Text,
+                    AziendaCodFis = textCodFis.Text,
+                    AziendaTel = textTel.Text,
+                    AziendaCell = textCell.Text,
+                    AziendaEMail = textEMail.Text,
+                    AziendaPec = textPec.Text,
+                    AziendaIban = textIban.Text,
+                    AziendaNomeBanca = textNomeBanca.Text
+                },
+                UpdateSettings = new UpdateSettings {
+                    AutoUpdate = checkAutoUpdate.Checked
+                },
+                ConditionalFormat = new ConditionalFormat {
+                    MovimentiApertiMese = checkMovimentiApertiMese.Checked,
+                    MovimentiChiusi = checkMovimentiChiusi.Checked
+                }
+            };
+
+            Settings saved = settingsHandler.settings;
+
+            // Serializzo entrambe le impostazioni e confronto le stringhe JSON
+            var options = new JsonSerializerOptions { WriteIndented = false };
+            string currentJson = JsonSerializer.Serialize(settingsHandler.settings, options);
+            string savedJson = JsonSerializer.Serialize(current, options);
+
+            return !string.Equals(currentJson, savedJson, System.StringComparison.Ordinal);
         }
 
         // EVENTI
@@ -92,6 +130,16 @@ namespace Common.Forms {
             SalvaImpostazioni();
 
             await Updater.CheckUpdate(updatePath);
+        }
+
+        private void AppSettings_FormClosing(object sender, FormClosingEventArgs e) {
+            if (!didSave) {
+                if (SettingsChanged()) {
+                    if (XtraMessageBox.Show("Ci sono impostazioni non salvate.\nDesidera salvarle prima di uscire?", "Impostazioni", MessageBoxButtons.YesNo) == DialogResult.Yes) {
+                        SalvaImpostazioni();
+                    }
+                }
+            }
         }
     }
 }

@@ -28,6 +28,9 @@
             DevExpress.XtraReports.Parameters.GroupLayoutItem groupLayoutItem1 = new DevExpress.XtraReports.Parameters.GroupLayoutItem("Impostazioni", true);
             DevExpress.XtraReports.Parameters.GroupLayoutItem groupLayoutItem2 = new DevExpress.XtraReports.Parameters.GroupLayoutItem("Sorting", true);
             DevExpress.XtraReports.Parameters.GroupLayoutItem groupLayoutItem3 = new DevExpress.XtraReports.Parameters.GroupLayoutItem("Azienda", true);
+            this.MovimentiApertiMese = new DevExpress.XtraReports.Parameters.Parameter();
+            this.SortColumn = new DevExpress.XtraReports.Parameters.Parameter();
+            this.SortOrder = new DevExpress.XtraReports.Parameters.Parameter();
             this.AziendaNome = new DevExpress.XtraReports.Parameters.Parameter();
             this.AziendaIndirizzo = new DevExpress.XtraReports.Parameters.Parameter();
             this.AziendaPIva = new DevExpress.XtraReports.Parameters.Parameter();
@@ -49,6 +52,7 @@
             this.xrTableCellImporto = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrTableCellImportoPagato = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrTableCellIsChiuso = new DevExpress.XtraReports.UI.XRTableCell();
+            this.xrTableCellDataChiuso = new DevExpress.XtraReports.UI.XRTableCell();
             this.ReportHeader = new DevExpress.XtraReports.UI.ReportHeaderBand();
             this.xrLabel4 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel1 = new DevExpress.XtraReports.UI.XRLabel();
@@ -67,6 +71,7 @@
             this.xrTableHeaderImporto = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrTableHeaderImportoPagato = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrTableHeaderSaldo = new DevExpress.XtraReports.UI.XRTableCell();
+            this.xrTableHeaderDataChiuso = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrPageInfoPageNum = new DevExpress.XtraReports.UI.XRPageInfo();
             this.GroupFooterSummaries = new DevExpress.XtraReports.UI.GroupFooterBand();
             this.xrTable1 = new DevExpress.XtraReports.UI.XRTable();
@@ -75,13 +80,31 @@
             this.xrTableCellSummaryImporto = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrTableCellSummaryImportoPagato = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrTableCellSummaryCredito = new DevExpress.XtraReports.UI.XRTableCell();
-            this.SortColumn = new DevExpress.XtraReports.Parameters.Parameter();
-            this.SortOrder = new DevExpress.XtraReports.Parameters.Parameter();
-            this.MovimentiApertiMese = new DevExpress.XtraReports.Parameters.Parameter();
             ((System.ComponentModel.ISupportInitialize)(this.xrTableMovimento)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTableHeaders)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
+            // 
+            // MovimentiApertiMese
+            // 
+            this.MovimentiApertiMese.Description = "Movimenti aperti da 30 o più giorni";
+            this.MovimentiApertiMese.Name = "MovimentiApertiMese";
+            this.MovimentiApertiMese.Type = typeof(bool);
+            this.MovimentiApertiMese.ValueInfo = "True";
+            // 
+            // SortColumn
+            // 
+            this.SortColumn.Description = "Colonna per cui si sta ordinando la lista dei movimenti";
+            this.SortColumn.Name = "SortColumn";
+            this.SortColumn.ValueInfo = "Nome";
+            // 
+            // SortOrder
+            // 
+            this.SortOrder.Description = "Ordine dell\'ordinamento della colonna dei movimenti aperti (False -> Asc, True ->" +
+    " Des)";
+            this.SortOrder.Name = "SortOrder";
+            this.SortOrder.Type = typeof(bool);
+            this.SortOrder.ValueInfo = "False";
             // 
             // AziendaNome
             // 
@@ -181,7 +204,7 @@
             this.xrTableMovimento.Padding = new DevExpress.XtraPrinting.PaddingInfo(2F, 2F, 0F, 0F, 100F);
             this.xrTableMovimento.Rows.AddRange(new DevExpress.XtraReports.UI.XRTableRow[] {
             this.xrTableRowMovimento});
-            this.xrTableMovimento.SizeF = new System.Drawing.SizeF(626.7686F, 25F);
+            this.xrTableMovimento.SizeF = new System.Drawing.SizeF(626.7717F, 25F);
             // 
             // xrTableRowMovimento
             // 
@@ -189,6 +212,7 @@
             this.xrTableCell4,
             this.xrTableCellDataCreato,
             this.xrTableCellRifDoc,
+            this.xrTableCellDataChiuso,
             this.xrTableCellImporto,
             this.xrTableCellImportoPagato,
             this.xrTableCellIsChiuso});
@@ -286,6 +310,20 @@
             this.xrTableCellIsChiuso.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
             this.xrTableCellIsChiuso.TextFormatString = "{0:c2}";
             this.xrTableCellIsChiuso.Weight = 1.0096118288931308D;
+            // 
+            // xrTableCellDataChiuso
+            // 
+            this.xrTableCellDataChiuso.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "ForeColor", "Iif(\n\tDateDiffDay(\n\t\t[DataCreato], \n\t\tAddDays(Today(), -30)\n\t) > 30 && ?Movimenti" +
+                    "ApertiMese, \n\t\'Red\', \n\t\'Black\'\n)"),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Font.Bold", "DateDiffDay(\n\t[DataCreato], \n\tAddDays(Today(), -30)\n) > 30 && ?MovimentiApertiMes" +
+                    "e")});
+            this.xrTableCellDataChiuso.Multiline = true;
+            this.xrTableCellDataChiuso.Name = "xrTableCellDataChiuso";
+            this.xrTableCellDataChiuso.StylePriority.UseTextAlignment = false;
+            this.xrTableCellDataChiuso.Text = "[DataChiuso]";
+            this.xrTableCellDataChiuso.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+            this.xrTableCellDataChiuso.Weight = 1.0096118288931308D;
             // 
             // ReportHeader
             // 
@@ -410,7 +448,7 @@
             this.xrTableHeaders.Padding = new DevExpress.XtraPrinting.PaddingInfo(2F, 2F, 0F, 0F, 100F);
             this.xrTableHeaders.Rows.AddRange(new DevExpress.XtraReports.UI.XRTableRow[] {
             this.xrTableRowHeaders});
-            this.xrTableHeaders.SizeF = new System.Drawing.SizeF(626.7686F, 45F);
+            this.xrTableHeaders.SizeF = new System.Drawing.SizeF(626.7717F, 45F);
             this.xrTableHeaders.StylePriority.UseBackColor = false;
             this.xrTableHeaders.StylePriority.UseBorders = false;
             this.xrTableHeaders.StylePriority.UseForeColor = false;
@@ -421,6 +459,7 @@
             this.xrTableHeaderNome,
             this.xrTableHeaderDataCreato,
             this.xrTableHeaderRifDoc,
+            this.xrTableHeaderDataChiuso,
             this.xrTableHeaderImporto,
             this.xrTableHeaderImportoPagato,
             this.xrTableHeaderSaldo});
@@ -495,6 +534,17 @@
             this.xrTableHeaderSaldo.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
             this.xrTableHeaderSaldo.Weight = 1.7307640116552176D;
             // 
+            // xrTableHeaderDataChiuso
+            // 
+            this.xrTableHeaderDataChiuso.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Font.Underline", "Iif(?SortColumn == \'DataChiuso\', TRUE, FALSE)\n\n\n")});
+            this.xrTableHeaderDataChiuso.Multiline = true;
+            this.xrTableHeaderDataChiuso.Name = "xrTableHeaderDataChiuso";
+            this.xrTableHeaderDataChiuso.StylePriority.UseTextAlignment = false;
+            this.xrTableHeaderDataChiuso.Text = "Data Chiusura";
+            this.xrTableHeaderDataChiuso.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
+            this.xrTableHeaderDataChiuso.Weight = 1.7307640116552176D;
+            // 
             // xrPageInfoPageNum
             // 
             this.xrPageInfoPageNum.Font = new DevExpress.Drawing.DXFont("Arial", 7F, DevExpress.Drawing.DXFontStyle.Bold);
@@ -548,7 +598,7 @@
             this.xrTableCell1.StylePriority.UseTextAlignment = false;
             this.xrTableCell1.Text = "Totale:";
             this.xrTableCell1.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
-            this.xrTableCell1.Weight = 4.0962177857020841D;
+            this.xrTableCell1.Weight = 4.5156136361768819D;
             // 
             // xrTableCellSummaryImporto
             // 
@@ -563,7 +613,7 @@
             this.xrTableCellSummaryImporto.Text = "xrTableCellSummaryImporto";
             this.xrTableCellSummaryImporto.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
             this.xrTableCellSummaryImporto.TextFormatString = "{0:c2}";
-            this.xrTableCellSummaryImporto.Weight = 1.1664917629181404D;
+            this.xrTableCellSummaryImporto.Weight = 1.0221854024225023D;
             // 
             // xrTableCellSummaryImportoPagato
             // 
@@ -578,7 +628,7 @@
             this.xrTableCellSummaryImportoPagato.Text = "xrTableCellSummaryImportoPagato";
             this.xrTableCellSummaryImportoPagato.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
             this.xrTableCellSummaryImportoPagato.TextFormatString = "{0:c2}";
-            this.xrTableCellSummaryImportoPagato.Weight = 1.1664929584689336D;
+            this.xrTableCellSummaryImportoPagato.Weight = 1.0221861423480385D;
             // 
             // xrTableCellSummaryCredito
             // 
@@ -592,28 +642,7 @@
             this.xrTableCellSummaryCredito.Text = "Credito";
             this.xrTableCellSummaryCredito.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
             this.xrTableCellSummaryCredito.TextFormatString = "{0:c2}";
-            this.xrTableCellSummaryCredito.Weight = 1.0568859536077522D;
-            // 
-            // SortColumn
-            // 
-            this.SortColumn.Description = "Colonna per cui si sta ordinando la lista dei movimenti";
-            this.SortColumn.Name = "SortColumn";
-            this.SortColumn.ValueInfo = "Nome";
-            // 
-            // SortOrder
-            // 
-            this.SortOrder.Description = "Ordine dell\'ordinamento della colonna dei movimenti aperti (False -> Asc, True ->" +
-    " Des)";
-            this.SortOrder.Name = "SortOrder";
-            this.SortOrder.Type = typeof(bool);
-            this.SortOrder.ValueInfo = "False";
-            // 
-            // MovimentiApertiMese
-            // 
-            this.MovimentiApertiMese.Description = "Movimenti aperti da 30 o più giorni";
-            this.MovimentiApertiMese.Name = "MovimentiApertiMese";
-            this.MovimentiApertiMese.Type = typeof(bool);
-            this.MovimentiApertiMese.ValueInfo = "True";
+            this.xrTableCellSummaryCredito.Weight = 0.926103279749487D;
             // 
             // ReportCompleto
             // 
@@ -723,5 +752,7 @@
         private DevExpress.XtraReports.UI.XRLabel xrLabel1;
         private DevExpress.XtraReports.UI.XRLabel xrLabel4;
         private DevExpress.XtraReports.Parameters.Parameter MovimentiApertiMese;
+        private DevExpress.XtraReports.UI.XRTableCell xrTableCellDataChiuso;
+        private DevExpress.XtraReports.UI.XRTableCell xrTableHeaderDataChiuso;
     }
 }
