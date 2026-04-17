@@ -55,6 +55,7 @@ namespace BackOffice.Forms.Crediti {
                     // Imposto ordinamento movimenti per Data Chiuso (usata per inserire la scadenza)
                     gridMovimenti.ClearSorting();
                     gridMovimenti.Columns["DataChiuso"].SortOrder = DevExpress.Data.ColumnSortOrder.Descending;
+                    gridMovimenti.Columns["DataCreato"].SortOrder = DevExpress.Data.ColumnSortOrder.Descending;
                 }
             }
         }
@@ -649,10 +650,20 @@ namespace BackOffice.Forms.Crediti {
             LinkDB();
         }
 
-        private void gridMovimenti_HiddenEditor(object sender, EventArgs e) {
-            // Confermo la cella quando l'editor viene chiuso (INVIO, TAB, FRECCE, uscita con mouse)
-            gridMovimenti.CloseEditor();
-            gridMovimenti.UpdateCurrentRow();
+        private void gridMovimenti_KeyDown(object sender, KeyEventArgs e) {
+            if (e.KeyCode == Keys.Enter) {
+                if (gridMovimenti.IsEditing && !gridMovimenti.IsNewItemRow(gridMovimenti.FocusedRowHandle)) {
+                    int currentRowHandle = gridMovimenti.FocusedRowHandle;
+
+                    gridMovimenti.CloseEditor();
+                    gridMovimenti.UpdateCurrentRow();
+
+                    gridMovimenti.FocusedRowHandle = currentRowHandle;
+                    //gridMovimenti.SelectRow(currentRowHandle);
+
+                    e.Handled = true;
+                }
+            }
         }
     }
 }

@@ -5,7 +5,8 @@ using DevExpress.XtraSplashScreen;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;    // RELEASE
-using Velopack;     // RELEASE
+using Velopack;
+using Velopack.Locators;     // RELEASE
 
 namespace BackOffice {
     internal static class Program {

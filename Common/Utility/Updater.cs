@@ -3,7 +3,8 @@ using DevExpress.XtraSplashScreen;  // RELEASE
 using DevExpress.XtraWaitForm;      // RELEASE
 using System.Threading;
 using System.Diagnostics;           // DEBUG
-using Velopack;                     // RELEASE
+using Velopack;
+using Common.Forms;                     // RELEASE
 
 namespace Common.Utility {
     public class Updater {
@@ -11,15 +12,8 @@ namespace Common.Utility {
 #if !DEBUG
             UpdateManager mgr = new UpdateManager(updatePath);
             UpdateInfo? nuovaVersione;
-            Form mainForm = Application.OpenForms.Cast<Form>().FirstOrDefault();
-            Action<int> progress = p => {
-                if (mainForm == null) return;
-
-                mainForm.BeginInvoke(new Action(() =>
-                {
-                    SplashScreenManager.Default.SetWaitFormCaption("Scaricamento aggiornamento...");
-                    SplashScreenManager.Default.SetWaitFormDescription($"{p}% completato");
-                }));
+            Action<int>? progress = p => {
+                SplashScreenManager.Default.SetWaitFormDescription($"{p}%");
             };
 
             // Controllo se è disponibile una nuova versione
@@ -30,21 +24,11 @@ namespace Common.Utility {
             }
 
             if (XtraMessageBox.Show("Nuova versione disponibile.\nDesideri aggiornare?", "Aggiornamento App", MessageBoxButtons.YesNo) == DialogResult.Yes) {
-                // Mostro waiting form
-                SplashScreenManager.ShowForm(
-                    mainForm, 
-                    typeof(WaitForm), 
-                    true, 
-                    true,
-                    false
-                );
+                // Mostro il WaitForm
+                SplashScreenManager.ShowForm(typeof(WaitUpdateForm), true, true);
                 
                 // Scarico l'aggiornamento
                 await mgr.DownloadUpdatesAsync(nuovaVersione!, progress);
-
-                // Chiudo waiting form
-                try { SplashScreenManager.CloseForm(); }
-                finally { if (SplashScreenManager.Default != null) SplashScreenManager.CloseForm(false); }
 
                 // Imposto DidUpdateSettingsFile a False così che ala prossima esecuzione vengano controllate per nuove impostazioni
                 Properties.Settings.Default.DidUpdateSettingsFile = false;
@@ -52,6 +36,8 @@ namespace Common.Utility {
 
                 // Installi l'aggiornamento
                 mgr.ApplyUpdatesAndRestart(nuovaVersione!);
+
+                SplashScreenManager.CloseForm();
             } else return;
 #else
             Debug.WriteLine($"Controllo Aggiornamento al percorso {updatePath}.");
