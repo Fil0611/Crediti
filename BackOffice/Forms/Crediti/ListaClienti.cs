@@ -1,10 +1,13 @@
-﻿using Common.Utility;
-using Common.Forms;
+﻿using Common.Forms;
+using Common.Utility;
 using DevExpress.XtraBars;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid.Views.Grid;
 using System.Diagnostics;
 using System.IO;
+using System.Windows.Controls;
+using Control = System.Windows.Forms.Control;
+using GridView = DevExpress.XtraGrid.Views.Grid.GridView;
 
 namespace BackOffice.Forms.Crediti {
     public partial class ListaClienti : Form {
@@ -50,28 +53,48 @@ namespace BackOffice.Forms.Crediti {
 
                     // Imposto la selezione e il focus sul nuovo cliente o fornitore
                     if (IDNuovoCliente != null) {
+                        GridView grid = new GridView();
+                        int handleNuovo = 0;
+
                         if (!clienteIsFornitore) {
+                            grid = gridClienti;
                             tabPaneClientiFornitori.SelectedPageIndex = 0;
 
-                            int handleNuovoCliente = gridClienti.LocateByValue("ID", (long)IDNuovoCliente);
-                            Debug.WriteLine(handleNuovoCliente.ToString());
+                            handleNuovo = gridClienti.LocateByValue("ID", (long)IDNuovoCliente);
+                            Debug.WriteLine(handleNuovo.ToString());
 
                             gridClienti.ClearSelection();
-                            gridClienti.SelectRow(handleNuovoCliente);
-                            gridClienti.FocusedRowHandle = handleNuovoCliente;
-                            gridClienti.MakeRowVisible(handleNuovoCliente);
-                        }
-                        else {
+                            gridClienti.SelectRow(handleNuovo);
+                            gridClienti.FocusedRowHandle = handleNuovo;
+                            gridClienti.MakeRowVisible(handleNuovo);
+                        } else {
+                            grid = gridFornitori;
                             tabPaneClientiFornitori.SelectedPageIndex = 1;
 
-                            int handleNuovoFornitore = gridFornitori.LocateByValue("ID", (long)IDNuovoCliente);
-                            Debug.WriteLine(handleNuovoFornitore.ToString());
+                            handleNuovo = gridFornitori.LocateByValue("ID", (long)IDNuovoCliente);
+                            Debug.WriteLine(handleNuovo.ToString());
 
                             gridFornitori.ClearSelection();
-                            gridFornitori.SelectRow(handleNuovoFornitore);
-                            gridFornitori.FocusedRowHandle = handleNuovoFornitore;
-                            gridFornitori.MakeRowVisible(handleNuovoFornitore);
+                            gridFornitori.SelectRow(handleNuovo);
+                            gridFornitori.FocusedRowHandle = handleNuovo;
+                            gridFornitori.MakeRowVisible(handleNuovo);
                         }
+
+                        string selectedNome = (string)grid.GetRowCellValue(handleNuovo, "Nome");
+                        string? selectedPIva = grid.GetRowCellValue(handleNuovo, "PIva") == DBNull.Value ? null : (string)grid.GetRowCellValue(handleNuovo, "PIva");
+                        string? selectedCell = grid.GetRowCellValue(handleNuovo, "Cell") == DBNull.Value ? null : (string)grid.GetRowCellValue(handleNuovo, "Cell");
+                        string? selectedTel = grid.GetRowCellValue(handleNuovo, "Tel") == DBNull.Value ? null : (string)grid.GetRowCellValue(handleNuovo, "Tel");
+                        string? selectedEMail = grid.GetRowCellValue(handleNuovo, "EMail") == DBNull.Value ? null : (string)grid.GetRowCellValue(handleNuovo, "EMail");
+                        string? selectedPec = grid.GetRowCellValue(handleNuovo, "Pec") == DBNull.Value ? null : (string)grid.GetRowCellValue(handleNuovo, "Pec");
+
+                        // Apre la finestra dei movimenti del cliente/fornitore
+                        using (var movimentiClienteForm = new MovimentiCliente()) {
+                            movimentiClienteForm.Cliente = new MovimentiCliente.ClienteRep(IDNuovoCliente ?? 0, selectedNome, selectedPIva, selectedCell, selectedEMail, clienteIsFornitore);
+                            if (movimentiClienteForm.ShowDialog() == DialogResult.OK) {
+                                UpdateGrid();
+                            }
+                        }
+
                     }
                 }
             }
@@ -137,8 +160,7 @@ namespace BackOffice.Forms.Crediti {
                         UpdateGrid();
                     }
                 }
-            }
-            else if (e.Button == MouseButtons.Right) {
+            } else if (e.Button == MouseButtons.Right) {
                 popupMenuRow.ShowPopup(Control.MousePosition);
                 switch (selectedTab) {
                     case SelectedTab.Clienti:

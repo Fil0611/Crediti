@@ -12,6 +12,7 @@ using System.Data;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using System.Linq;
 using Common.Forms;
 using System.Windows.Forms;
 
@@ -53,14 +54,20 @@ namespace BackOffice.Forms.Crediti {
                     barButtonReport.Caption = "Report Fornitore";
 
                     // Imposto ordinamento movimenti per Data Chiuso (usata per inserire la scadenza)
-                    gridMovimenti.ClearSorting();
-                    gridMovimenti.Columns["DataChiuso"].SortOrder = DevExpress.Data.ColumnSortOrder.Descending;
-                    gridMovimenti.Columns["DataCreato"].SortOrder = DevExpress.Data.ColumnSortOrder.Descending;
+                    //gridMovimenti.ClearSorting();
+                    //gridMovimenti.Columns["DataChiuso"].SortOrder = DevExpress.Data.ColumnSortOrder.Descending;
+                    //gridMovimenti.Columns["DataCreato"].SortOrder = DevExpress.Data.ColumnSortOrder.Descending;
+                    this.BackColor = Color.FromArgb(246, 198, 198);
+                    bar2.Appearance.BackColor = Color.FromArgb(246, 198, 198);
+                } else {
+                    this.BackColor = Color.FromArgb(168, 216, 234);
+                    bar2.Appearance.BackColor = Color.FromArgb(168, 216, 234);
                 }
             }
         }
 
         private DataTable dtMovimenti = new();
+        private List<Movimento> movimenti = [];
 
         private int closedRows = 0;
         private int rowCount = 0;
@@ -108,10 +115,9 @@ namespace BackOffice.Forms.Crediti {
                         DateOnly? dataChiuso = reader.IsDBNull(6) ? null : DateOnly.FromDateTime(reader.GetDateTime(6));
                         bool isChiuso = reader.GetBoolean(7);
                         dtMovimenti.Rows.Add(id, idC, importo, importoPagato, rifDoc, dataCreato, dataChiuso, isChiuso);
-
+                        movimenti.Add(new Movimento(importo ?? 0, importoPagato, rifDoc ?? "", dataCreato, dataChiuso));
                     }
                     dtMovimenti.AcceptChanges();
-
                 }
             }
         }
@@ -439,9 +445,30 @@ namespace BackOffice.Forms.Crediti {
         private void gridTest_ValidateRow(object sender, DevExpress.XtraGrid.Views.Base.ValidateRowEventArgs e) {
             Debug.WriteLine("--- VALIDATE ROWS ---");
 
-            // L'utente ha confermato la riga quindi imposto DataCreato al giorno odierno
+            var view = sender as DevExpress.XtraGrid.Views.Grid.GridView;
+            if (view == null) return;
+
+            // L'utente ha confermato la riga
             DataRow row = gridMovimenti.GetDataRow(e.RowHandle);
-            if (row["DataCreato"] == DBNull.Value) row["DataCreato"] = DateOnly.FromDateTime(DateTime.Now);
+
+            // - Controllo se un movimento con stesso RifDoc e la stessa DataCreato è stato già inserito, nel caso chiedo se continuare o annullare l'inserimento
+            bool match = movimenti.Any(m => (m.RifDoc == (string)row["RifDoc"] && m.DataCreato == (DateOnly)row["DataCreato"]));
+
+            if (match) {
+                if (XtraMessageBox.Show("Un movimento con lo stesso Rif. Doc. e la stessa Data è già presente. Proseguire con l'inserimento?", "Inserimento Movimento", MessageBoxButtons.YesNo) == DialogResult.No) {
+                    // - Se l'utente seleziona NO interrompo l'inserimento e annullo le modifiche
+                    e.Valid = false;
+                    e.ErrorText = "Il movimento non è stato inserito.";
+                    view.CloseEditor();
+                    view.CancelUpdateCurrentRow();
+                    e.Valid = true;
+
+                    return;
+                } else {
+                    // - Se l'utente seleziona SI imposto DataCreato al giorno odierno
+                    if (row["DataCreato"] == DBNull.Value) row["DataCreato"] = DateOnly.FromDateTime(DateTime.Now);
+                }
+            }
 
             UpdateStatusBarTexts();
         }
@@ -565,7 +592,29 @@ namespace BackOffice.Forms.Crediti {
             if (gridMovimenti.GroupCount == 0 && e.RowHandle >= 0) {
                 int selectedIDMovimento = (int)gridMovimenti.GetRowCellValue(e.RowHandle, "ID");
                 if (e.Button == MouseButtons.Right) {
+                    // Seleziono la riga cliccata e mostro il menu contestuale
+                    gridMovimenti.SelectRow(e.RowHandle);
                     popupMenuRow.ShowPopup(Control.MousePosition);
+
+                    // Handler che si auto-rimuove e deseleziona tutte le righe selezionate al Dispose del popup
+                    EventHandler disposedHandler = (s, args) => {
+                        // Termino eventuali operazioni di selezione in corso
+                        gridMovimenti.EndSelection();
+
+                        // Deseleziono esplicitamente tutte le righe selezionate
+                        int[] selectedRows = gridMovimenti.GetSelectedRows();
+                        foreach (int handle in selectedRows) {
+                            gridMovimenti.UnselectRow(handle);
+                        }
+
+                        // Fallback: pulisco e annullo eventuali selezioni residue
+                        gridMovimenti.ClearSelection();
+                        gridMovimenti.CancelSelection();
+
+                        Debug.WriteLine("DISPOSATO");
+                    };
+
+                    popupMenuRow.CloseUp += disposedHandler;
                 }
             }
         }
@@ -663,6 +712,10 @@ namespace BackOffice.Forms.Crediti {
 
                     e.Handled = true;
                 }
+            } else if (e.KeyCode == Keys.Escape) {
+                gridMovimenti.CloseEditor();
+                gridMovimenti.CancelUpdateCurrentRow();
+                gridMovimenti.FocusedRowHandle = 0;
             }
         }
     }

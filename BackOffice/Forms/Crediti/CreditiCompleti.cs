@@ -11,6 +11,8 @@ namespace BackOffice.Forms.Crediti {
         public CreditiCompleti() {
             InitializeComponent();
             UpdateGrid();
+
+            bar2.Appearance.BackColor = Color.FromArgb(168, 216, 234);
         }
 
         // ATTRIBUTI
@@ -95,6 +97,7 @@ namespace BackOffice.Forms.Crediti {
             // Imposto i parametri manualmente
             // - Impostazioni
             report.Parameters["MovimentiApertiMese"].Value = settingsHandler.settings.ConditionalFormat?.MovimentiApertiMese;
+            report.Parameters["IsReportFornitore"].Value = false;
 
             // - Azienda
             report.Parameters["AziendaNome"].Value = settingsHandler.settings.DatiAzienda.AziendaNome;
@@ -109,6 +112,7 @@ namespace BackOffice.Forms.Crediti {
             // Nascondo i parametri
             // - Impostazioni
             report.Parameters["MovimentiApertiMese"].Visible = false;
+            report.Parameters["IsReportFornitore"].Visible = false;
 
             // - Azienda
             report.Parameters["AziendaNome"].Visible = false;
